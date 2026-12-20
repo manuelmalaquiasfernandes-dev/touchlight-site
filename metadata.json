@@ -1,0 +1,6 @@
+{
+  "name": "TouchLight — Consola DMX512 & Visualizador 3D",
+  "description": "Website oficial do TouchLight: consola DMX512 profissional de 2 universos (1024 canais) com visualizador 3D integrado para PC e Tablet, sem mensalidades.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
