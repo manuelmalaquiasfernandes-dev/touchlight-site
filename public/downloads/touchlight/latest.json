@@ -1,10 +1,10 @@
-﻿{
+{
     "version":  "3.2.0",
-    "androidApkUrl":  "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/download/v3.2.0/TouchLight.apk",
-    "mandatory":  false,
     "versionCode":  32,
-    "windowsUrl":  "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/download/v3.2.0/TouchLight.exe",
     "notes":  "Pan/Tilt em valores estáveis, fluxo de arranque Main/PC e descoberta USB/Wi-Fi.",
+    "mandatory":  false,
+    "windowsUrl":  "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/download/v3.2.0/TouchLight.exe",
     "windowsSha256":  "7FA37F5FE6601018D6AD5C25F0BA956B9A153592D8B645270C4131867F561DD1",
+    "androidApkUrl":  "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/download/v3.2.0/TouchLight.apk",
     "androidSha256":  "468E90906243DABBA6C8D95B9F6DDF6CEAAA7E30498C99DEE337E080B94825B8"
 }
