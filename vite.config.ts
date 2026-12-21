@@ -28,11 +28,34 @@ export default defineConfig(() => {
           }
         },
       },
+      {
+        name: 'inject-production-csp-meta',
+        apply: 'build',
+        transformIndexHtml(html: string): string {
+          const csp = [
+            "default-src 'self'",
+            "base-uri 'self'",
+            "object-src 'none'",
+            "form-action 'self' mailto:",
+            'frame-src https://touchlight-dmx.netlify.app',
+            "script-src 'self'",
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+            "font-src 'self' https://fonts.gstatic.com",
+            "img-src 'self' data: blob:",
+            "connect-src 'self' blob: https://api.github.com",
+            'upgrade-insecure-requests',
+          ].join('; ');
+          return html.replace(
+            '<meta name="referrer"',
+            `<meta http-equiv="Content-Security-Policy" content="${csp}" />\n    <meta name="referrer"`
+          );
+        },
+      },
     ],
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
     optimizeDeps: {
-      include: ['react', 'react-dom', 'react-dom/client', 'lucide-react'],
+      include: ['react', 'react-dom', 'react-dom/client', 'lucide-react', 'three'],
     },
     resolve: {
       dedupe: ['react', 'react-dom'],

@@ -1,40 +1,9 @@
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useState } from 'react';
 import { Check, Copy, Mail, Send } from 'lucide-react';
 import { TOUCHLIGHT_CONFIG } from '../config';
+import { copyTextToClipboard } from '../utils/releaseInfo';
 
-interface ContactSectionProps {
-  prefillMessage: string;
-  prefillToken: number;
-}
-
-async function copyTextToClipboard(value: string): Promise<boolean> {
-  if (navigator.clipboard && window.isSecureContext) {
-    try {
-      await navigator.clipboard.writeText(value);
-      return true;
-    } catch {
-      // Continua para o fallback
-    }
-  }
-
-  try {
-    const textarea = document.createElement('textarea');
-    textarea.value = value;
-    textarea.style.position = 'fixed';
-    textarea.style.opacity = '0';
-    textarea.style.pointerEvents = 'none';
-    document.body.appendChild(textarea);
-    textarea.focus();
-    textarea.select();
-    const ok = document.execCommand('copy');
-    document.body.removeChild(textarea);
-    return ok;
-  } catch {
-    return false;
-  }
-}
-
-export function ContactSection({ prefillMessage, prefillToken }: ContactSectionProps) {
+export function ContactSection() {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedSummary, setCopiedSummary] = useState(false);
 
@@ -45,14 +14,6 @@ export function ContactSection({ prefillMessage, prefillToken }: ContactSectionP
   const [errors, setErrors] = useState<{ name?: string; message?: string }>({});
   const [lastMailtoUrl, setLastMailtoUrl] = useState<string | null>(null);
   const [lastBodyText, setLastBodyText] = useState<string>('');
-
-  useEffect(() => {
-    if (prefillToken > 0 && prefillMessage) {
-      setMessage(prefillMessage);
-      setErrors((prev) => ({ ...prev, message: undefined }));
-      setLastMailtoUrl(null);
-    }
-  }, [prefillMessage, prefillToken]);
 
   const handleCopyEmail = async () => {
     const success = await copyTextToClipboard(TOUCHLIGHT_CONFIG.email);
@@ -127,11 +88,11 @@ export function ContactSection({ prefillMessage, prefillToken }: ContactSectionP
             03. Contacto
           </p>
           <h2 className="text-2xl sm:text-4xl font-bold text-white tracking-[-0.02em] leading-[1.15] text-balance">
-            Pedir orçamento ou falar com a equipa TouchLight
+            Falar com a equipa TouchLight
           </h2>
           <p className="mt-3.5 sm:mt-4 text-[15px] sm:text-base text-neutral-300 leading-relaxed">
-            Envie-nos uma mensagem para pedir orçamento da interface DMX512 USB-C, solicitar
-            acesso às versões mais recentes ou tirar dúvidas técnicas.
+            Envie-nos uma mensagem sobre a Interface DMX e Visualizador 3D, demonstrações ou
+            dúvidas técnicas.
           </p>
         </div>
 
@@ -151,8 +112,8 @@ export function ContactSection({ prefillMessage, prefillToken }: ContactSectionP
               </a>
 
               <p className="mt-3 text-sm text-neutral-400 leading-relaxed">
-                Resposta direta para pedidos de interface USB-C, demonstrações presenciais ou
-                remotas e apoio na configuração do seu sistema de iluminação.
+                Resposta direta sobre a Interface DMX e Visualizador 3D, demonstrações presenciais
+                ou remotas e apoio na configuração do seu sistema de iluminação.
               </p>
 
               <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
@@ -193,7 +154,7 @@ export function ContactSection({ prefillMessage, prefillToken }: ContactSectionP
                 Em que podemos ajudar:
               </p>
               <ul className="space-y-2 text-[13px] text-neutral-400">
-                <li>Orçamento da Interface DMX512 USB-C (2 Universos)</li>
+                <li>Interface DMX e Visualizador 3D</li>
                 <li>Instalações para escolas, auditórios, teatros e bandas</li>
                 <li>Suporte técnico e apoio na configuração do espetáculo</li>
               </ul>
@@ -215,6 +176,7 @@ export function ContactSection({ prefillMessage, prefillToken }: ContactSectionP
                   name="name"
                   type="text"
                   required
+                  maxLength={120}
                   value={name}
                   onChange={(e) => {
                     setName(e.target.value);
@@ -246,6 +208,7 @@ export function ContactSection({ prefillMessage, prefillToken }: ContactSectionP
                   id="contact-org"
                   name="organization"
                   type="text"
+                  maxLength={120}
                   value={organization}
                   onChange={(e) => setOrganization(e.target.value)}
                   placeholder="Ex.: Escola, Auditório, Banda ou Empresa de Eventos"
@@ -265,12 +228,13 @@ export function ContactSection({ prefillMessage, prefillToken }: ContactSectionP
                   name="message"
                   rows={5}
                   required
+                  maxLength={2000}
                   value={message}
                   onChange={(e) => {
                     setMessage(e.target.value);
                     if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
                   }}
-                  placeholder="Escreva o seu pedido de orçamento, dúvida técnica ou pedido de acesso..."
+                  placeholder="Escreva a sua mensagem ou dúvida técnica..."
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={errors.message ? 'contact-message-error' : undefined}
                   className="w-full px-4 py-3 text-base sm:text-sm text-white placeholder:text-neutral-500 bg-[#080a0f] border border-white/[0.12] rounded-lg focus:outline-none focus:border-[#f59e0b] focus:ring-1 focus:ring-[#f59e0b] transition-colors resize-y min-h-[128px]"

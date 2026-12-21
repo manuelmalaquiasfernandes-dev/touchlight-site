@@ -14,7 +14,7 @@ export function Footer() {
             TouchLight
           </a>
           <p className="text-xs text-neutral-500">
-            Consola DMX512 &amp; Visualizador 3D · © {year}
+            {TOUCHLIGHT_CONFIG.publisherName} · Interface DMX e Visualizador 3D · © {year}
           </p>
         </div>
 
@@ -27,6 +27,14 @@ export function Footer() {
           </a>
           <a href="#download" className="hover:text-white transition-colors">
             Download
+          </a>
+          <a
+            href={TOUCHLIGHT_CONFIG.releasesPageUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-white transition-colors"
+          >
+            GitHub Releases
           </a>
           <a href="#contacto" className="hover:text-white transition-colors">
             Contacto

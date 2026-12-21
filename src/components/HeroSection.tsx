@@ -1,9 +1,5 @@
 import { ArrowDownRight, Layers, Box, TabletSmartphone, ShieldCheck } from 'lucide-react';
 
-interface HeroSectionProps {
-  onRequestQuote: () => void;
-}
-
 const HIGHLIGHTS = [
   {
     title: '2 Universos (1024 canais)',
@@ -26,16 +22,16 @@ const HIGHLIGHTS = [
   {
     title: 'Sem Mensalidades',
     description:
-      'Software gratuito em modo 3D e utilização definitiva com a interface USB-C, sem subscrições recorrentes.',
+      'Software gratuito em modo 3D e Interface DMX e Visualizador 3D sem subscrições recorrentes.',
     icon: ShieldCheck,
   },
 ];
 
-export function HeroSection({ onRequestQuote }: HeroSectionProps) {
+export function HeroSection() {
   return (
     <section
       id="inicio"
-      className="relative pt-28 pb-16 sm:pt-34 sm:pb-22 lg:pt-40 lg:pb-28 border-b border-white/[0.06]"
+      className="relative pt-24 pb-16 sm:pt-30 sm:pb-22 lg:pt-36 lg:pb-28 border-b border-white/[0.06]"
     >
       {/* Brilho ambiente subtil em âmbar no topo */}
       <div
@@ -44,24 +40,25 @@ export function HeroSection({ onRequestQuote }: HeroSectionProps) {
       />
 
       <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Bloco Editorial Principal */}
+        {/* Bloco Principal Editorial */}
         <div className="max-w-3xl">
           <p className="text-xs sm:text-[13px] font-medium text-[#f59e0b] tracking-wide tabular-nums leading-relaxed mb-4 sm:mb-5">
             2 Universos DMX512 <span className="text-neutral-600 mx-1.5" aria-hidden="true">·</span> 1024 Canais{' '}
             <span className="text-neutral-600 mx-1.5" aria-hidden="true">·</span> Visualizador 3D Integrado
           </p>
 
-          <h1 className="text-[clamp(2.1rem,5.2vw,3.75rem)] font-bold text-white tracking-[-0.028em] leading-[1.07] text-balance">
+          <h1 className="text-[clamp(2rem,4.6vw,3.75rem)] font-bold text-white tracking-[-0.028em] leading-[1.08] text-balance">
             Iluminação DMX profissional em PC e Tablet, sem mensalidades.
           </h1>
 
-          <p className="mt-5 sm:mt-6 text-[15px] sm:text-lg text-neutral-300 leading-[1.65] max-w-[60ch]">
-            O <span className="text-white font-medium">TouchLight</span> reúne consola DMX512,
-            palco 3D em tempo real e controlo multi-toque para PC, tablet e telemóvel — simples
-            de aprender, rápido em espetáculo e pronto para 2 universos DMX512.
+          <p className="mt-5 sm:mt-6 text-[15px] sm:text-[17px] text-neutral-300 leading-[1.65] max-w-[58ch]">
+            O <span className="text-white font-medium">TouchLight</span> junta{' '}
+            <span className="text-white font-medium">Interface DMX e Visualizador 3D</span> com
+            controlo multi-toque para PC, tablet e telemóvel — simples de aprender, rápido em
+            espetáculo e pronto para 2 universos DMX512.
           </p>
 
-          <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5">
+          <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5">
             <a
               href="#testar"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 min-h-[48px] text-sm sm:text-[15px] font-semibold text-[#080a0f] bg-[#f59e0b] hover:bg-[#fbbf24] rounded-lg transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0f]"
@@ -71,17 +68,16 @@ export function HeroSection({ onRequestQuote }: HeroSectionProps) {
             </a>
 
             <a
-              href="#contacto"
-              onClick={onRequestQuote}
+              href="#download"
               className="w-full sm:w-auto inline-flex items-center justify-center px-6 min-h-[48px] text-sm sm:text-[15px] font-medium text-neutral-100 bg-[#0f131b] hover:bg-[#161c28] border border-white/[0.12] hover:border-white/[0.22] rounded-lg transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0f]"
             >
-              Pedir Orçamento / Interface USB-C
+              Descarregar Software
             </a>
           </div>
         </div>
 
         {/* 4 Cartões de Destaque em Grelha Responsiva */}
-        <div className="mt-14 sm:mt-18 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {HIGHLIGHTS.map((item) => {
             const Icon = item.icon;
             return (

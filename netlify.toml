@@ -1,4 +1,13 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
 [[headers]]
-  for = "/downloads/touchlight/latest.json"
+  for = "/*"
   [headers.values]
-    Cache-Control = "no-cache, must-revalidate"
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' mailto:; frame-ancestors 'self'; frame-src https://touchlight-dmx.netlify.app; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob: https://api.github.com; upgrade-insecure-requests"
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), fullscreen=(self \"https://touchlight-dmx.netlify.app\")"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"

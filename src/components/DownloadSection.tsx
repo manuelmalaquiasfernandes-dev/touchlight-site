@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Download,
   Monitor,
@@ -10,17 +10,53 @@ import {
   AlertCircle,
   ExternalLink,
   Share,
-  ArrowRight,
+  ShieldCheck,
+  Copy,
+  Check,
+  Terminal,
 } from 'lucide-react';
 import { TOUCHLIGHT_CONFIG } from '../config';
-import touchlightSetupImg from '../assets/images/touchlight_setup_clean_1797781471521.jpg';
+import {
+  FALLBACK_RELEASE_METADATA,
+  ReleaseMetadata,
+  copyTextToClipboard,
+  fetchLatestReleaseMetadata,
+  formatFileSizePt,
+  formatReleaseDatePt,
+} from '../utils/releaseInfo';
 
-interface DownloadSectionProps {
-  onRequestAccess: (prefillMessage: string) => void;
-}
+const POWERSHELL_CMD = 'Get-FileHash .\\TouchLight.exe -Algorithm SHA256';
+const UNIX_CMD = 'sha256sum TouchLight.apk';
 
-export function DownloadSection({ onRequestAccess }: DownloadSectionProps) {
-  const [imgError, setImgError] = useState(false);
+export function DownloadSection() {
+  const [release, setRelease] = useState<ReleaseMetadata>(FALLBACK_RELEASE_METADATA);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void fetchLatestReleaseMetadata().then((data) => {
+      if (active) {
+        setRelease(data);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleCopy = async (id: string, value: string) => {
+    const ok = await copyTextToClipboard(value);
+    if (ok) {
+      setCopiedId(id);
+      window.setTimeout(() => {
+        setCopiedId((current) => (current === id ? null : current));
+      }, 2200);
+    }
+  };
+
+  const exeAsset = release.assets.exe;
+  const apkAsset = release.assets.apk;
+  const publishedDate = formatReleaseDatePt(release.publishedAt);
 
   return (
     <section
@@ -36,9 +72,9 @@ export function DownloadSection({ onRequestAccess }: DownloadSectionProps) {
             Gratuito em Modo 3D para todas as plataformas
           </h2>
           <p className="mt-3.5 sm:mt-4 text-[15px] sm:text-base text-neutral-300 leading-relaxed">
-            Descarregue diretamente a versão mais recente, sem registo nem subscrições. Crie o mapa
-            de projetores e programe espetáculos no visualizador 3D gratuitamente — para saída física
-            DMX512 ao palco, basta ligar a interface USB-C.
+            Transferência direta por HTTPS a partir das Releases públicas oficiais no GitHub, sem
+            registo nem subscrições — pronto para utilizar com a{' '}
+            <span className="text-white font-medium">Interface DMX e Visualizador 3D</span>.
           </p>
         </div>
 
@@ -49,8 +85,9 @@ export function DownloadSection({ onRequestAccess }: DownloadSectionProps) {
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
                 <Monitor className="w-6 h-6 text-[#f59e0b] shrink-0" aria-hidden="true" />
-                <span className="text-xs text-neutral-400">
+                <span className="text-xs text-neutral-400 tabular-nums">
                   Windows 10 / 11 · 64-bit · .exe
+                  {exeAsset?.sizeBytes ? ` · ${formatFileSizePt(exeAsset.sizeBytes)}` : ''}
                 </span>
               </div>
 
@@ -75,22 +112,22 @@ export function DownloadSection({ onRequestAccess }: DownloadSectionProps) {
                   Descarregar TouchLight.exe
                 </a>
 
-                <span className="text-xs text-neutral-400 text-center sm:text-left">
-                  Descarga direta · Última versão
+                <span className="text-xs text-neutral-400 text-center sm:text-left tabular-nums">
+                  GitHub Releases · {release.tagName}
                 </span>
               </div>
 
-              {/* Nota curta sobre Windows SmartScreen junto ao botão */}
+              {/* Nota honesta sobre Windows SmartScreen junto ao botão */}
               <div className="rounded-lg bg-white/[0.025] border border-white/[0.07] p-3.5 flex items-start gap-2.5">
                 <AlertCircle
                   className="w-4 h-4 text-[#f59e0b] shrink-0 mt-0.5"
                   aria-hidden="true"
                 />
                 <p className="text-xs text-neutral-400 leading-relaxed">
-                  <span className="text-neutral-200 font-medium">Windows SmartScreen:</span> ao
-                  abrir pela primeira vez, clique em{' '}
-                  <span className="text-neutral-200">Mais informações</span> →{' '}
-                  <span className="text-neutral-200">Executar mesmo assim</span>.
+                  <span className="text-neutral-200 font-medium">Nota de segurança (SmartScreen):</span>{' '}
+                  por ser software independente ainda sem certificado comercial EV, o Windows ou o
+                  navegador podem mostrar um aviso de ficheiro pouco comum. Confirme sempre o
+                  SHA-256 abaixo antes de executar.
                 </p>
               </div>
             </div>
@@ -101,8 +138,9 @@ export function DownloadSection({ onRequestAccess }: DownloadSectionProps) {
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
                 <TabletSmartphone className="w-6 h-6 text-[#f59e0b] shrink-0" aria-hidden="true" />
-                <span className="text-xs text-neutral-400">
+                <span className="text-xs text-neutral-400 tabular-nums">
                   Android · Tablet &amp; Telemóvel · .apk
+                  {apkAsset?.sizeBytes ? ` · ${formatFileSizePt(apkAsset.sizeBytes)}` : ''}
                 </span>
               </div>
 
@@ -144,8 +182,8 @@ export function DownloadSection({ onRequestAccess }: DownloadSectionProps) {
                 Descarregar TouchLight.apk
               </a>
 
-              <span className="text-xs text-neutral-400 text-center sm:text-left">
-                Descarga direta · Última versão
+              <span className="text-xs text-neutral-400 text-center sm:text-left tabular-nums">
+                GitHub Releases · {release.tagName}
               </span>
             </div>
           </article>
@@ -221,7 +259,7 @@ export function DownloadSection({ onRequestAccess }: DownloadSectionProps) {
                 </a>
 
                 <span className="text-xs text-neutral-400 text-center sm:text-left">
-                  Sempre atualizado · Sem instalação
+                  HTTPS direto · Sem instalação
                 </span>
               </div>
 
@@ -241,52 +279,179 @@ export function DownloadSection({ onRequestAccess }: DownloadSectionProps) {
           </article>
         </div>
 
-        {/* Faixa de Hardware USB-C limpa: Tablet, Telemóvel e Interface DMX USB-C */}
-        <div className="mt-5 sm:mt-6 bg-[#0f131b] border border-white/[0.08] rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
-          <div className="lg:col-span-5 relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[220px] bg-[#0b0e15]">
-            {!imgError ? (
-              <img
-                src={touchlightSetupImg}
-                alt="Tablet, telemóvel e interface compacta DMX512 USB-C ligados por cabo USB-C"
-                referrerPolicy="no-referrer"
-                onError={() => setImgError(true)}
-                className="w-full h-full object-cover object-center"
-              />
-            ) : (
-              <div className="w-full h-full min-h-[220px] flex items-center justify-center p-6 text-center bg-gradient-to-br from-[#141925] to-[#080a0f]">
-                <span className="text-sm text-neutral-400">Tablet, Telemóvel e Interface USB-C</span>
+        {/* Painel de Transparência, Editor, Versão Atual e Verificação SHA-256 */}
+        <div className="mt-5 sm:mt-6 bg-[#0f131b] border border-white/[0.08] rounded-xl p-5 sm:p-7 lg:p-8">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-white/[0.07]">
+            <div className="flex items-start gap-3">
+              <ShieldCheck className="w-5 h-5 text-[#f59e0b] shrink-0 mt-0.5" aria-hidden="true" />
+              <div>
+                <h3 className="text-base sm:text-lg font-semibold text-white">
+                  Transparência e Verificação de Integridade (SHA-256)
+                </h3>
+                <p className="mt-1 text-xs sm:text-[13px] text-neutral-400 leading-relaxed tabular-nums">
+                  Editor:{' '}
+                  <span className="text-neutral-200 font-medium">
+                    {TOUCHLIGHT_CONFIG.projectName} · {TOUCHLIGHT_CONFIG.publisherName}
+                  </span>{' '}
+                  <span className="text-neutral-600 mx-1" aria-hidden="true">·</span>
+                  Versão publicada:{' '}
+                  <span className="text-white font-medium">{release.tagName}</span>
+                  {publishedDate ? (
+                    <>
+                      <span className="text-neutral-600 mx-1" aria-hidden="true">·</span>
+                      <span>{publishedDate}</span>
+                    </>
+                  ) : null}
+                </p>
               </div>
-            )}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0f131b]/70 hidden lg:block"
-            />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 text-xs sm:text-[13px] shrink-0">
+              <a
+                href={release.releaseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-[#f59e0b] hover:text-[#fbbf24] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] rounded"
+              >
+                Ver Release {release.tagName} no GitHub
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              </a>
+              <a
+                href={TOUCHLIGHT_CONFIG.releasesPageUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-neutral-300 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] rounded"
+              >
+                Todas as Releases
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
-          <div className="lg:col-span-7 p-5 sm:p-7 lg:p-8 flex flex-col justify-center">
-            <p className="text-xs font-medium text-[#f59e0b] mb-2">
-              Ligação Direta ao Palco · Plug &amp; Play
-            </p>
-            <h3 className="text-lg sm:text-xl font-semibold text-white">
-              Precisa de ligar os projetores reais via DMX512?
-            </h3>
-            <p className="mt-2.5 text-sm text-neutral-300 leading-relaxed max-w-[58ch]">
-              A interface USB-C TouchLight ativa a saída física dos 2 universos DMX512 (1024 canais)
-              no Windows, macOS ou Android, sem licenças anuais nem mensalidades.
-            </p>
-            <div className="mt-5">
-              <button
-                type="button"
-                onClick={() =>
-                  onRequestAccess(
-                    'Olá, gostaria de pedir um orçamento para a interface DMX512 USB-C do TouchLight.'
-                  )
-                }
-                className="inline-flex items-center gap-2 py-2 text-sm font-medium text-[#f59e0b] hover:text-[#fbbf24] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] rounded"
-              >
-                Pedir orçamento da interface USB-C
-                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </button>
+          {/* Checksums SHA-256 dos binários .exe e .apk */}
+          <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {exeAsset && (
+              <div className="rounded-lg bg-[#080a0f] border border-white/[0.08] p-4">
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <span className="text-xs font-medium text-neutral-200 tabular-nums">
+                    TouchLight.exe{' '}
+                    {exeAsset.sizeBytes ? (
+                      <span className="text-neutral-500 font-normal">
+                        ({formatFileSizePt(exeAsset.sizeBytes)})
+                      </span>
+                    ) : null}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => void handleCopy('sha-exe', exeAsset.sha256)}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-neutral-200 hover:text-white bg-white/[0.05] hover:bg-white/[0.1] rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
+                  >
+                    {copiedId === 'sha-exe' ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+                        Copiado!
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5 text-[#f59e0b]" aria-hidden="true" />
+                        Copiar SHA-256
+                      </>
+                    )}
+                  </button>
+                </div>
+                <p className="font-mono text-[11px] sm:text-xs text-neutral-300 break-all select-all leading-relaxed">
+                  {exeAsset.sha256}
+                </p>
+              </div>
+            )}
+
+            {apkAsset && (
+              <div className="rounded-lg bg-[#080a0f] border border-white/[0.08] p-4">
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <span className="text-xs font-medium text-neutral-200 tabular-nums">
+                    TouchLight.apk{' '}
+                    {apkAsset.sizeBytes ? (
+                      <span className="text-neutral-500 font-normal">
+                        ({formatFileSizePt(apkAsset.sizeBytes)})
+                      </span>
+                    ) : null}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => void handleCopy('sha-apk', apkAsset.sha256)}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-neutral-200 hover:text-white bg-white/[0.05] hover:bg-white/[0.1] rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
+                  >
+                    {copiedId === 'sha-apk' ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+                        Copiado!
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5 text-[#f59e0b]" aria-hidden="true" />
+                        Copiar SHA-256
+                      </>
+                    )}
+                  </button>
+                </div>
+                <p className="font-mono text-[11px] sm:text-xs text-neutral-300 break-all select-all leading-relaxed">
+                  {apkAsset.sha256}
+                </p>
+              </div>
+            )}
+          </div>
+
+          {/* Instruções curtas de verificação e nota honesta */}
+          <div className="mt-5 pt-5 border-t border-white/[0.07] grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div className="lg:col-span-7 space-y-2.5">
+              <div className="flex items-center gap-2 text-xs font-medium text-neutral-200">
+                <Terminal className="w-3.5 h-3.5 text-[#f59e0b] shrink-0" aria-hidden="true" />
+                <span>Como verificar a integridade antes de instalar:</span>
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-lg bg-[#080a0f] border border-white/[0.07] px-3.5 py-2.5">
+                <code className="font-mono text-[11px] sm:text-xs text-neutral-200 break-all">
+                  {POWERSHELL_CMD}
+                </code>
+                <button
+                  type="button"
+                  onClick={() => void handleCopy('cmd-ps', POWERSHELL_CMD)}
+                  className="self-start sm:self-auto inline-flex items-center gap-1 text-[11px] font-medium text-neutral-300 hover:text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] rounded"
+                >
+                  {copiedId === 'cmd-ps' ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+                      Copiado
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5 text-[#f59e0b]" aria-hidden="true" />
+                      PowerShell
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <p className="text-xs text-neutral-400 leading-relaxed">
+                Em Linux ou macOS use{' '}
+                <code className="font-mono text-neutral-300">{UNIX_CMD}</code> (ou{' '}
+                <code className="font-mono text-neutral-300">shasum -a 256 TouchLight.apk</code>) e
+                confirme que o resultado coincide integralmente com o SHA-256 acima e com a página
+                oficial no GitHub.
+              </p>
+            </div>
+
+            <div className="lg:col-span-5 text-xs text-neutral-400 leading-relaxed space-y-2">
+              <p className="text-neutral-200 font-medium">
+                Sobre avisos do Windows SmartScreen e navegadores
+              </p>
+              <p>
+                Os ficheiros do TouchLight são publicados de forma independente sem certificado
+                comercial pago (EV). Até ganharem reputação automática, o Microsoft SmartScreen ou o
+                Google Safe Browsing podem apresentar um aviso preventivo — verifique sempre a
+                origem oficial (<span className="text-neutral-300">github.com</span>) e o hash
+                SHA-256 antes de prosseguir.
+              </p>
             </div>
           </div>
         </div>

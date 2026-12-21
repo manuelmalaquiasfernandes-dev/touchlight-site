@@ -1,0 +1,5 @@
+{
+  "summary":  "Resumo da auditoria de segurança do website estático TouchLight: headers HTTP/CSP para alojamento estático, validação estrita de metadados SHA-256 das GitHub Releases, ligações HTTPS explícitas e verificação de integridade.",
+  "updatedAt":  "2026-12-21T16:18:14.561105539Z",
+  "userFacing":  true
+}

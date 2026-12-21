@@ -111,9 +111,10 @@ export function DemoSection() {
           >
             <iframe
               src={TOUCHLIGHT_CONFIG.demoAppUrl}
-              title="TouchLight — Consola DMX512 e Visualizador 3D"
+              title="TouchLight — Interface DMX e Visualizador 3D"
               className="w-full h-full border-0 bg-[#080a0f]"
               allow="fullscreen"
+              referrerPolicy="strict-origin-when-cross-origin"
             />
           </div>
         </div>
