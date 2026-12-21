@@ -1,0 +1,4 @@
+﻿[[headers]]
+  for = "/downloads/touchlight/latest.json"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"
