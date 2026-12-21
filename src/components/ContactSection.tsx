@@ -195,7 +195,7 @@ export function ContactSection({ prefillMessage, prefillToken }: ContactSectionP
               <ul className="space-y-2 text-[13px] text-neutral-400">
                 <li>Orçamento da Interface DMX512 USB-C (2 Universos)</li>
                 <li>Instalações para escolas, auditórios, teatros e bandas</li>
-                <li>Acesso ao TouchLight.exe (Windows) e App Android USB-C</li>
+                <li>Suporte técnico e apoio na configuração do espetáculo</li>
               </ul>
             </div>
           </div>

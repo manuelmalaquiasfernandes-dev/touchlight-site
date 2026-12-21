@@ -1,58 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { ExternalLink, Maximize2, Minimize2, RefreshCw, Info, Play } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ExternalLink, Maximize2, Minimize2 } from 'lucide-react';
 import { TOUCHLIGHT_CONFIG } from '../config';
 
-type DemoAvailability = 'checking' | 'available' | 'missing';
-
 export function DemoSection() {
-  const isExternalDemo = /^https?:\/\//i.test(TOUCHLIGHT_CONFIG.demoAppUrl);
   const windowRef = useRef<HTMLDivElement | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [availability, setAvailability] = useState<DemoAvailability>(
-    isExternalDemo ? 'available' : 'checking'
-  );
-  const [forceIframe, setForceIframe] = useState(false);
-  const [iframeKey, setIframeKey] = useState(0);
-
-  const checkDemoAvailability = useCallback(async () => {
-    if (isExternalDemo) {
-      setAvailability('available');
-      return;
-    }
-
-    setAvailability('checking');
-    try {
-      const response = await fetch(TOUCHLIGHT_CONFIG.demoAppCheckUrl, {
-        method: 'GET',
-        cache: 'no-store',
-      });
-
-      if (!response.ok) {
-        setAvailability('missing');
-        return;
-      }
-
-      const contentType = response.headers.get('content-type') || '';
-      const text = await response.text();
-
-      // Impede loop infinito caso o servidor de desenvolvimento devolva o index.html principal como fallback SPA
-      const isMarketingFallback = text.includes('data-touchlight-site="marketing"');
-      const looksLikeHtml = contentType.includes('text/html') || text.trimStart().startsWith('<');
-
-      if (!looksLikeHtml || isMarketingFallback) {
-        setAvailability('missing');
-        return;
-      }
-
-      setAvailability('available');
-    } catch {
-      setAvailability('missing');
-    }
-  }, []);
-
-  useEffect(() => {
-    void checkDemoAvailability();
-  }, [checkDemoAvailability]);
 
   useEffect(() => {
     const handleFullscreenChange = () => {
@@ -74,11 +26,9 @@ export function DemoSection() {
         await target.requestFullscreen();
       }
     } catch {
-      // Ignora caso o ambiente restrinja a Fullscreen API
+      // Ignora caso o navegador restrinja a Fullscreen API
     }
   };
-
-  const showIframe = availability === 'available' || forceIframe;
 
   return (
     <section
@@ -151,7 +101,7 @@ export function DemoSection() {
             </div>
           </div>
 
-          {/* Área de conteúdo da janela */}
+          {/* Iframe direto para a versão web mais recente sem ecrãs nem avisos intermédios */}
           <div
             className={`relative w-full bg-[#080a0f] ${
               isFullscreen
@@ -159,99 +109,13 @@ export function DemoSection() {
                 : 'h-[58vh] min-h-[380px] sm:h-[64vh] sm:min-h-[480px] lg:h-[68vh] max-h-[800px]'
             }`}
           >
-            {showIframe ? (
-              <iframe
-                key={iframeKey}
-                src={TOUCHLIGHT_CONFIG.demoAppUrl}
-                title="TouchLight — Consola DMX512 e Visualizador 3D"
-                className="w-full h-full border-0 bg-[#080a0f]"
-                allow="fullscreen"
-              />
-            ) : availability === 'checking' ? (
-              <div className="w-full h-full flex flex-col items-center justify-center p-6 sm:p-8 text-center">
-                <RefreshCw className="w-6 h-6 text-[#f59e0b] animate-spin mb-3" aria-hidden="true" />
-                <p className="text-sm text-neutral-300">
-                  A verificar a disponibilidade do TouchLight em modo demonstração...
-                </p>
-              </div>
-            ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center p-6 sm:p-12 text-center bg-[radial-gradient(ellipse_70%_55%_at_50%_40%,rgba(245,158,11,0.06),transparent_70%)]">
-                <span className="font-logo text-3xl sm:text-4xl text-[#f59e0b] mb-3 sm:mb-4">
-                  TouchLight
-                </span>
-                <h3 className="text-base sm:text-xl font-semibold text-white">
-                  Janela pronta para o build do software
-                </h3>
-                <p className="mt-3 text-xs sm:text-sm text-neutral-400 max-w-lg leading-relaxed">
-                  O ficheiro{' '}
-                  <code className="text-neutral-200 font-mono text-[12px] sm:text-[13px] bg-white/[0.06] px-1.5 py-0.5 rounded">
-                    ./app/index.html
-                  </code>{' '}
-                  ainda não está presente nesta pré-visualização local. Assim que colocar a pasta{' '}
-                  <code className="text-neutral-200 font-mono text-[12px] sm:text-[13px] bg-white/[0.06] px-1.5 py-0.5 rounded">
-                    app/
-                  </code>{' '}
-                  junto ao website (ex.: Netlify Drop ou GitHub Pages), a consola 3D carrega
-                  automaticamente aqui.
-                </p>
-
-                <div className="mt-6 w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => void checkDemoAvailability()}
-                    className="inline-flex items-center justify-center gap-2 px-4 min-h-[44px] text-sm font-semibold text-[#080a0f] bg-[#f59e0b] hover:bg-[#fbbf24] rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
-                  >
-                    <RefreshCw className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    Verificar Novamente
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setForceIframe(true);
-                      setIframeKey((k) => k + 1);
-                    }}
-                    className="inline-flex items-center justify-center gap-2 px-4 min-h-[44px] text-sm font-medium text-neutral-200 bg-white/[0.05] hover:bg-white/[0.09] border border-white/[0.1] rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
-                  >
-                    <Play className="w-4 h-4 text-[#f59e0b] shrink-0" aria-hidden="true" />
-                    Carregar Iframe Mesmo Assim
-                  </button>
-                </div>
-              </div>
-            )}
+            <iframe
+              src={TOUCHLIGHT_CONFIG.demoAppUrl}
+              title="TouchLight — Consola DMX512 e Visualizador 3D"
+              className="w-full h-full border-0 bg-[#080a0f]"
+              allow="fullscreen"
+            />
           </div>
-        </div>
-
-        {/* Aviso discreto abaixo da janela */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-neutral-400">
-          <p className="inline-flex items-start gap-2 leading-relaxed">
-            <Info className="w-4 h-4 text-neutral-500 shrink-0 mt-0.5" aria-hidden="true" />
-            {isExternalDemo ? (
-              <span>
-                Consola TouchLight a correr em modo demonstração 3D (
-                <a
-                  href={TOUCHLIGHT_CONFIG.demoAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-neutral-300 hover:text-[#f59e0b] underline underline-offset-2 break-all transition-colors"
-                >
-                  {TOUCHLIGHT_CONFIG.demoAppUrl}
-                </a>
-                ). Para melhor conforto em telemóvel ou tablet, utilize «Ecrã Inteiro» ou «Abrir em
-                Novo Separador».
-              </span>
-            ) : (
-              <span>
-                Em pré-visualização local sem o ficheiro{' '}
-                <span className="text-neutral-300 font-mono">./app/index.html</span>, a janela
-                apresenta o aviso acima. Em produção, a consola abre diretamente em{' '}
-                <span className="text-neutral-300 font-mono break-all">
-                  {TOUCHLIGHT_CONFIG.demoAppUrl}
-                </span>
-                .
-              </span>
-            )}
-          </p>
         </div>
       </div>
     </section>
