@@ -41,7 +41,7 @@ export function DemoSection() {
             01. Testar Software
           </p>
           <h2 className="text-2xl sm:text-4xl font-bold text-white tracking-[-0.02em] leading-[1.15] text-balance">
-            Experimente a consola real em modo demonstração 3D
+            Experimente a interface real em modo demonstração 3D
           </h2>
           <p className="mt-3.5 sm:mt-4 text-[15px] sm:text-base text-neutral-300 leading-relaxed">
             Explore os faders, cenas e o palco 3D diretamente nesta janela no PC, tablet ou

@@ -10,6 +10,7 @@ export interface ReleaseMetadata {
   tagName: string;
   publishedAt: string;
   releaseUrl: string;
+  hasDmgAsset: boolean;
   assets: {
     exe?: ReleaseAssetInfo;
     apk?: ReleaseAssetInfo;
@@ -26,6 +27,7 @@ export const FALLBACK_RELEASE_METADATA: ReleaseMetadata = {
   publishedAt: '2026-12-21T16:08:47Z',
   releaseUrl:
     'https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/tag/v3.3.2',
+  hasDmgAsset: false,
   assets: {
     exe: {
       name: 'TouchLight.exe',
@@ -93,6 +95,7 @@ export async function fetchLatestReleaseMetadata(): Promise<ReleaseMetadata> {
       : TOUCHLIGHT_CONFIG.releasesPageUrl;
 
     const assets: ReleaseMetadata['assets'] = {};
+    let hasDmgAsset = false;
 
     if (Array.isArray(record.assets)) {
       for (const rawAsset of record.assets) {
@@ -103,8 +106,12 @@ export async function fetchLatestReleaseMetadata(): Promise<ReleaseMetadata> {
           typeof asset.size === 'number' && Number.isFinite(asset.size) && asset.size > 0
             ? asset.size
             : 0;
-        const sha256 = parseSha256Digest(asset.digest);
 
+        if (name === 'TouchLight.dmg') {
+          hasDmgAsset = true;
+        }
+
+        const sha256 = parseSha256Digest(asset.digest);
         if (!sha256) continue;
 
         if (name === 'TouchLight.exe') {
@@ -121,6 +128,7 @@ export async function fetchLatestReleaseMetadata(): Promise<ReleaseMetadata> {
       tagName,
       publishedAt,
       releaseUrl,
+      hasDmgAsset,
       assets: {
         exe: assets.exe ?? FALLBACK_RELEASE_METADATA.assets.exe,
         apk: assets.apk ?? FALLBACK_RELEASE_METADATA.assets.apk,

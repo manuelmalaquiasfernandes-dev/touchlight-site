@@ -63,7 +63,7 @@ export function HeroSection() {
               href="#testar"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 min-h-[48px] text-sm sm:text-[15px] font-semibold text-[#080a0f] bg-[#f59e0b] hover:bg-[#fbbf24] rounded-lg transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0f]"
             >
-              Experimentar Consola Agora
+              Experimentar Interface Agora
               <ArrowDownRight className="w-4 h-4 shrink-0" aria-hidden="true" />
             </a>
 

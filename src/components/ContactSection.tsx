@@ -96,68 +96,55 @@ export function ContactSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-start">
           {/* Cartão em Destaque com E-mail */}
-          <div className="lg:col-span-5 bg-[#0f131b] border border-white/[0.09] rounded-xl p-5 sm:p-7 lg:p-8 flex flex-col justify-between">
-            <div>
-              <p className="text-xs font-medium text-[#f59e0b] mb-3">
-                E-mail Oficial
-              </p>
+          <div className="lg:col-span-5 bg-[#0f131b] border border-white/[0.09] rounded-xl p-5 sm:p-7 lg:p-8">
+            <p className="text-xs font-medium text-[#f59e0b] mb-3">
+              E-mail Oficial
+            </p>
+
+            <a
+              href={`mailto:${TOUCHLIGHT_CONFIG.email}`}
+              className="block text-lg sm:text-2xl font-semibold text-white hover:text-[#f59e0b] transition-colors break-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] rounded"
+            >
+              {TOUCHLIGHT_CONFIG.email}
+            </a>
+
+            <p className="mt-3 text-sm text-neutral-400 leading-relaxed">
+              Resposta direta sobre a Interface DMX e Visualizador 3D, demonstrações presenciais ou
+              remotas e apoio na configuração do seu sistema de iluminação.
+            </p>
+
+            <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+              <button
+                type="button"
+                onClick={() => void handleCopyEmail()}
+                className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 min-h-[46px] text-sm font-semibold rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] ${
+                  copiedEmail
+                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                    : 'bg-[#f59e0b] hover:bg-[#fbbf24] text-[#080a0f]'
+                }`}
+              >
+                {copiedEmail ? (
+                  <>
+                    <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    Copiado!
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    Copiar E-mail
+                  </>
+                )}
+              </button>
 
               <a
                 href={`mailto:${TOUCHLIGHT_CONFIG.email}`}
-                className="block text-lg sm:text-2xl font-semibold text-white hover:text-[#f59e0b] transition-colors break-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] rounded"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 min-h-[46px] text-sm font-medium text-neutral-100 bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.12] rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
               >
-                {TOUCHLIGHT_CONFIG.email}
+                <Mail className="w-4 h-4 text-[#f59e0b] shrink-0" aria-hidden="true" />
+                Abrir E-mail
               </a>
-
-              <p className="mt-3 text-sm text-neutral-400 leading-relaxed">
-                Resposta direta sobre a Interface DMX e Visualizador 3D, demonstrações presenciais
-                ou remotas e apoio na configuração do seu sistema de iluminação.
-              </p>
-
-              <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => void handleCopyEmail()}
-                  className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 min-h-[46px] text-sm font-semibold rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] ${
-                    copiedEmail
-                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                      : 'bg-[#f59e0b] hover:bg-[#fbbf24] text-[#080a0f]'
-                  }`}
-                >
-                  {copiedEmail ? (
-                    <>
-                      <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
-                      Copiado!
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-4 h-4 shrink-0" aria-hidden="true" />
-                      Copiar E-mail
-                    </>
-                  )}
-                </button>
-
-                <a
-                  href={`mailto:${TOUCHLIGHT_CONFIG.email}`}
-                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 min-h-[46px] text-sm font-medium text-neutral-100 bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.12] rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
-                >
-                  <Mail className="w-4 h-4 text-[#f59e0b] shrink-0" aria-hidden="true" />
-                  Abrir E-mail
-                </a>
-              </div>
-            </div>
-
-            <div className="mt-7 sm:mt-8 pt-6 border-t border-white/[0.07] space-y-2.5 text-sm text-neutral-400">
-              <p className="text-xs font-medium text-neutral-300">
-                Em que podemos ajudar:
-              </p>
-              <ul className="space-y-2 text-[13px] text-neutral-400">
-                <li>Interface DMX e Visualizador 3D</li>
-                <li>Instalações para escolas, auditórios, teatros e bandas</li>
-                <li>Suporte técnico e apoio na configuração do espetáculo</li>
-              </ul>
             </div>
           </div>
 
