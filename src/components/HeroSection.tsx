@@ -1,5 +1,18 @@
-import { ArrowDownRight, Layers, Box, TabletSmartphone, ShieldCheck } from 'lucide-react';
-import { TouchLightGlbViewer } from './TouchLightGlbViewer';
+import { Suspense, lazy } from 'react';
+import {
+  ArrowDownRight,
+  Box,
+  Layers,
+  RefreshCw,
+  ShieldCheck,
+  TabletSmartphone,
+} from 'lucide-react';
+
+const TouchLightGlbViewer = lazy(() =>
+  import('./TouchLightGlbViewer').then((module) => ({
+    default: module.TouchLightGlbViewer,
+  }))
+);
 
 interface HeroSectionProps {
   onRequestQuote?: () => void;
@@ -18,13 +31,13 @@ const HIGHLIGHTS = [
   {
     title: 'Palco 3D Real',
     description:
-      'Visualize feixes, cores, gobos e cenas em tempo real antes mesmo de montar o equipamento.',
+      'Visualiza feixes, cores, gobos e cenas em tempo real antes mesmo de montar o equipamento.',
     icon: Box,
   },
   {
     title: 'Controlo Multi-Toque em Tablet',
     description:
-      'Opere a partir da plateia ou do palco ligando tablet ou telemóvel por Wi-Fi, Hotspot ou cabo USB-C.',
+      'Opera a partir da plateia ou do palco ligando tablet ou telemóvel por Wi-Fi, Hotspot ou cabo USB-C.',
     icon: TabletSmartphone,
   },
   {
@@ -36,6 +49,7 @@ const HIGHLIGHTS = [
 ];
 
 export function HeroSection({ onRequestQuote }: HeroSectionProps) {
+
   const handleQuoteClick = () => {
     if (onRequestQuote) {
       onRequestQuote();
@@ -61,12 +75,19 @@ export function HeroSection({ onRequestQuote }: HeroSectionProps) {
       />
 
       <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Bloco Principal: Texto à esquerda + Visualizador 3D TouchLight.glb à direita */}
+        {/* Bloco Principal: Texto à esquerda + Capa estática / Visualizador 3D lazy à direita */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-center">
             <p className="text-xs sm:text-[13px] font-medium text-[#f59e0b] tracking-wide tabular-nums leading-relaxed mb-4 sm:mb-5">
-              2 Universos DMX512 <span className="text-neutral-600 mx-1.5" aria-hidden="true">·</span> 1024 Canais{' '}
-              <span className="text-neutral-600 mx-1.5" aria-hidden="true">·</span> Visualizador 3D Integrado
+              2 Universos DMX512{' '}
+              <span className="text-neutral-600 mx-1.5" aria-hidden="true">
+                ·
+              </span>{' '}
+              1024 Canais{' '}
+              <span className="text-neutral-600 mx-1.5" aria-hidden="true">
+                ·
+              </span>{' '}
+              Visualizador 3D Integrado
             </p>
 
             <h1 className="text-[clamp(2rem,4.3vw,3.45rem)] font-bold text-white tracking-[-0.028em] leading-[1.08] text-balance">
@@ -107,7 +128,21 @@ export function HeroSection({ onRequestQuote }: HeroSectionProps) {
           </div>
 
           <div className="lg:col-span-6 flex min-w-0">
-            <TouchLightGlbViewer />
+            <Suspense
+              fallback={
+                <div className="relative w-full h-full min-h-[340px] sm:min-h-[390px] lg:min-h-[440px] rounded-xl overflow-hidden border border-white/[0.09] bg-[#0b0f17] flex flex-col items-center justify-center p-6 text-center">
+                  <RefreshCw
+                    className="w-5 h-5 text-[#f59e0b] animate-spin mb-3"
+                    aria-hidden="true"
+                  />
+                  <p className="text-xs sm:text-sm text-neutral-300">
+                    A carregar visualizador 3D…
+                  </p>
+                </div>
+              }
+            >
+              <TouchLightGlbViewer />
+            </Suspense>
           </div>
         </div>
 

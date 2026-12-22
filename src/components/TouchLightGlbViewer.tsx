@@ -6,7 +6,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { Box, Plug, RefreshCw, RotateCcw, Usb } from 'lucide-react';
 
 type ViewMode = 'exterior' | 'xlr' | 'usbc';
-type ViewerStatus = 'loading' | 'ready' | 'error' | 'no-webgl';
+type ViewerStatus = 'loading' | 'ready' | 'error' | 'no-webgl' | 'context-lost';
 
 interface CameraAnchor {
   position: THREE.Vector3;
@@ -20,6 +20,10 @@ const VIEW_BUTTONS: { id: ViewMode; label: string }[] = [
 ];
 
 const MODEL_RELATIVE_PATH = 'models/TouchLight.glb';
+const FETCH_TIMEOUT_MS = 15_000;
+const GLB_MAGIC_LE = 0x46546c67; // "glTF"
+const SLOW_FRAME_THRESHOLD_MS = 45;
+const SLOW_FRAMES_TO_DEGRADE = 3;
 
 function getModelUrl(): string {
   const base = import.meta.env.BASE_URL || './';
@@ -33,34 +37,40 @@ function getResourceBaseUrl(): string {
   return `${normalizedBase}models/`;
 }
 
-function detectWebGLSupport(): { supported: boolean; isSoftwareGl: boolean } {
-  try {
-    const probeCanvas = document.createElement('canvas');
-    const gl =
-      (probeCanvas.getContext('webgl2') as WebGL2RenderingContext | null) ||
-      (probeCanvas.getContext('webgl') as WebGLRenderingContext | null);
-
-    if (!gl) {
-      return { supported: false, isSoftwareGl: true };
-    }
-
-    const ext = gl.getExtension('WEBGL_debug_renderer_info');
-    const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
-    const gpu = String(gl.getParameter(param) ?? '');
-    gl.getExtension('WEBGL_lose_context')?.loseContext();
-
-    const isSoftwareGl = /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
-    return { supported: true, isSoftwareGl };
-  } catch {
-    return { supported: false, isSoftwareGl: true };
+function validateGlbV2Buffer(buffer: ArrayBuffer): { valid: boolean; reason?: string } {
+  if (buffer.byteLength < 12) {
+    return {
+      valid: false,
+      reason: `O ficheiro em ${MODEL_RELATIVE_PATH} está incompleto (menos de 12 bytes).`,
+    };
   }
-}
 
-function hasGlbMagicHeader(buffer: ArrayBuffer): boolean {
-  if (buffer.byteLength < 12) return false;
-  const bytes = new Uint8Array(buffer, 0, 4);
-  // Cabeçalho binário oficial glTF ("glTF")
-  return bytes[0] === 0x67 && bytes[1] === 0x6c && bytes[2] === 0x54 && bytes[3] === 0x46;
+  const header = new DataView(buffer, 0, 12);
+  const magic = header.getUint32(0, true);
+  if (magic !== GLB_MAGIC_LE) {
+    return {
+      valid: false,
+      reason: `O ficheiro em ${MODEL_RELATIVE_PATH} não tem um cabeçalho binário GLB válido.`,
+    };
+  }
+
+  const version = header.getUint32(4, true);
+  if (version !== 2) {
+    return {
+      valid: false,
+      reason: `Versão GLB não suportada (v${version}); é necessário GLB v2.`,
+    };
+  }
+
+  const declaredLength = header.getUint32(8, true);
+  if (declaredLength !== buffer.byteLength) {
+    return {
+      valid: false,
+      reason: `O modelo 3D recebido está truncado ou corrompido (${buffer.byteLength} de ${declaredLength} bytes).`,
+    };
+  }
+
+  return { valid: true };
 }
 
 function createContactShadowTexture(): THREE.CanvasTexture {
@@ -137,42 +147,86 @@ function computeViewAnchors(box: THREE.Box3): Record<ViewMode, CameraAnchor> {
 
 export function TouchLightGlbViewer() {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const canvasMountRef = useRef<HTMLDivElement | null>(null);
+  const canvasWrapperRef = useRef<HTMLDivElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const [status, setStatus] = useState<ViewerStatus>('loading');
   const [errorMessage, setErrorMessage] = useState<string>('');
   const [activeView, setActiveView] = useState<ViewMode>('exterior');
+  const [wheelZoomEnabled, setWheelZoomEnabled] = useState(false);
+  const [lowPowerMode, setLowPowerMode] = useState(false);
   const [reloadToken, setReloadToken] = useState(0);
+  const [canvasResetKey, setCanvasResetKey] = useState(0);
 
   const controllerRef = useRef<{
     selectView: (viewId: ViewMode) => void;
+    setWheelZoom: (enabled: boolean) => void;
   } | null>(null);
 
   const handleRetry = useCallback(() => {
     setErrorMessage('');
     setActiveView('exterior');
+    setWheelZoomEnabled(false);
+    setLowPowerMode(false);
+    // Só recria o canvas quando o contexto anterior foi perdido, evitando loops automáticos
+    if (status === 'context-lost') {
+      setCanvasResetKey((n) => n + 1);
+    }
     setReloadToken((n) => n + 1);
-  }, []);
+  }, [status]);
 
   useEffect(() => {
-    const mountEl = canvasMountRef.current;
     const containerEl = containerRef.current;
-    if (!mountEl || !containerEl) return;
+    const wrapperEl = canvasWrapperRef.current;
+    const canvas = canvasRef.current;
+    if (!containerEl || !wrapperEl || !canvas) return;
 
     let disposed = false;
+    let timedOut = false;
     const abortController = new AbortController();
+    let fetchTimeoutId: number | null = null;
     let cleanupScene: (() => void) | null = null;
+
+    const clearFetchTimeout = () => {
+      if (fetchTimeoutId !== null) {
+        window.clearTimeout(fetchTimeoutId);
+        fetchTimeoutId = null;
+      }
+    };
 
     const initViewer = async () => {
       setStatus('loading');
       setErrorMessage('');
+      setWheelZoomEnabled(false);
+      setLowPowerMode(false);
 
-      const { supported, isSoftwareGl } = detectWebGLSupport();
-      if (!supported) {
+      // Um único contexto WebGL 2 reutilizável (sem WebGL 1 nem heurística por nome de GPU)
+      let gl2: WebGL2RenderingContext | null = null;
+      try {
+        gl2 = canvas.getContext('webgl2', {
+          antialias: true,
+          alpha: true,
+          powerPreference: 'high-performance',
+        });
+      } catch {
+        gl2 = null;
+      }
+
+      if (!gl2) {
         if (!disposed) {
           setStatus('no-webgl');
           setErrorMessage(
-            'WebGL indisponível neste navegador. Ative a aceleração gráfica para visualizar o modelo 3D.'
+            'WebGL 2 indisponível neste navegador. Ativa a aceleração gráfica para visualizar o modelo 3D.'
+          );
+        }
+        return;
+      }
+
+      if (gl2.isContextLost()) {
+        if (!disposed) {
+          setStatus('context-lost');
+          setErrorMessage(
+            'O contexto gráfico WebGL 2 está suspenso neste dispositivo. Clica em "Tentar novamente" para reiniciar.'
           );
         }
         return;
@@ -182,6 +236,11 @@ export function TouchLightGlbViewer() {
       let glbBuffer: ArrayBuffer;
 
       try {
+        fetchTimeoutId = window.setTimeout(() => {
+          timedOut = true;
+          abortController.abort();
+        }, FETCH_TIMEOUT_MS);
+
         const response = await fetch(modelUrl, {
           method: 'GET',
           cache: 'no-cache',
@@ -196,77 +255,94 @@ export function TouchLightGlbViewer() {
           );
         }
 
-        const contentType = response.headers.get('content-type') || '';
+        const contentType = (response.headers.get('content-type') || '').toLowerCase();
         if (contentType.includes('text/html')) {
           throw new Error(
-            `Ficheiro ${MODEL_RELATIVE_PATH} ainda não foi publicado no diretório public/models/.`
+            `O ficheiro ${MODEL_RELATIVE_PATH} ainda não foi publicado no diretório public/models/.`
           );
         }
 
         const buffer = await response.arrayBuffer();
-        if (!hasGlbMagicHeader(buffer)) {
-          throw new Error(
-            `O ficheiro em ${MODEL_RELATIVE_PATH} não é um modelo binário .glb válido.`
-          );
+        const validation = validateGlbV2Buffer(buffer);
+        if (!validation.valid) {
+          throw new Error(validation.reason || `Modelo ${MODEL_RELATIVE_PATH} inválido.`);
         }
 
         glbBuffer = buffer;
       } catch (err) {
-        if (err instanceof DOMException && err.name === 'AbortError') return;
-        if (!disposed) {
-          const message =
-            err instanceof Error
-              ? err.message
-              : `Não foi possível carregar ${MODEL_RELATIVE_PATH}.`;
-          setErrorMessage(message);
-          setStatus('error');
+        clearFetchTimeout();
+        if (disposed) return;
+
+        if (err instanceof DOMException && err.name === 'AbortError') {
+          if (timedOut) {
+            setErrorMessage(
+              `Tempo limite excedido ao transferir ${MODEL_RELATIVE_PATH}. Verifica a ligação e tenta novamente.`
+            );
+            setStatus('error');
+          }
+          return;
         }
+
+        const message =
+          err instanceof Error
+            ? err.message
+            : `Não foi possível carregar ${MODEL_RELATIVE_PATH}.`;
+        setErrorMessage(message);
+        setStatus('error');
         return;
+      } finally {
+        clearFetchTimeout();
       }
 
       if (disposed) return;
 
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isTouchDevice =
+        window.matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
+      const initialMaxDpr = isTouchDevice ? 1.5 : 2;
 
       let renderer: THREE.WebGLRenderer;
       try {
         renderer = new THREE.WebGLRenderer({
-          antialias: !isSoftwareGl,
+          canvas,
+          context: gl2,
+          antialias: true,
           alpha: true,
           powerPreference: 'high-performance',
         });
       } catch {
-        setStatus('no-webgl');
-        setErrorMessage('Não foi possível inicializar o contexto WebGL neste dispositivo.');
+        if (!disposed) {
+          setStatus('no-webgl');
+          setErrorMessage('Não foi possível inicializar o motor WebGL 2 neste dispositivo.');
+        }
         return;
       }
 
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.12;
-      renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
-      renderer.shadowMap.enabled = !isSoftwareGl;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, initialMaxDpr));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.autoUpdate = false;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.domElement.style.display = 'block';
       renderer.domElement.style.width = '100%';
       renderer.domElement.style.height = '100%';
-      renderer.domElement.style.touchAction = 'none';
-
-      mountEl.innerHTML = '';
-      mountEl.appendChild(renderer.domElement);
 
       const scene = new THREE.Scene();
       scene.background = new THREE.Color(0x0b0f17);
       scene.fog = new THREE.FogExp2(0x0b0f17, 0.042);
 
-      const initWidth = Math.max(1, mountEl.clientWidth || containerEl.clientWidth);
-      const initHeight = Math.max(1, mountEl.clientHeight || containerEl.clientHeight);
+      const initWidth = Math.max(1, wrapperEl.clientWidth || containerEl.clientWidth);
+      const initHeight = Math.max(1, wrapperEl.clientHeight || containerEl.clientHeight);
       const camera = new THREE.PerspectiveCamera(35, initWidth / initHeight, 0.05, 100);
       camera.position.set(3.2, 2.2, 3.4);
 
       const pmremGenerator = new THREE.PMREMGenerator(renderer);
-      const envTarget = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);
+      const roomEnv = new RoomEnvironment();
+      const envTarget = pmremGenerator.fromScene(roomEnv, 0.04);
       scene.environment = envTarget.texture;
+      roomEnv.dispose();
       pmremGenerator.dispose();
 
       // Iluminação equilibrada de estúdio (quente/frio + contorno âmbar)
@@ -275,18 +351,16 @@ export function TouchLightGlbViewer() {
 
       const keyLight = new THREE.DirectionalLight(0xfff4df, 2.15);
       keyLight.position.set(4.5, 6.4, 5.0);
-      if (!isSoftwareGl) {
-        keyLight.castShadow = true;
-        keyLight.shadow.mapSize.set(1024, 1024);
-        keyLight.shadow.camera.near = 1;
-        keyLight.shadow.camera.far = 22;
-        keyLight.shadow.camera.left = -4;
-        keyLight.shadow.camera.right = 4;
-        keyLight.shadow.camera.top = 4;
-        keyLight.shadow.camera.bottom = -4;
-        keyLight.shadow.bias = -0.0005;
-        keyLight.shadow.normalBias = 0.02;
-      }
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.set(1024, 1024);
+      keyLight.shadow.camera.near = 1;
+      keyLight.shadow.camera.far = 22;
+      keyLight.shadow.camera.left = -4;
+      keyLight.shadow.camera.right = 4;
+      keyLight.shadow.camera.top = 4;
+      keyLight.shadow.camera.bottom = -4;
+      keyLight.shadow.bias = -0.0005;
+      keyLight.shadow.normalBias = 0.02;
       scene.add(keyLight);
 
       const rimLight = new THREE.DirectionalLight(0xf59e0b, 1.25);
@@ -307,17 +381,19 @@ export function TouchLightGlbViewer() {
       scene.add(shadowPlane);
 
       const controls = new OrbitControls(camera, renderer.domElement);
+      // Preserva scroll vertical fluido em ecrãs táteis: definido APÓS OrbitControls
+      renderer.domElement.style.touchAction = 'pan-y';
       controls.enablePan = false;
-      controls.enableDamping = !isSoftwareGl;
-      controls.dampingFactor = 0.065;
+      controls.enableZoom = false; // Zoom por roda apenas após clique no modelo
+      controls.enableDamping = !prefersReducedMotion;
+      controls.dampingFactor = 0.075;
       controls.rotateSpeed = 0.82;
       controls.zoomSpeed = 0.85;
       controls.minDistance = 1.4;
       controls.maxDistance = 10.0;
       controls.minPolarAngle = 0.12;
       controls.maxPolarAngle = Math.PI * 0.58;
-      controls.autoRotate = !isSoftwareGl && !prefersReducedMotion;
-      controls.autoRotateSpeed = 0.68;
+      controls.autoRotate = false;
       controls.update();
 
       let loadedModel: THREE.Object3D | null = null;
@@ -329,42 +405,33 @@ export function TouchLightGlbViewer() {
       const desiredTarget = controls.target.clone();
       let transitioningCamera = false;
 
-      let isVisible = true;
-      let frameId = 0;
-      let renderBusy = false;
-      let renderDirty = false;
+      let isInViewport = true;
+      let isPageVisible = !document.hidden;
+      let isContextLost = false;
+      let frameId: number | null = null;
       let lastTimestamp = performance.now();
+      let consecutiveSlowFrames = 0;
+      let degradedMode = false;
 
-      function afterDraw(cb: () => void) {
-        const gl = renderer.getContext();
-        if (typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext) {
-          const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
-          gl.flush();
-          const poll = () => {
-            if (disposed) return;
-            const state = sync ? gl.getSyncParameter(sync, gl.SYNC_STATUS) : gl.SIGNALED;
-            if (state === gl.UNSIGNALED) {
-              frameId = window.setTimeout(poll, 5);
-            } else {
-              if (sync) gl.deleteSync(sync);
-              frameId = window.setTimeout(cb, 80);
-            }
-          };
-          frameId = window.setTimeout(poll, 5);
-        } else {
-          frameId = window.setTimeout(cb, 80);
+      const cancelPendingFrame = () => {
+        if (frameId !== null) {
+          window.cancelAnimationFrame(frameId);
+          frameId = null;
         }
-      }
+      };
 
-      function stepFrame(now: number) {
-        if (disposed) return;
-        renderDirty = false;
+      const canRenderNow = () =>
+        !disposed && isInViewport && isPageVisible && !isContextLost && loadedModel !== null;
+
+      const stepFrame = (now: number) => {
+        frameId = null;
+        if (!canRenderNow()) return;
 
         const delta = Math.min(0.05, Math.max(0.001, (now - lastTimestamp) / 1000));
         lastTimestamp = now;
 
         if (transitioningCamera) {
-          if (isSoftwareGl || prefersReducedMotion) {
+          if (prefersReducedMotion || degradedMode) {
             camera.position.copy(desiredCamPos);
             controls.target.copy(desiredTarget);
             transitioningCamera = false;
@@ -419,44 +486,70 @@ export function TouchLightGlbViewer() {
         }
 
         const controlsChanged = controls.update();
+
+        const renderStart = performance.now();
         renderer.render(scene, camera);
+        const renderDurationMs = performance.now() - renderStart;
 
-        const keepAnimating =
-          isVisible &&
-          (transitioningCamera ||
-            (controls.autoRotate && !isSoftwareGl) ||
-            (controlsChanged && !isSoftwareGl));
-
-        const done = () => {
-          if (disposed) return;
-          renderBusy = false;
-          if (renderDirty || keepAnimating) {
-            requestRender();
+        // Deteta fotogramas lentos reais sem adivinhar por nome de GPU
+        if (!degradedMode) {
+          if (renderDurationMs > SLOW_FRAME_THRESHOLD_MS) {
+            consecutiveSlowFrames += 1;
+            if (consecutiveSlowFrames >= SLOW_FRAMES_TO_DEGRADE) {
+              degradedMode = true;
+              renderer.setPixelRatio(1);
+              renderer.shadowMap.enabled = false;
+              keyLight.castShadow = false;
+              controls.enableDamping = false;
+              if (!disposed) {
+                setLowPowerMode(true);
+              }
+            }
+          } else {
+            consecutiveSlowFrames = 0;
           }
-        };
-
-        if (isSoftwareGl) {
-          afterDraw(done);
-        } else {
-          done();
         }
-      }
 
-      function requestRender() {
-        if (disposed || !isVisible) return;
-        if (renderBusy) {
-          renderDirty = true;
-          return;
+        if (canRenderNow() && (transitioningCamera || (controlsChanged && controls.enableDamping))) {
+          frameId = window.requestAnimationFrame(stepFrame);
         }
-        renderBusy = true;
+      };
+
+      const requestRender = () => {
+        if (!canRenderNow()) return;
+        if (frameId !== null) return;
+        lastTimestamp = performance.now();
         frameId = window.requestAnimationFrame(stepFrame);
-      }
+      };
+
+      const setWheelZoomActive = (enabled: boolean) => {
+        controls.enableZoom = enabled;
+        if (!disposed) {
+          setWheelZoomEnabled(enabled);
+        }
+      };
+
+      const handleCanvasPointerDown = () => {
+        if (!controls.enableZoom) {
+          setWheelZoomActive(true);
+        }
+      };
+
+      const handleDocumentPointerDown = (event: PointerEvent) => {
+        if (!controls.enableZoom) return;
+        if (event.target instanceof Node && !containerEl.contains(event.target)) {
+          setWheelZoomActive(false);
+        }
+      };
+
+      const handleKeyDown = (event: KeyboardEvent) => {
+        if (event.key === 'Escape' && controls.enableZoom) {
+          setWheelZoomActive(false);
+        }
+      };
 
       const handleControlsStart = () => {
         transitioningCamera = false;
-        if (controls.autoRotate) {
-          controls.autoRotate = false;
-        }
         requestRender();
       };
 
@@ -464,21 +557,42 @@ export function TouchLightGlbViewer() {
         requestRender();
       };
 
-      controls.addEventListener('start', handleControlsStart);
-      controls.addEventListener('change', handleControlsChange);
-
       const handleContextLost = (event: Event) => {
         event.preventDefault();
-        setErrorMessage('O contexto gráfico WebGL foi interrompido pelo navegador.');
-        setStatus('no-webgl');
+        isContextLost = true;
+        cancelPendingFrame();
+        if (!disposed) {
+          setErrorMessage(
+            'O contexto gráfico WebGL 2 foi interrompido pelo navegador. Clica em "Tentar novamente" para recarregar.'
+          );
+          setStatus('context-lost');
+        }
       };
 
       const handleContextRestored = () => {
+        if (disposed) return;
+        isContextLost = false;
         setErrorMessage('');
+        renderer.shadowMap.needsUpdate = true;
         setStatus('ready');
         requestRender();
       };
 
+      const handleVisibilityChange = () => {
+        isPageVisible = !document.hidden;
+        if (!isPageVisible) {
+          cancelPendingFrame();
+        } else {
+          requestRender();
+        }
+      };
+
+      controls.addEventListener('start', handleControlsStart);
+      controls.addEventListener('change', handleControlsChange);
+      renderer.domElement.addEventListener('pointerdown', handleCanvasPointerDown);
+      document.addEventListener('pointerdown', handleDocumentPointerDown);
+      document.addEventListener('keydown', handleKeyDown);
+      document.addEventListener('visibilitychange', handleVisibilityChange);
       renderer.domElement.addEventListener('webglcontextlost', handleContextLost);
       renderer.domElement.addEventListener('webglcontextrestored', handleContextRestored);
 
@@ -493,15 +607,16 @@ export function TouchLightGlbViewer() {
           requestRender();
         }
       });
-      resizeObserver.observe(mountEl);
+      resizeObserver.observe(wrapperEl);
 
       const intersectionObserver = new IntersectionObserver(
         (entries) => {
           const entry = entries[0];
           if (!entry) return;
-          isVisible = entry.isIntersecting;
-          if (isVisible) {
-            lastTimestamp = performance.now();
+          isInViewport = entry.isIntersecting;
+          if (!isInViewport) {
+            cancelPendingFrame();
+          } else {
             requestRender();
           }
         },
@@ -515,36 +630,38 @@ export function TouchLightGlbViewer() {
           desiredCamPos.copy(anchor.position);
           desiredTarget.copy(anchor.target);
           transitioningCamera = true;
-          controls.autoRotate =
-            viewId === 'exterior' && !isSoftwareGl && !prefersReducedMotion;
-          lastTimestamp = performance.now();
           requestRender();
         },
+        setWheelZoom: setWheelZoomActive,
       };
 
+      let sceneCleanedUp = false;
       cleanupScene = () => {
+        if (sceneCleanedUp) return;
+        sceneCleanedUp = true;
         controllerRef.current = null;
-        window.cancelAnimationFrame(frameId);
-        window.clearTimeout(frameId);
+        cancelPendingFrame();
         resizeObserver.disconnect();
         intersectionObserver.disconnect();
         controls.removeEventListener('start', handleControlsStart);
         controls.removeEventListener('change', handleControlsChange);
-        controls.dispose();
+        renderer.domElement.removeEventListener('pointerdown', handleCanvasPointerDown);
+        document.removeEventListener('pointerdown', handleDocumentPointerDown);
+        document.removeEventListener('keydown', handleKeyDown);
+        document.removeEventListener('visibilitychange', handleVisibilityChange);
         renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);
         renderer.domElement.removeEventListener('webglcontextrestored', handleContextRestored);
+        controls.dispose();
         if (loadedModel) {
           disposeObject3D(loadedModel);
           scene.remove(loadedModel);
+          loadedModel = null;
         }
         shadowGeo.dispose();
         shadowMat.dispose();
         shadowTex.dispose();
         envTarget.dispose();
         renderer.dispose();
-        if (renderer.domElement.parentElement === mountEl) {
-          mountEl.removeChild(renderer.domElement);
-        }
       };
 
       // Parse do ficheiro binário TouchLight.glb com GLTFLoader e enquadramento automático via Box3
@@ -562,8 +679,8 @@ export function TouchLightGlbViewer() {
 
           model.traverse((child) => {
             if (child instanceof THREE.Mesh) {
-              child.castShadow = !isSoftwareGl;
-              child.receiveShadow = !isSoftwareGl;
+              child.castShadow = true;
+              child.receiveShadow = true;
             }
           });
 
@@ -597,19 +714,18 @@ export function TouchLightGlbViewer() {
           scene.add(model);
 
           renderer.setSize(
-            Math.max(1, mountEl.clientWidth || containerEl.clientWidth),
-            Math.max(1, mountEl.clientHeight || containerEl.clientHeight),
+            Math.max(1, wrapperEl.clientWidth || containerEl.clientWidth),
+            Math.max(1, wrapperEl.clientHeight || containerEl.clientHeight),
             false
           );
-          if (!isSoftwareGl) {
-            renderer.compile(scene, camera);
-          }
+          // Atualiza o shadow map apenas uma vez após o posicionamento final do modelo
+          renderer.shadowMap.needsUpdate = true;
 
           setStatus('ready');
-          lastTimestamp = performance.now();
           requestRender();
         },
         () => {
+          cleanupScene?.();
           if (!disposed) {
             setErrorMessage(
               `Ocorreu um erro ao interpretar a geometria de ${MODEL_RELATIVE_PATH}.`
@@ -624,10 +740,11 @@ export function TouchLightGlbViewer() {
 
     return () => {
       disposed = true;
+      clearFetchTimeout();
       abortController.abort();
       cleanupScene?.();
     };
-  }, [reloadToken]);
+  }, [reloadToken, canvasResetKey]);
 
   const handleSelectView = (viewId: ViewMode) => {
     setActiveView(viewId);
@@ -658,18 +775,23 @@ export function TouchLightGlbViewer() {
         </span>
         {status === 'ready' && (
           <span className="text-neutral-400">
-            Arraste para rodar · Scroll para aproximar
+            {wheelZoomEnabled
+              ? 'Arrasta para rodar · Roda do rato para aproximar'
+              : 'Arrasta para rodar · Clica no modelo para ativar o zoom'}
+            {lowPowerMode ? ' · Modo leve' : ''}
           </span>
         )}
       </div>
 
-      {/* Contentor isolado do canvas WebGL */}
+      {/* Contentor isolado do canvas WebGL 2 único */}
       <div
-        ref={canvasMountRef}
+        ref={canvasWrapperRef}
         className={`flex-1 w-full h-full cursor-grab active:cursor-grabbing ${
           status === 'ready' ? 'block' : 'hidden'
         }`}
-      />
+      >
+        <canvas key={canvasResetKey} ref={canvasRef} className="block w-full h-full" />
+      </div>
 
       {/* Estado de carregamento */}
       {status === 'loading' && (
@@ -682,8 +804,8 @@ export function TouchLightGlbViewer() {
         </div>
       )}
 
-      {/* Fallback visível para erro de rede (404) ou contexto WebGL */}
-      {(status === 'error' || status === 'no-webgl') && (
+      {/* Fallback visível para erro de rede (404), GLB inválido, falta de WebGL 2 ou perda de contexto */}
+      {(status === 'error' || status === 'no-webgl' || status === 'context-lost') && (
         <div
           role="alert"
           className="flex-1 w-full min-h-[300px] flex flex-col items-center justify-center p-6 sm:p-8 text-center bg-[radial-gradient(ellipse_75%_60%_at_50%_45%,rgba(245,158,11,0.05),transparent_72%)]"
@@ -691,26 +813,30 @@ export function TouchLightGlbViewer() {
           <Box className="w-7 h-7 text-[#f59e0b] mb-3.5" aria-hidden="true" />
           <p className="text-sm font-medium text-white">
             {status === 'no-webgl'
-              ? 'Visualizador 3D indisponível neste navegador'
-              : 'Não foi possível carregar o modelo 3D'}
+              ? 'WebGL 2 indisponível neste navegador'
+              : status === 'context-lost'
+                ? 'Contexto WebGL 2 interrompido'
+                : 'Não foi possível carregar o modelo 3D'}
           </p>
           <p className="mt-2.5 text-xs sm:text-[13px] text-neutral-400 max-w-sm leading-relaxed">
             {errorMessage ||
-              `Verifique se o ficheiro ${MODEL_RELATIVE_PATH} está disponível em public/models/TouchLight.glb.`}
+              `Verifica se o ficheiro ${MODEL_RELATIVE_PATH} está disponível em public/models/TouchLight.glb.`}
           </p>
 
-          <button
-            type="button"
-            onClick={handleRetry}
-            className="mt-5 inline-flex items-center justify-center gap-1.5 px-4 min-h-[40px] text-xs font-medium text-neutral-200 hover:text-white bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.11] rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
-          >
-            <RefreshCw className="w-3.5 h-3.5 text-[#f59e0b]" aria-hidden="true" />
-            Tentar novamente
-          </button>
+          {status !== 'no-webgl' && (
+            <button
+              type="button"
+              onClick={handleRetry}
+              className="mt-5 inline-flex items-center justify-center gap-1.5 px-4 min-h-[40px] text-xs font-medium text-neutral-200 hover:text-white bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.11] rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
+            >
+              <RefreshCw className="w-3.5 h-3.5 text-[#f59e0b]" aria-hidden="true" />
+              Tentar novamente
+            </button>
+          )}
         </div>
       )}
 
-      {/* Barra inferior fixa de seleção de vistas (sem sobreposição nem corte de botões) */}
+      {/* Barra inferior fixa de seleção de vistas */}
       {status === 'ready' && (
         <div className="relative z-10 border-t border-white/[0.08] bg-[#0d1118] px-2.5 py-2.5 sm:px-3">
           <div

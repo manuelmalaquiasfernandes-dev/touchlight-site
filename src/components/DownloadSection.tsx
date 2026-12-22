@@ -13,32 +13,47 @@ import {
 } from 'lucide-react';
 import { TOUCHLIGHT_CONFIG } from '../config';
 import {
-  FALLBACK_RELEASE_METADATA,
-  ReleaseMetadata,
-  fetchLatestReleaseMetadata,
-  formatFileSizePt,
+  ManifestLoadState,
+  fetchLatestManifest,
+  formatFileSizeMiB,
+  formatReleaseDatePt,
 } from '../utils/releaseInfo';
 
 export function DownloadSection() {
-  const [release, setRelease] = useState<ReleaseMetadata>(FALLBACK_RELEASE_METADATA);
+  const [manifestState, setManifestState] = useState<ManifestLoadState>({ status: 'loading' });
   const [showAndroidGuide, setShowAndroidGuide] = useState(false);
 
   useEffect(() => {
+    const controller = new AbortController();
     let active = true;
-    void fetchLatestReleaseMetadata().then((data) => {
-      if (active) {
-        setRelease(data);
-      }
-    });
+
+    void fetchLatestManifest(controller.signal)
+      .then((manifest) => {
+        if (active) {
+          setManifestState({ status: 'ready', manifest });
+        }
+      })
+      .catch((err) => {
+        if (err instanceof DOMException && err.name === 'AbortError') return;
+        if (active) {
+          setManifestState({ status: 'error' });
+        }
+      });
+
     return () => {
       active = false;
+      controller.abort();
     };
   }, []);
 
-  const exeAsset = release.assets.exe;
-  const apkAsset = release.assets.apk;
-  const dmgAsset = release.assets.dmg;
-  const hasDmgRelease = release.hasDmgAsset;
+  const manifest = manifestState.status === 'ready' ? manifestState.manifest : null;
+  const manifestFailed = manifestState.status === 'error';
+  const manifestLoading = manifestState.status === 'loading';
+
+  const winAsset = manifest?.platforms.windows ?? null;
+  const apkAsset = manifest?.platforms.android ?? null;
+  const dmgAsset = manifest?.platforms.macos ?? null;
+  const releaseDate = manifest ? formatReleaseDatePt(manifest.publishedAt) : '';
 
   return (
     <section
@@ -54,51 +69,120 @@ export function DownloadSection() {
             Gratuito em Modo 3D para todas as plataformas
           </h2>
           <p className="mt-3.5 sm:mt-4 text-[15px] sm:text-base text-neutral-300 leading-relaxed">
-            Descarregue grátis e comece a programar os seus espetáculos em minutos — sem registo nem
+            Descarrega grátis e começa a programar os teus espetáculos em minutos — sem registo nem
             mensalidades.
           </p>
+          {manifest && (
+            <p className="mt-2.5 text-xs text-neutral-400 tabular-nums">
+              Release pública ativa:{' '}
+              <a
+                href={manifest.releaseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-neutral-200 hover:text-[#f59e0b] underline underline-offset-4 transition-colors"
+              >
+                {manifest.tag}
+              </a>
+              {releaseDate ? ` · ${releaseDate}` : ''}
+            </p>
+          )}
         </div>
+
+        {/* Aviso quando o manifesto /latest.json não pode ser lido */}
+        {manifestFailed && (
+          <div
+            role="alert"
+            className="mb-6 rounded-xl bg-[#0f131b] border border-[#f59e0b]/30 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          >
+            <div className="flex items-start gap-3">
+              <AlertCircle className="w-5 h-5 text-[#f59e0b] shrink-0 mt-0.5" aria-hidden="true" />
+              <div>
+                <p className="text-sm font-medium text-white">
+                  Disponibilidade por confirmar
+                </p>
+                <p className="mt-1 text-xs sm:text-[13px] text-neutral-400 leading-relaxed">
+                  Não foi possível ler o manifesto oficial de versões neste momento. Consulta a
+                  página de releases no GitHub para descarregar e confirmar os ficheiros publicados.
+                </p>
+              </div>
+            </div>
+            <a
+              href={TOUCHLIGHT_CONFIG.releasesPageUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 min-h-[42px] text-xs font-semibold text-[#080a0f] bg-[#f59e0b] hover:bg-[#fbbf24] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
+            >
+              Abrir GitHub Releases
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            </a>
+          </div>
+        )}
 
         {/* Grelha 2×2 de Plataformas: Windows, Android/Tablet, macOS e iPhone/iPad */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 items-stretch">
-          {/* Cartão 1: Windows 10 / 11 (.exe) */}
+          {/* Cartão 1: Instalador Windows (.exe) */}
           <article className="bg-[#0f131b] border border-white/[0.08] rounded-xl p-5 sm:p-7 flex flex-col justify-between">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
                 <Monitor className="w-6 h-6 text-[#f59e0b] shrink-0" aria-hidden="true" />
                 <span className="text-xs text-neutral-400 tabular-nums">
                   Windows 10 / 11 · 64-bit · .exe
-                  {exeAsset?.sizeBytes ? ` · ${formatFileSizePt(exeAsset.sizeBytes)}` : ''}
+                  {winAsset ? ` · ${formatFileSizeMiB(winAsset.size)}` : ''}
                 </span>
               </div>
 
               <h3 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
-                Windows
+                Instalador Windows
               </h3>
               <p className="mt-3 text-sm sm:text-[15px] text-neutral-300 leading-relaxed">
-                Executável direto <span className="text-white font-medium">TouchLight.exe</span> com
-                interface de 2 universos DMX512, visualizador 3D integrado e ligação imediata a
+                Executável oficial <span className="text-white font-medium">TouchLight.exe</span>{' '}
+                com interface de 2 universos DMX512, visualizador 3D integrado e ligação imediata a
                 tablets e telemóveis por QR Code (Wi-Fi, Hotspot ou USB-C).
               </p>
             </div>
 
             <div className="mt-7 pt-6 border-t border-white/[0.07] space-y-4">
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3">
-                <a
-                  href={TOUCHLIGHT_CONFIG.windowsDownloadUrl}
-                  rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[46px] text-sm font-semibold text-[#080a0f] bg-[#f59e0b] hover:bg-[#fbbf24] rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
-                >
-                  <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  Descarregar TouchLight.exe
-                </a>
+                {winAsset ? (
+                  <a
+                    href={winAsset.browser_download_url}
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[46px] text-sm font-semibold text-[#080a0f] bg-[#f59e0b] hover:bg-[#fbbf24] rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
+                  >
+                    <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    Descarregar Instalador Windows
+                  </a>
+                ) : manifestFailed ? (
+                  <a
+                    href={TOUCHLIGHT_CONFIG.releasesPageUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[46px] text-sm font-medium text-white bg-white/[0.06] hover:bg-white/[0.11] border border-white/[0.12] rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
+                  >
+                    <ExternalLink className="w-4 h-4 text-[#f59e0b] shrink-0" aria-hidden="true" />
+                    Ver Releases no GitHub
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    disabled
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[46px] text-sm font-medium text-neutral-400 bg-white/[0.04] border border-white/[0.08] rounded-lg cursor-not-allowed whitespace-nowrap"
+                  >
+                    <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    {manifestLoading ? 'A verificar versão…' : 'Indisponível nesta release'}
+                  </button>
+                )}
 
-                <span className="text-xs text-neutral-400 text-center sm:text-left">
-                  GitHub Releases · Última versão
+                <span className="text-xs text-neutral-400 text-center sm:text-left tabular-nums">
+                  {winAsset && manifest
+                    ? `GitHub Releases · ${manifest.tag}`
+                    : manifestFailed
+                      ? 'Disponibilidade por confirmar'
+                      : 'GitHub Releases'}
                 </span>
               </div>
 
-              {/* Nota honesta sobre Windows SmartScreen junto ao botão */}
+              {/* Nota transparente sobre Windows SmartScreen sem sugerir desativar proteções */}
               <div className="rounded-lg bg-white/[0.025] border border-white/[0.07] p-3.5 flex items-start gap-2.5">
                 <AlertCircle
                   className="w-4 h-4 text-[#f59e0b] shrink-0 mt-0.5"
@@ -106,9 +190,9 @@ export function DownloadSection() {
                 />
                 <p className="text-xs text-neutral-400 leading-relaxed">
                   <span className="text-neutral-200 font-medium">Nota (Windows SmartScreen):</span>{' '}
-                  por ser software independente, o Windows pode mostrar um aviso na primeira
-                  execução — clique em <span className="text-neutral-200">Mais informações</span> →{' '}
-                  <span className="text-neutral-200">Executar mesmo assim</span>.
+                  por ser software independente, o Windows SmartScreen pode pedir confirmação antes
+                  de abrir o instalador. Em computadores geridos (ex.: escolas ou Smart App Control
+                  ativo), confirma a política do sistema.
                 </p>
               </div>
             </div>
@@ -121,7 +205,7 @@ export function DownloadSection() {
                 <TabletSmartphone className="w-6 h-6 text-[#f59e0b] shrink-0" aria-hidden="true" />
                 <span className="text-xs text-neutral-400 tabular-nums">
                   Android · Tablet &amp; Telemóvel · .apk
-                  {apkAsset?.sizeBytes ? ` · ${formatFileSizePt(apkAsset.sizeBytes)}` : ''}
+                  {apkAsset ? ` · ${formatFileSizeMiB(apkAsset.size)}` : ''}
                 </span>
               </div>
 
@@ -130,8 +214,8 @@ export function DownloadSection() {
               </h3>
               <p className="mt-3 text-sm sm:text-[15px] text-neutral-300 leading-relaxed">
                 Aplicação autónoma <span className="text-white font-medium">TouchLight.apk</span>{' '}
-                otimizada para ecrãs tácteis. Opere o espetáculo diretamente ou ligue ao PC em
-                segundos:
+                otimizada para ecrãs tácteis. Opera o espetáculo diretamente ou liga ao computador
+                em segundos:
               </p>
 
               <div className="mt-5 space-y-3">
@@ -139,7 +223,7 @@ export function DownloadSection() {
                   <Usb className="w-4 h-4 text-[#f59e0b] shrink-0 mt-0.5" aria-hidden="true" />
                   <p className="text-xs sm:text-[13px] text-neutral-400 leading-relaxed">
                     <span className="text-neutral-200 font-medium">Modo autónomo por USB-C:</span>{' '}
-                    ligue a interface DMX512 diretamente ao tablet ou telemóvel Android sem portátil.
+                    liga a interface DMX512 diretamente ao tablet ou telemóvel Android sem portátil.
                   </p>
                 </div>
 
@@ -147,7 +231,7 @@ export function DownloadSection() {
                   <QrCode className="w-4 h-4 text-[#f59e0b] shrink-0 mt-0.5" aria-hidden="true" />
                   <p className="text-xs sm:text-[13px] text-neutral-400 leading-relaxed">
                     <span className="text-neutral-200 font-medium">Controlo remoto por QR Code:</span>{' '}
-                    sincronize com o PC via Wi-Fi, Hotspot ou cabo USB-C.
+                    sincroniza com o computador via Wi-Fi, Hotspot ou cabo USB-C.
                   </p>
                 </div>
               </div>
@@ -155,21 +239,46 @@ export function DownloadSection() {
 
             <div className="mt-7 pt-6 border-t border-white/[0.07] space-y-4">
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3">
-                <a
-                  href={TOUCHLIGHT_CONFIG.androidDownloadUrl}
-                  rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[46px] text-sm font-semibold text-[#080a0f] bg-[#f59e0b] hover:bg-[#fbbf24] rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
-                >
-                  <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  Descarregar TouchLight.apk
-                </a>
+                {apkAsset ? (
+                  <a
+                    href={apkAsset.browser_download_url}
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[46px] text-sm font-semibold text-[#080a0f] bg-[#f59e0b] hover:bg-[#fbbf24] rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
+                  >
+                    <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    Descarregar TouchLight.apk
+                  </a>
+                ) : manifestFailed ? (
+                  <a
+                    href={TOUCHLIGHT_CONFIG.releasesPageUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[46px] text-sm font-medium text-white bg-white/[0.06] hover:bg-white/[0.11] border border-white/[0.12] rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
+                  >
+                    <ExternalLink className="w-4 h-4 text-[#f59e0b] shrink-0" aria-hidden="true" />
+                    Ver Releases no GitHub
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    disabled
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[46px] text-sm font-medium text-neutral-400 bg-white/[0.04] border border-white/[0.08] rounded-lg cursor-not-allowed whitespace-nowrap"
+                  >
+                    <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    {manifestLoading ? 'A verificar versão…' : 'Indisponível nesta release'}
+                  </button>
+                )}
 
-                <span className="text-xs text-neutral-400 text-center sm:text-left">
-                  GitHub Releases · Última versão
+                <span className="text-xs text-neutral-400 text-center sm:text-left tabular-nums">
+                  {apkAsset && manifest
+                    ? `GitHub Releases · ${manifest.tag}`
+                    : manifestFailed
+                      ? 'Disponibilidade por confirmar'
+                      : 'GitHub Releases'}
                 </span>
               </div>
 
-              {/* Nota discreta + instruções expansíveis de instalação do APK */}
+              {/* Nota discreta + instruções expansíveis de instalação direta do APK */}
               <div className="rounded-lg bg-white/[0.025] border border-white/[0.07] p-3.5">
                 <p className="text-xs text-neutral-400 leading-relaxed">
                   Aplicação oficial distribuída diretamente fora da Play Store para acesso USB DMX
@@ -191,17 +300,16 @@ export function DownloadSection() {
                     className="mt-2.5 pt-2.5 border-t border-white/[0.07] space-y-1.5 text-xs text-neutral-400 leading-relaxed"
                   >
                     <p>
-                      • Em equipamentos Samsung, pode ser necessário desativar temporariamente o
-                      Bloqueador Automático (Definições → Segurança e Privacidade → Bloqueador
-                      Automático) apenas durante a instalação.
+                      • Abre o ficheiro <span className="text-neutral-200">TouchLight.apk</span> a
+                      partir das transferências do teu dispositivo Android.
                     </p>
                     <p>
-                      • Se o Google Play Protect apresentar um aviso por ser uma instalação direta,
-                      seleciona &apos;Mais detalhes&apos; → &apos;Transferir/Instalar mesmo
-                      assim&apos;.
+                      • Por ser uma instalação direta fora da Play Store, o Android pode pedir
+                      confirmação de origem do navegador e verificação do Google Play Protect antes
+                      de instalar.
                     </p>
                     <p>
-                      • Após instalar, podes voltar a ativar o Bloqueador Automático normalmente.
+                      • Confirma sempre que o ficheiro provém do endereço oficial antes de avançar.
                     </p>
                   </div>
                 )}
@@ -209,21 +317,24 @@ export function DownloadSection() {
             </div>
           </article>
 
-          {/* Cartão 3: macOS (.dmg — Em breve se ainda não existir release) */}
+          {/* Cartão 3: macOS (.dmg — desativado se não existir asset com SHA-256) */}
           <article className="bg-[#0f131b] border border-white/[0.08] rounded-xl p-5 sm:p-7 flex flex-col justify-between">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
                 <Laptop className="w-6 h-6 text-[#f59e0b] shrink-0" aria-hidden="true" />
                 <span className="text-xs text-neutral-400 tabular-nums">
                   macOS · .dmg
-                  {hasDmgRelease ? (
-                    dmgAsset?.sizeBytes ? ` · ${formatFileSizePt(dmgAsset.sizeBytes)}` : ''
+                  {dmgAsset ? (
+                    ` · ${formatFileSizeMiB(dmgAsset.size)}`
+                  ) : manifestFailed ? (
+                    <>
+                      <span className="text-neutral-600 mx-1" aria-hidden="true">·</span>
+                      <span className="text-neutral-300">Disponibilidade por confirmar</span>
+                    </>
                   ) : (
                     <>
                       <span className="text-neutral-600 mx-1" aria-hidden="true">·</span>
-                      <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium text-[#f59e0b] bg-[#f59e0b]/10 border border-[#f59e0b]/25 rounded">
-                        Em breve
-                      </span>
+                      <span className="text-[#f59e0b] font-medium">Em preparação</span>
                     </>
                   )}
                 </span>
@@ -232,26 +343,78 @@ export function DownloadSection() {
               <h3 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
                 macOS
               </h3>
-              <p className="mt-3 text-sm sm:text-[15px] text-neutral-300 leading-relaxed">
-                Instalador <span className="text-white font-medium">TouchLight.dmg</span> para Mac
-                com interface DMX512 de 2 universos, visualizador 3D integrado e ligação multi-toque
-                por QR Code a iPad, iPhone ou Android.
-              </p>
+
+              {dmgAsset ? (
+                <p className="mt-3 text-sm sm:text-[15px] text-neutral-300 leading-relaxed">
+                  Instalador <span className="text-white font-medium">TouchLight.dmg</span> para Mac
+                  com interface DMX512 de 2 universos, visualizador 3D integrado e ligação
+                  multi-toque por QR Code a iPad, iPhone ou Android.
+                </p>
+              ) : manifestFailed ? (
+                <p className="mt-3 text-sm sm:text-[15px] text-neutral-300 leading-relaxed">
+                  Disponibilidade por confirmar. Consulta diretamente as releases públicas no GitHub
+                  ou abre a versão web no navegador.
+                </p>
+              ) : (
+                <p className="mt-3 text-sm sm:text-[15px] text-neutral-300 leading-relaxed">
+                  Ainda não há instalador para macOS. Podes experimentar a versão web. O palco 3D
+                  requer WebGL 2. Para controlar um espetáculo por QR, abre a ligação gerada pelo
+                  computador na mesma rede.
+                </p>
+              )}
             </div>
 
-            <div className="mt-7 pt-6 border-t border-white/[0.07] flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3">
-              <a
-                href={TOUCHLIGHT_CONFIG.macosDownloadUrl}
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[46px] text-sm font-medium text-white bg-white/[0.06] hover:bg-white/[0.11] border border-white/[0.12] rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
-              >
-                <Download className="w-4 h-4 text-[#f59e0b] shrink-0" aria-hidden="true" />
-                Descarregar TouchLight.dmg
-              </a>
+            <div className="mt-7 pt-6 border-t border-white/[0.07] space-y-4">
+              {dmgAsset ? (
+                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3">
+                  <a
+                    href={dmgAsset.browser_download_url}
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[46px] text-sm font-semibold text-[#080a0f] bg-[#f59e0b] hover:bg-[#fbbf24] rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
+                  >
+                    <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    Descarregar TouchLight.dmg
+                  </a>
 
-              <span className="text-xs text-neutral-400 text-center sm:text-left">
-                {hasDmgRelease ? 'GitHub Releases · Última versão' : 'Em breve nas Releases'}
-              </span>
+                  <span className="text-xs text-neutral-400 text-center sm:text-left tabular-nums">
+                    GitHub Releases · {manifest?.tag}
+                  </span>
+                </div>
+              ) : manifestFailed ? (
+                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+                  <a
+                    href={TOUCHLIGHT_CONFIG.releasesPageUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[46px] text-sm font-medium text-white bg-white/[0.06] hover:bg-white/[0.11] border border-white/[0.12] rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
+                  >
+                    <ExternalLink className="w-4 h-4 text-[#f59e0b] shrink-0" aria-hidden="true" />
+                    Ver Releases no GitHub
+                  </a>
+                </div>
+              ) : (
+                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+                  <button
+                    type="button"
+                    disabled
+                    aria-disabled="true"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[46px] text-sm font-medium text-neutral-500 bg-white/[0.03] border border-white/[0.08] rounded-lg cursor-not-allowed whitespace-nowrap"
+                  >
+                    <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    Em preparação
+                  </button>
+
+                  <a
+                    href={TOUCHLIGHT_CONFIG.webAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[46px] text-sm font-medium text-white bg-white/[0.06] hover:bg-white/[0.11] border border-white/[0.12] rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
+                  >
+                    <ExternalLink className="w-4 h-4 text-[#f59e0b] shrink-0" aria-hidden="true" />
+                    Abrir versão web
+                  </a>
+                </div>
+              )}
             </div>
           </article>
 
@@ -270,10 +433,21 @@ export function DownloadSection() {
               </h3>
               <p className="mt-3 text-sm sm:text-[15px] text-neutral-300 leading-relaxed">
                 No iPhone e iPad o TouchLight funciona diretamente em modo{' '}
-                <span className="text-white font-medium">Web App</span> em ecrã inteiro, sem
-                precisar de ficheiros <span className="font-mono text-xs text-neutral-200">.apk</span>{' '}
-                nem App Store — pronto para o modo 3D e controlo por QR Code com o PC.
+                <span className="text-white font-medium">Web App</span> no Safari, sem precisar de
+                ficheiros <span className="font-mono text-xs text-neutral-200">.apk</span> nem App
+                Store.
               </p>
+
+              <div className="mt-5 space-y-3">
+                <div className="flex items-start gap-3">
+                  <QrCode className="w-4 h-4 text-[#f59e0b] shrink-0 mt-0.5" aria-hidden="true" />
+                  <p className="text-xs sm:text-[13px] text-neutral-400 leading-relaxed">
+                    <span className="text-neutral-200 font-medium">Sem DMX por USB no iOS/iPadOS:</span>{' '}
+                    para controlar o espetáculo remotamente, lê o QR Code gerado pelo computador na
+                    mesma rede.
+                  </p>
+                </div>
+              </div>
             </div>
 
             <div className="mt-7 pt-6 border-t border-white/[0.07] space-y-4">
@@ -285,7 +459,7 @@ export function DownloadSection() {
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[46px] text-sm font-medium text-white bg-white/[0.06] hover:bg-white/[0.11] border border-white/[0.12] rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
                 >
                   <ExternalLink className="w-4 h-4 text-[#f59e0b] shrink-0" aria-hidden="true" />
-                  Abrir Web App
+                  Abrir versão web
                 </a>
 
                 <span className="text-xs text-neutral-400 text-center sm:text-left">

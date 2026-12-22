@@ -1,31 +1,50 @@
-﻿name: Deploy to Cloudflare Pages
+name: Deploy TouchLight Site (Cloudflare Pages)
 
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
+  workflow_dispatch:
+  repository_dispatch:
+    types:
+      - touchlight-release-published
+
+permissions:
+  contents: read
+  deployments: write
+
+concurrency:
+  group: cloudflare-pages-production
+  cancel-in-progress: true
 
 jobs:
-  deploy:
+  build-and-deploy:
+    name: Build & Deploy to Cloudflare Pages
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      deployments: write
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: 20
+          cache: npm
 
       - name: Install dependencies
-        run: npm install --legacy-peer-deps
+        run: npm ci
 
-      - name: Build
+      - name: Type-check
+        run: npm run lint
+
+      - name: Generate latest.json & Build production bundle
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm run build
 
-      - name: Deploy to Cloudflare Pages
+      - name: Deploy dist/ to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=touchlight --branch=main
+          command: pages deploy dist --project-name=touchlight-93e

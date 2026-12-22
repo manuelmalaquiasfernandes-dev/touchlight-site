@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-22T21:27:59.419Z",
+  "version": "3.3.3",
+  "tag": "v3.3.3",
+  "publishedAt": "2026-12-21T22:27:27Z",
+  "releaseUrl": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/tag/v3.3.3",
+  "notes": "Build automatico (v3.3.3)\n\nTouchLight.apk: E9A4B9214EADA162871832E302A8C13D65D390C56871E4F36E89F83571512D00\nTouchLight.exe: 3EDB40E0C1389A00CC378DB9291BFD27DE5D34C00BCCA7507B020B9D02B7A0C7",
+  "platforms": {
+    "windows": {
+      "name": "TouchLight.exe",
+      "size": 124317179,
+      "sha256": "3edb40e0c1389a00cc378db9291bfd27de5d34c00bcca7507b020b9d02b7a0c7",
+      "browser_download_url": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/download/v3.3.3/TouchLight.exe"
+    },
+    "android": {
+      "name": "TouchLight.apk",
+      "size": 4823214,
+      "sha256": "e9a4b9214eada162871832e302a8c13d65d390c56871e4f36e89f83571512d00",
+      "browser_download_url": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/download/v3.3.3/TouchLight.apk"
+    },
+    "macos": null
+  }
+}

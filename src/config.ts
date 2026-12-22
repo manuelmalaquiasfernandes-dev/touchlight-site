@@ -3,16 +3,9 @@ export const TOUCHLIGHT_CONFIG = {
   publisherName: 'Manuel Malaquias Fernandes',
   publisherHandle: 'manuelmalaquiasfernandes-dev',
   email: 'touchlight.geral@gmail.com',
-  demoAppUrl: 'https://touchlight-dmx.netlify.app/?demo=1',
-  webAppUrl: 'https://touchlight-dmx.netlify.app/',
+  demoAppUrl: 'https://touchlight-dmx.pages.dev/?demo=1',
+  webAppUrl: 'https://touchlight-dmx.pages.dev/',
   releasesPageUrl:
     'https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases',
-  latestReleaseApiUrl:
-    'https://api.github.com/repos/manuelmalaquiasfernandes-dev/touchlight-releases/releases/latest',
-  windowsDownloadUrl:
-    'https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/latest/download/TouchLight.exe',
-  androidDownloadUrl:
-    'https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/latest/download/TouchLight.apk',
-  macosDownloadUrl:
-    'https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/latest/download/TouchLight.dmg',
+  latestManifestPath: 'latest.json',
 } as const;

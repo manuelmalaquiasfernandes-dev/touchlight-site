@@ -1,151 +1,154 @@
 import { TOUCHLIGHT_CONFIG } from '../config';
 
-export interface ReleaseAssetInfo {
+export interface PlatformAsset {
   name: string;
-  sizeBytes: number;
+  size: number;
   sha256: string;
+  browser_download_url: string;
 }
 
-export interface ReleaseMetadata {
-  tagName: string;
+export interface ReleaseManifest {
+  version: string;
+  tag: string;
   publishedAt: string;
   releaseUrl: string;
-  hasDmgAsset: boolean;
-  assets: {
-    exe?: ReleaseAssetInfo;
-    apk?: ReleaseAssetInfo;
-    dmg?: ReleaseAssetInfo;
+  notes: string;
+  platforms: {
+    windows: PlatformAsset | null;
+    android: PlatformAsset | null;
+    macos: PlatformAsset | null;
   };
 }
 
-/**
- * Metadados e checksums SHA-256 verificados da última Release pública conhecida.
- * Atualizados automaticamente no cliente a partir da API oficial de GitHub Releases.
- */
-export const FALLBACK_RELEASE_METADATA: ReleaseMetadata = {
-  tagName: 'v3.3.2',
-  publishedAt: '2026-12-21T16:08:47Z',
-  releaseUrl:
-    'https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/tag/v3.3.2',
-  hasDmgAsset: false,
-  assets: {
-    exe: {
-      name: 'TouchLight.exe',
-      sizeBytes: 386375765,
-      sha256: '352adb685cdba85107eeef536f0ae2b3ee2122111100ae7411b6d6f3d4ec872b',
-    },
-    apk: {
-      name: 'TouchLight.apk',
-      sizeBytes: 4821174,
-      sha256: '7fe15235c596de6cf96d6b181e0a06578898aed2ea34ed216ac554641c32aed9',
-    },
-  },
-};
+export type ManifestLoadState =
+  | { status: 'loading' }
+  | { status: 'ready'; manifest: ReleaseManifest }
+  | { status: 'error' };
 
 const SHA256_HEX_REGEX = /^[0-9a-f]{64}$/i;
 const TAG_REGEX = /^v?[0-9A-Za-z._-]{1,32}$/;
 const TRUSTED_RELEASE_PREFIX =
   'https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/';
 
-function parseSha256Digest(digest: unknown): string | null {
-  if (typeof digest !== 'string') return null;
-  const cleaned = digest.startsWith('sha256:') ? digest.slice(7).trim() : digest.trim();
-  return SHA256_HEX_REGEX.test(cleaned) ? cleaned.toLowerCase() : null;
+function getManifestUrl(): string {
+  const base = import.meta.env.BASE_URL || './';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  return `${normalizedBase}${TOUCHLIGHT_CONFIG.latestManifestPath}`;
 }
 
-function isTrustedReleaseUrl(url: unknown): url is string {
-  return typeof url === 'string' && url.startsWith(TRUSTED_RELEASE_PREFIX);
+function parseValidatedAsset(
+  raw: unknown,
+  expectedTag: string,
+  expectedFileName: string
+): PlatformAsset | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const record = raw as Record<string, unknown>;
+
+  const name = typeof record.name === 'string' ? record.name : '';
+  const size = typeof record.size === 'number' && Number.isFinite(record.size) ? record.size : 0;
+  const sha256 = typeof record.sha256 === 'string' ? record.sha256.trim().toLowerCase() : '';
+  const browserDownloadUrl =
+    typeof record.browser_download_url === 'string' ? record.browser_download_url.trim() : '';
+
+  const expectedDownloadUrl = `${TRUSTED_RELEASE_PREFIX}download/${encodeURIComponent(
+    expectedTag
+  )}/${expectedFileName}`;
+
+  if (
+    name !== expectedFileName ||
+    size <= 0 ||
+    !SHA256_HEX_REGEX.test(sha256) ||
+    browserDownloadUrl !== expectedDownloadUrl
+  ) {
+    return null;
+  }
+
+  return {
+    name,
+    size,
+    sha256,
+    browser_download_url: browserDownloadUrl,
+  };
 }
 
-export async function fetchLatestReleaseMetadata(): Promise<ReleaseMetadata> {
+export async function fetchLatestManifest(signal?: AbortSignal): Promise<ReleaseManifest> {
   const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), 6000);
+  const timeoutId = window.setTimeout(() => controller.abort(), 8000);
+
+  const onExternalAbort = () => controller.abort();
+  signal?.addEventListener('abort', onExternalAbort, { once: true });
 
   try {
-    const response = await fetch(TOUCHLIGHT_CONFIG.latestReleaseApiUrl, {
+    const response = await fetch(getManifestUrl(), {
       method: 'GET',
+      cache: 'no-cache',
       headers: {
-        Accept: 'application/vnd.github+json',
+        Accept: 'application/json',
       },
       signal: controller.signal,
     });
 
     if (!response.ok) {
-      return FALLBACK_RELEASE_METADATA;
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const contentType = response.headers.get('content-type') || '';
+    if (contentType.includes('text/html')) {
+      throw new Error('Manifesto inválido (HTML recebido)');
     }
 
     const data: unknown = await response.json();
     if (!data || typeof data !== 'object') {
-      return FALLBACK_RELEASE_METADATA;
+      throw new Error('JSON de manifesto inválido');
     }
 
     const record = data as Record<string, unknown>;
-    const tagName =
-      typeof record.tag_name === 'string' && TAG_REGEX.test(record.tag_name)
-        ? record.tag_name
-        : FALLBACK_RELEASE_METADATA.tagName;
-
-    const publishedAt =
-      typeof record.published_at === 'string'
-        ? record.published_at
-        : FALLBACK_RELEASE_METADATA.publishedAt;
-
-    const releaseUrl = isTrustedReleaseUrl(record.html_url)
-      ? record.html_url
-      : TOUCHLIGHT_CONFIG.releasesPageUrl;
-
-    const assets: ReleaseMetadata['assets'] = {};
-    let hasDmgAsset = false;
-
-    if (Array.isArray(record.assets)) {
-      for (const rawAsset of record.assets) {
-        if (!rawAsset || typeof rawAsset !== 'object') continue;
-        const asset = rawAsset as Record<string, unknown>;
-        const name = typeof asset.name === 'string' ? asset.name : '';
-        const sizeBytes =
-          typeof asset.size === 'number' && Number.isFinite(asset.size) && asset.size > 0
-            ? asset.size
-            : 0;
-
-        if (name === 'TouchLight.dmg') {
-          hasDmgAsset = true;
-        }
-
-        const sha256 = parseSha256Digest(asset.digest);
-        if (!sha256) continue;
-
-        if (name === 'TouchLight.exe') {
-          assets.exe = { name, sizeBytes, sha256 };
-        } else if (name === 'TouchLight.apk') {
-          assets.apk = { name, sizeBytes, sha256 };
-        } else if (name === 'TouchLight.dmg') {
-          assets.dmg = { name, sizeBytes, sha256 };
-        }
-      }
+    const tag = typeof record.tag === 'string' ? record.tag.trim() : '';
+    if (!TAG_REGEX.test(tag)) {
+      throw new Error('Tag ausente ou inválida no manifesto');
     }
 
+    const version =
+      typeof record.version === 'string' && record.version.trim()
+        ? record.version.trim()
+        : tag.replace(/^v/i, '');
+
+    const publishedAt = typeof record.publishedAt === 'string' ? record.publishedAt : '';
+    const releaseUrl =
+      typeof record.releaseUrl === 'string' &&
+      record.releaseUrl.startsWith(TRUSTED_RELEASE_PREFIX)
+        ? record.releaseUrl
+        : TOUCHLIGHT_CONFIG.releasesPageUrl;
+
+    const notes = typeof record.notes === 'string' ? record.notes : '';
+    const rawPlatforms =
+      record.platforms && typeof record.platforms === 'object'
+        ? (record.platforms as Record<string, unknown>)
+        : {};
+
     return {
-      tagName,
+      version,
+      tag,
       publishedAt,
       releaseUrl,
-      hasDmgAsset,
-      assets: {
-        exe: assets.exe ?? FALLBACK_RELEASE_METADATA.assets.exe,
-        apk: assets.apk ?? FALLBACK_RELEASE_METADATA.assets.apk,
-        dmg: assets.dmg,
+      notes,
+      platforms: {
+        windows: parseValidatedAsset(rawPlatforms.windows, tag, 'TouchLight.exe'),
+        android: parseValidatedAsset(rawPlatforms.android, tag, 'TouchLight.apk'),
+        macos: parseValidatedAsset(rawPlatforms.macos, tag, 'TouchLight.dmg'),
       },
     };
-  } catch {
-    return FALLBACK_RELEASE_METADATA;
   } finally {
     window.clearTimeout(timeoutId);
+    signal?.removeEventListener('abort', onExternalAbort);
   }
 }
 
-export function formatFileSizePt(bytes: number): string {
+/** Formatação rigorosa em mebibytes (1 MiB = 1024² bytes) */
+export function formatFileSizeMiB(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return '';
-  const mb = bytes / (1024 * 1024);
-  return `${mb.toLocaleString('pt-PT', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} MB`;
+  const mib = bytes / (1024 * 1024);
+  return `${mib.toLocaleString('pt-PT', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} MiB`;
 }
 
 export function formatReleaseDatePt(isoDate: string): string {
