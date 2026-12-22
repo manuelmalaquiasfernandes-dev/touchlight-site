@@ -1,0 +1,6 @@
+{
+  "summary":  "Plano de implementação para integrar o visualizador 3D TouchLightGlbViewer (TouchLight.glb) no HeroSection do site estático TouchLight e confirmar ausência de conflitos com o backend USB-C, o módulo Android touchlight_tablet e public/models/TouchLight.glb.",
+  "updatedAt":  "2026-12-22T00:52:21.126550437Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

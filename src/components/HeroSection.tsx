@@ -5,7 +5,7 @@ const HIGHLIGHTS = [
   {
     title: '2 Universos (1024 canais)',
     description:
-      'Controlo DMX512 estÃ¡vel para moving heads, projetores LED, barras e efeitos de palco em simultÃ¢neo.',
+      'Controlo DMX512 estável para moving heads, projetores LED, barras e efeitos de palco em simultâneo.',
     icon: Layers,
   },
   {
@@ -17,13 +17,13 @@ const HIGHLIGHTS = [
   {
     title: 'Controlo Multi-Toque em Tablet',
     description:
-      'Opere a partir da plateia ou do palco ligando tablet ou telemÃ³vel por Wi-Fi, Hotspot ou cabo USB-C.',
+      'Opere a partir da plateia ou do palco ligando tablet ou telemóvel por Wi-Fi, Hotspot ou cabo USB-C.',
     icon: TabletSmartphone,
   },
   {
     title: 'Sem Mensalidades',
     description:
-      'Software gratuito em modo 3D e Interface DMX e Visualizador 3D sem subscriÃ§Ãµes recorrentes.',
+      'Software gratuito em modo 3D e Interface DMX e Visualizador 3D sem subscrições recorrentes.',
     icon: ShieldCheck,
   },
 ];
@@ -34,51 +34,56 @@ export function HeroSection() {
       id="inicio"
       className="relative pt-24 pb-16 sm:pt-30 sm:pb-22 lg:pt-36 lg:pb-28 border-b border-white/[0.06]"
     >
-      <TouchLightGlbViewer />
-      {/* Brilho ambiente subtil em Ã¢mbar no topo */}
+      {/* Brilho ambiente subtil em âmbar no topo */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(245,158,11,0.11),transparent_72%)]"
       />
 
       <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Bloco Principal Editorial */}
-        <div className="max-w-3xl">
-          <p className="text-xs sm:text-[13px] font-medium text-[#f59e0b] tracking-wide tabular-nums leading-relaxed mb-4 sm:mb-5">
-            2 Universos DMX512 <span className="text-neutral-600 mx-1.5" aria-hidden="true">Â·</span> 1024 Canais{' '}
-            <span className="text-neutral-600 mx-1.5" aria-hidden="true">Â·</span> Visualizador 3D Integrado
-          </p>
+        {/* Bloco Principal: Texto à esquerda + Visualizador 3D TouchLight.glb à direita */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-stretch">
+          <div className="lg:col-span-6 flex flex-col justify-center">
+            <p className="text-xs sm:text-[13px] font-medium text-[#f59e0b] tracking-wide tabular-nums leading-relaxed mb-4 sm:mb-5">
+              2 Universos DMX512 <span className="text-neutral-600 mx-1.5" aria-hidden="true">·</span> 1024 Canais{' '}
+              <span className="text-neutral-600 mx-1.5" aria-hidden="true">·</span> Visualizador 3D Integrado
+            </p>
 
-          <h1 className="text-[clamp(2rem,4.6vw,3.75rem)] font-bold text-white tracking-[-0.028em] leading-[1.08] text-balance">
-            IluminaÃ§Ã£o DMX profissional em PC e Tablet, sem mensalidades.
-          </h1>
+            <h1 className="text-[clamp(2rem,4.3vw,3.45rem)] font-bold text-white tracking-[-0.028em] leading-[1.08] text-balance">
+              Iluminação DMX profissional em PC e Tablet, sem mensalidades.
+            </h1>
 
-          <p className="mt-5 sm:mt-6 text-[15px] sm:text-[17px] text-neutral-300 leading-[1.65] max-w-[58ch]">
-            O <span className="text-white font-medium">TouchLight</span> junta{' '}
-            <span className="text-white font-medium">Interface DMX e Visualizador 3D</span> com
-            controlo multi-toque para PC, tablet e telemÃ³vel â€” simples de aprender, rÃ¡pido em
-            espetÃ¡culo e pronto para 2 universos DMX512.
-          </p>
+            <p className="mt-5 sm:mt-6 text-[15px] sm:text-[17px] text-neutral-300 leading-[1.65] max-w-[56ch]">
+              O <span className="text-white font-medium">TouchLight</span> junta{' '}
+              <span className="text-white font-medium">Interface DMX e Visualizador 3D</span> com
+              controlo multi-toque para PC, tablet e telemóvel — simples de aprender, rápido em
+              espetáculo e pronto para 2 universos DMX512.
+            </p>
 
-          <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5">
-            <a
-              href="#testar"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 min-h-[48px] text-sm sm:text-[15px] font-semibold text-[#080a0f] bg-[#f59e0b] hover:bg-[#fbbf24] rounded-lg transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0f]"
-            >
-              Experimentar Interface Agora
-              <ArrowDownRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-            </a>
+            <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5">
+              <a
+                href="#testar"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 min-h-[48px] text-sm sm:text-[15px] font-semibold text-[#080a0f] bg-[#f59e0b] hover:bg-[#fbbf24] rounded-lg transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0f]"
+              >
+                Experimentar Interface Agora
+                <ArrowDownRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </a>
 
-            <a
-              href="#download"
-              className="w-full sm:w-auto inline-flex items-center justify-center px-6 min-h-[48px] text-sm sm:text-[15px] font-medium text-neutral-100 bg-[#0f131b] hover:bg-[#161c28] border border-white/[0.12] hover:border-white/[0.22] rounded-lg transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0f]"
-            >
-              Descarregar Software
-            </a>
+              <a
+                href="#download"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-6 min-h-[48px] text-sm sm:text-[15px] font-medium text-neutral-100 bg-[#0f131b] hover:bg-[#161c28] border border-white/[0.12] hover:border-white/[0.22] rounded-lg transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0f]"
+              >
+                Descarregar Software
+              </a>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 flex min-w-0">
+            <TouchLightGlbViewer />
           </div>
         </div>
 
-        {/* 4 CartÃµes de Destaque em Grelha Responsiva */}
+        {/* 4 Cartões de Destaque em Grelha Responsiva */}
         <div className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {HIGHLIGHTS.map((item) => {
             const Icon = item.icon;
