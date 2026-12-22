@@ -44,8 +44,8 @@ export function DemoSection() {
             Experimente a interface real em modo demonstração 3D
           </h2>
           <p className="mt-3.5 sm:mt-4 text-[15px] sm:text-base text-neutral-300 leading-relaxed">
-            Explore os faders, cenas e o palco 3D diretamente nesta janela no PC, tablet ou
-            telemóvel. Para mais área útil, abra em ecrã inteiro ou num novo separador.
+            Explore os faders, cenas e o palco 3D diretamente nesta janela. Para mais área útil,
+            abra em ecrã inteiro ou num novo separador.
           </p>
         </div>
 

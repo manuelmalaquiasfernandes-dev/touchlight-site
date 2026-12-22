@@ -1,6 +1,13 @@
 import { ArrowDownRight, Layers, Box, TabletSmartphone, ShieldCheck } from 'lucide-react';
 import { TouchLightGlbViewer } from './TouchLightGlbViewer';
 
+interface HeroSectionProps {
+  onRequestQuote?: () => void;
+}
+
+const DEFAULT_QUOTE_MESSAGE =
+  'Olá, gostaria de pedir um orçamento para a interface DMX USB-C TouchLight.';
+
 const HIGHLIGHTS = [
   {
     title: '2 Universos (1024 canais)',
@@ -28,7 +35,20 @@ const HIGHLIGHTS = [
   },
 ];
 
-export function HeroSection() {
+export function HeroSection({ onRequestQuote }: HeroSectionProps) {
+  const handleQuoteClick = () => {
+    if (onRequestQuote) {
+      onRequestQuote();
+      return;
+    }
+    window.dispatchEvent(
+      new CustomEvent('touchlight:prefill-contact', {
+        detail: { message: DEFAULT_QUOTE_MESSAGE },
+      })
+    );
+    document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <section
       id="inicio"
@@ -60,10 +80,10 @@ export function HeroSection() {
               espetáculo e pronto para 2 universos DMX512.
             </p>
 
-            <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5">
+            <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <a
                 href="#testar"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 min-h-[48px] text-sm sm:text-[15px] font-semibold text-[#080a0f] bg-[#f59e0b] hover:bg-[#fbbf24] rounded-lg transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0f]"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[48px] text-sm sm:text-[15px] font-semibold text-[#080a0f] bg-[#f59e0b] hover:bg-[#fbbf24] rounded-lg transition-colors text-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0f]"
               >
                 Experimentar Interface Agora
                 <ArrowDownRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -71,10 +91,18 @@ export function HeroSection() {
 
               <a
                 href="#download"
-                className="w-full sm:w-auto inline-flex items-center justify-center px-6 min-h-[48px] text-sm sm:text-[15px] font-medium text-neutral-100 bg-[#0f131b] hover:bg-[#161c28] border border-white/[0.12] hover:border-white/[0.22] rounded-lg transition-colors text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0f]"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-5 min-h-[48px] text-sm sm:text-[15px] font-medium text-neutral-100 bg-[#0f131b] hover:bg-[#161c28] border border-white/[0.12] hover:border-white/[0.22] rounded-lg transition-colors text-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0f]"
               >
                 Descarregar Software
               </a>
+
+              <button
+                type="button"
+                onClick={handleQuoteClick}
+                className="w-full sm:w-auto inline-flex items-center justify-center px-5 min-h-[48px] text-sm sm:text-[15px] font-medium text-[#f59e0b] bg-[#f59e0b]/[0.08] hover:bg-[#f59e0b]/[0.16] border border-[#f59e0b]/35 hover:border-[#f59e0b]/55 rounded-lg transition-colors text-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0f]"
+              >
+                Pedir Orçamento
+              </button>
             </div>
           </div>
 

@@ -1,9 +1,14 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import { Check, Copy, Mail, Send } from 'lucide-react';
 import { TOUCHLIGHT_CONFIG } from '../config';
 import { copyTextToClipboard } from '../utils/releaseInfo';
 
-export function ContactSection() {
+interface ContactSectionProps {
+  prefillMessage?: string;
+  prefillToken?: number;
+}
+
+export function ContactSection({ prefillMessage = '', prefillToken = 0 }: ContactSectionProps) {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedSummary, setCopiedSummary] = useState(false);
 
@@ -14,6 +19,29 @@ export function ContactSection() {
   const [errors, setErrors] = useState<{ name?: string; message?: string }>({});
   const [lastMailtoUrl, setLastMailtoUrl] = useState<string | null>(null);
   const [lastBodyText, setLastBodyText] = useState<string>('');
+
+  useEffect(() => {
+    if (prefillToken > 0 && prefillMessage) {
+      setMessage(prefillMessage);
+      setErrors((prev) => ({ ...prev, message: undefined }));
+      setLastMailtoUrl(null);
+    }
+  }, [prefillMessage, prefillToken]);
+
+  useEffect(() => {
+    const handlePrefillEvent = (event: Event) => {
+      const customEvent = event as CustomEvent<{ message?: string }>;
+      const nextMessage = customEvent.detail?.message;
+      if (typeof nextMessage === 'string' && nextMessage.trim()) {
+        setMessage(nextMessage);
+        setErrors((prev) => ({ ...prev, message: undefined }));
+        setLastMailtoUrl(null);
+      }
+    };
+
+    window.addEventListener('touchlight:prefill-contact', handlePrefillEvent);
+    return () => window.removeEventListener('touchlight:prefill-contact', handlePrefillEvent);
+  }, []);
 
   const handleCopyEmail = async () => {
     const success = await copyTextToClipboard(TOUCHLIGHT_CONFIG.email);

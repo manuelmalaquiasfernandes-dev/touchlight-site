@@ -3,9 +3,9 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { Box, Cpu, Plug, RefreshCw, RotateCcw, Usb } from 'lucide-react';
+import { Box, Plug, RefreshCw, RotateCcw, Usb } from 'lucide-react';
 
-type ViewId = 'exterior' | 'xlr' | 'usbc' | 'interior';
+type ViewMode = 'exterior' | 'xlr' | 'usbc';
 type ViewerStatus = 'loading' | 'ready' | 'error' | 'no-webgl';
 
 interface CameraAnchor {
@@ -13,20 +13,13 @@ interface CameraAnchor {
   target: THREE.Vector3;
 }
 
-interface LidNodeEntry {
-  object: THREE.Object3D;
-  initialVisible: boolean;
-}
-
-const VIEW_BUTTONS: { id: ViewId; label: string }[] = [
+const VIEW_BUTTONS: { id: ViewMode; label: string }[] = [
   { id: 'exterior', label: 'Exterior' },
   { id: 'xlr', label: 'XLR' },
   { id: 'usbc', label: 'USB-C' },
-  { id: 'interior', label: 'Interior' },
 ];
 
 const MODEL_RELATIVE_PATH = 'models/TouchLight.glb';
-const LID_NODE_PATTERN = /(tampa|touchlight|lid|cover|top_shell|top_plate|topo)/i;
 
 function getModelUrl(): string {
   const base = import.meta.env.BASE_URL || './';
@@ -108,7 +101,7 @@ function disposeObject3D(object: THREE.Object3D): void {
   });
 }
 
-function computeViewAnchors(box: THREE.Box3): Record<ViewId, CameraAnchor> {
+function computeViewAnchors(box: THREE.Box3): Record<ViewMode, CameraAnchor> {
   const center = box.getCenter(new THREE.Vector3());
   const sphere = box.getBoundingSphere(new THREE.Sphere());
   const radius = Math.max(sphere.radius, 0.5);
@@ -139,14 +132,6 @@ function computeViewAnchors(box: THREE.Box3): Record<ViewId, CameraAnchor> {
       ),
       target: center.clone(),
     },
-    interior: {
-      position: new THREE.Vector3(
-        center.x + dist * 0.56,
-        center.y + dist * 0.92,
-        center.z + dist * 0.56
-      ),
-      target: center.clone(),
-    },
   };
 }
 
@@ -156,11 +141,11 @@ export function TouchLightGlbViewer() {
 
   const [status, setStatus] = useState<ViewerStatus>('loading');
   const [errorMessage, setErrorMessage] = useState<string>('');
-  const [activeView, setActiveView] = useState<ViewId>('exterior');
+  const [activeView, setActiveView] = useState<ViewMode>('exterior');
   const [reloadToken, setReloadToken] = useState(0);
 
   const controllerRef = useRef<{
-    selectView: (viewId: ViewId) => void;
+    selectView: (viewId: ViewMode) => void;
   } | null>(null);
 
   const handleRetry = useCallback(() => {
@@ -336,8 +321,7 @@ export function TouchLightGlbViewer() {
       controls.update();
 
       let loadedModel: THREE.Object3D | null = null;
-      let lidNodes: LidNodeEntry[] = [];
-      let viewAnchors: Record<ViewId, CameraAnchor> = computeViewAnchors(
+      let viewAnchors: Record<ViewMode, CameraAnchor> = computeViewAnchors(
         new THREE.Box3(new THREE.Vector3(-1, 0, -1), new THREE.Vector3(1, 1, 1))
       );
 
@@ -468,12 +452,6 @@ export function TouchLightGlbViewer() {
         frameId = window.requestAnimationFrame(stepFrame);
       }
 
-      function applyLidVisibility(showInterior: boolean) {
-        for (const entry of lidNodes) {
-          entry.object.visible = showInterior ? false : entry.initialVisible;
-        }
-      }
-
       const handleControlsStart = () => {
         transitioningCamera = false;
         if (controls.autoRotate) {
@@ -532,9 +510,8 @@ export function TouchLightGlbViewer() {
       intersectionObserver.observe(containerEl);
 
       controllerRef.current = {
-        selectView: (viewId: ViewId) => {
+        selectView: (viewId: ViewMode) => {
           const anchor = viewAnchors[viewId];
-          applyLidVisibility(viewId === 'interior');
           desiredCamPos.copy(anchor.position);
           desiredTarget.copy(anchor.target);
           transitioningCamera = true;
@@ -582,18 +559,11 @@ export function TouchLightGlbViewer() {
           }
 
           const model = gltf.scene;
-          const detectedLidNodes: LidNodeEntry[] = [];
 
           model.traverse((child) => {
             if (child instanceof THREE.Mesh) {
               child.castShadow = !isSoftwareGl;
               child.receiveShadow = !isSoftwareGl;
-            }
-            if (child.name && LID_NODE_PATTERN.test(child.name)) {
-              detectedLidNodes.push({
-                object: child,
-                initialVisible: child.visible,
-              });
             }
           });
 
@@ -615,7 +585,6 @@ export function TouchLightGlbViewer() {
           const finalBox = new THREE.Box3().setFromObject(model);
           const finalSphere = finalBox.getBoundingSphere(new THREE.Sphere());
 
-          lidNodes = detectedLidNodes;
           viewAnchors = computeViewAnchors(finalBox);
 
           camera.position.copy(viewAnchors.exterior.position);
@@ -660,12 +629,12 @@ export function TouchLightGlbViewer() {
     };
   }, [reloadToken]);
 
-  const handleSelectView = (viewId: ViewId) => {
+  const handleSelectView = (viewId: ViewMode) => {
     setActiveView(viewId);
     controllerRef.current?.selectView(viewId);
   };
 
-  const renderViewIcon = (id: ViewId) => {
+  const renderViewIcon = (id: ViewMode) => {
     switch (id) {
       case 'exterior':
         return <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />;
@@ -673,8 +642,6 @@ export function TouchLightGlbViewer() {
         return <Plug className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />;
       case 'usbc':
         return <Usb className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />;
-      case 'interior':
-        return <Cpu className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />;
     }
   };
 
@@ -749,7 +716,7 @@ export function TouchLightGlbViewer() {
           <div
             role="group"
             aria-label="Vistas do modelo 3D TouchLight"
-            className="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-1.5"
+            className="grid grid-cols-3 sm:flex sm:flex-wrap items-center justify-center gap-1.5"
           >
             {VIEW_BUTTONS.map((btn) => {
               const isActive = activeView === btn.id;
