@@ -11,6 +11,22 @@ export function GuideSection() {
         <p className="text-sm text-amber-400">Guia rápido</p>
         <h2 className="mt-2 text-3xl font-bold text-white">Começar com o TouchLight</h2>
         <p className="mt-3 text-neutral-300">Abre cada passo quando precisares de ajuda.</p>
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          {[
+            { file: 'diagnostico', title: 'Verificar as moradas' },
+            { file: 'associar-tablet', title: 'Associar um tablet' },
+          ].map(video => (
+            <article key={video.file} className="overflow-hidden rounded-lg border border-white/15 bg-[#0f131b]">
+              <video controls playsInline preload="none" className="w-full aspect-video"
+                poster={'./tutorials/' + video.file + '.png'}
+                aria-label={video.title + ' · guia ilustrado'}>
+                <source src={'./tutorials/' + video.file + '.mp4'} type="video/mp4" />
+                O vídeo não está disponível neste navegador. Consulta os passos abaixo.
+              </video>
+              <h3 className="p-3 font-semibold text-amber-300">{video.title}</h3>
+            </article>
+          ))}
+        </div>
         <div className="mt-6 space-y-3">
           {steps.map(step => (
             <details key={step.title} className="rounded-lg border border-white/15 bg-[#0f131b] p-4">
