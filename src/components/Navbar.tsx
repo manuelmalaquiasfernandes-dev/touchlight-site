@@ -10,7 +10,6 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'inicio', label: 'Início' },
   { id: 'testar', label: 'Testar Software' },
   { id: 'download', label: 'Download' },
-  { id: 'guia', label: 'Guia' },
   { id: 'contacto', label: 'Contacto' },
 ];
 

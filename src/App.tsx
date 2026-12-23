@@ -2,7 +2,6 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { DemoSection } from './components/DemoSection';
 import { DownloadSection } from './components/DownloadSection';
-import { GuideSection } from './components/GuideSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 
@@ -14,7 +13,6 @@ export default function App() {
         <HeroSection />
         <DemoSection />
         <DownloadSection />
-        <GuideSection />
         <ContactSection />
       </main>
       <Footer />
