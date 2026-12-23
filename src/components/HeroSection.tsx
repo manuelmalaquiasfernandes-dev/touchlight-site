@@ -1,4 +1,5 @@
 import { Suspense, lazy } from 'react';
+import { prepareQuoteRequest } from '../utils/requestQuote';
 import {
   ArrowDownRight,
   Box,
@@ -99,9 +100,10 @@ export function HeroSection() {
 
               <a
                 href="#contacto"
+                onClick={prepareQuoteRequest}
                 className="w-full sm:w-[350px] inline-flex items-center justify-center px-5 min-h-[42px] text-[15px] tracking-[0.035em] font-medium text-[#080a0f] bg-[#f59e0b] hover:bg-[#fbbf24] border border-[#f59e0b] rounded-md transition-colors text-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0f]"
               >
-                Contacto <ArrowDownRight className="w-4 h-4 shrink-0 ml-2" aria-hidden="true" />
+                Pedir orçamento <ArrowDownRight className="w-4 h-4 shrink-0 ml-2" aria-hidden="true" />
               </a>
             </div>
           </div>

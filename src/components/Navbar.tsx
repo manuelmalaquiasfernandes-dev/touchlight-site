@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { prepareQuoteRequest } from '../utils/requestQuote';
 
 interface NavItem {
   id: string;
@@ -10,7 +11,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'inicio', label: 'Início' },
   { id: 'testar', label: 'Testar Software' },
   { id: 'download', label: 'Download' },
-  { id: 'contacto', label: 'Contacto' },
+  { id: 'contacto', label: 'Pedir orçamento' },
 ];
 
 export function Navbar() {
@@ -24,28 +25,32 @@ export function Navbar() {
 
     if (sections.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible.length > 0) {
-          setActiveSection(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: '-25% 0px -55% 0px',
-        threshold: [0.1, 0.25, 0.5],
-      }
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
+      const current = atBottom && window.scrollY > 0
+        ? sections[sections.length - 1]
+        : sections.reduce((last, section) => section.getBoundingClientRect().top <= 96 ? section : last, sections[0]);
+      setActiveSection(current.id);
+    };
+    const schedule = () => { if (!frame) frame = window.requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('hashchange', schedule);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      window.removeEventListener('hashchange', schedule);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
-  const handleNavClick = () => {
+  const handleNavClick = (id?: string) => {
     setMobileMenuOpen(false);
+    if (id) setActiveSection(id);
+    if (id === 'contacto') prepareQuoteRequest();
   };
 
   return (
@@ -54,7 +59,7 @@ export function Navbar() {
         {/* Zona 1: Logótipo de elemento único em Pacifico */}
         <a
           href="#inicio"
-          onClick={handleNavClick}
+          onClick={() => handleNavClick('inicio')}
           className="font-logo text-2xl sm:text-[1.7rem] leading-none text-[#f59e0b] hover:text-[#fbbf24] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] rounded"
           aria-label="TouchLight — Voltar ao início"
         >
@@ -72,6 +77,8 @@ export function Navbar() {
               <a
                 key={item.id}
                 href={`#${item.id}`}
+                aria-current={isActive ? 'location' : undefined}
+                onClick={() => handleNavClick(item.id)}
                 className={`relative py-1 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] rounded ${
                   isActive
                     ? 'text-white'
@@ -126,7 +133,8 @@ export function Navbar() {
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  onClick={handleNavClick}
+                  aria-current={isActive ? 'location' : undefined}
+                  onClick={() => handleNavClick(item.id)}
                   className={`px-3.5 min-h-[44px] flex items-center rounded-lg text-sm font-medium transition-colors ${
                     isActive
                       ? 'bg-white/[0.06] text-white'
@@ -139,7 +147,7 @@ export function Navbar() {
             })}
             <a
               href="#testar"
-              onClick={handleNavClick}
+              onClick={() => handleNavClick('testar')}
               className="mt-2 inline-flex items-center justify-center px-4 min-h-[46px] text-sm font-semibold text-[#080a0f] bg-[#f59e0b] hover:bg-[#fbbf24] rounded-lg transition-colors"
             >
               Experimentar Agora

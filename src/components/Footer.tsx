@@ -1,4 +1,5 @@
 import { TOUCHLIGHT_CONFIG } from '../config';
+import { prepareQuoteRequest } from '../utils/requestQuote';
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -36,8 +37,8 @@ export function Footer() {
           >
             GitHub Releases
           </a>
-          <a href="#contacto" className="hover:text-white transition-colors">
-            Contacto
+          <a href="#contacto" onClick={prepareQuoteRequest} className="hover:text-white transition-colors">
+            Pedir orçamento
           </a>
           <a
             href={`mailto:${TOUCHLIGHT_CONFIG.email}`}

@@ -33,7 +33,7 @@ export function ContactSection({ prefillMessage = '', prefillToken = 0 }: Contac
       const customEvent = event as CustomEvent<{ message?: string }>;
       const nextMessage = customEvent.detail?.message;
       if (typeof nextMessage === 'string' && nextMessage.trim()) {
-        setMessage(nextMessage);
+        setMessage(previous => previous.trim() ? previous : nextMessage);
         setErrors((prev) => ({ ...prev, message: undefined }));
         setLastMailtoUrl(null);
       }
@@ -83,8 +83,8 @@ export function ContactSection({ prefillMessage = '', prefillToken = 0 }: Contac
     setErrors({});
 
     const subject = trimmedOrg
-      ? `Contacto TouchLight — ${trimmedName} (${trimmedOrg})`
-      : `Contacto TouchLight — ${trimmedName}`;
+      ? `Pedido de orçamento TouchLight — ${trimmedName} (${trimmedOrg})`
+      : `Pedido de orçamento TouchLight — ${trimmedName}`;
 
     const bodyLines: string[] = [`Nome: ${trimmedName}`];
     if (trimmedOrg) {
@@ -113,14 +113,13 @@ export function ContactSection({ prefillMessage = '', prefillToken = 0 }: Contac
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-10 sm:mb-12">
           <p className="text-xs font-medium text-[#f59e0b] tracking-wide mb-3">
-            03. Contacto
+            03. Pedir orçamento
           </p>
           <h2 className="text-2xl sm:text-4xl font-bold text-white tracking-[-0.02em] leading-[1.15] text-balance">
-            Falar com a equipa TouchLight
+            Pedir orçamento TouchLight
           </h2>
           <p className="mt-3.5 sm:mt-4 text-[15px] sm:text-base text-neutral-300 leading-relaxed">
-            Envie-nos uma mensagem sobre a Interface DMX e Visualizador 3D, demonstrações ou
-            dúvidas técnicas.
+            Descreva o seu evento ou as suas necessidades para preparar um pedido de orçamento por e-mail.
           </p>
         </div>
 
