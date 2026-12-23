@@ -14,13 +14,6 @@ const TouchLightGlbViewer = lazy(() =>
   }))
 );
 
-interface HeroSectionProps {
-  onRequestQuote?: () => void;
-}
-
-const DEFAULT_QUOTE_MESSAGE =
-  'Olá, gostaria de pedir um orçamento para a interface DMX USB-C TouchLight.';
-
 const HIGHLIGHTS = [
   {
     title: '2 Universos (1024 canais)',
@@ -48,21 +41,7 @@ const HIGHLIGHTS = [
   },
 ];
 
-export function HeroSection({ onRequestQuote }: HeroSectionProps) {
-
-  const handleQuoteClick = () => {
-    if (onRequestQuote) {
-      onRequestQuote();
-      return;
-    }
-    window.dispatchEvent(
-      new CustomEvent('touchlight:prefill-contact', {
-        detail: { message: DEFAULT_QUOTE_MESSAGE },
-      })
-    );
-    document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
+export function HeroSection() {
   return (
     <section
       id="inicio"
@@ -112,20 +91,18 @@ export function HeroSection({ onRequestQuote }: HeroSectionProps) {
 
               <a
                 href="#download"
-                className="w-full sm:w-[350px] inline-flex items-center justify-center gap-2 px-5 min-h-[42px] text-[15px] tracking-[0.035em] text-[#080a0f] bg-[#f59e0b] hover:bg-[#fbbf24] font-semibold rounded-md transition-colors text-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0f]"
+                className="w-full sm:w-[350px] inline-flex items-center justify-center px-5 min-h-[42px] text-[15px] tracking-[0.035em] font-medium text-[#080a0f] bg-[#f59e0b] hover:bg-[#fbbf24] border border-[#f59e0b] rounded-md transition-colors text-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0f]"
               >
                 Descarregar Software
-                <ArrowDownRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <ArrowDownRight className="w-4 h-4 shrink-0 ml-2" aria-hidden="true" />
               </a>
 
-              <button
-                type="button"
-                onClick={handleQuoteClick}
-                className="w-full sm:w-[350px] inline-flex items-center justify-center gap-2 px-5 min-h-[42px] text-[15px] tracking-[0.035em] text-[#080a0f] bg-[#f59e0b] hover:bg-[#fbbf24] font-semibold rounded-md transition-colors text-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0f]"
+              <a
+                href="#contacto"
+                className="w-full sm:w-[350px] inline-flex items-center justify-center px-5 min-h-[42px] text-[15px] tracking-[0.035em] font-medium text-[#080a0f] bg-[#f59e0b] hover:bg-[#fbbf24] border border-[#f59e0b] rounded-md transition-colors text-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0f]"
               >
-                Pedir Orçamento
-                <ArrowDownRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </button>
+                Contacto <ArrowDownRight className="w-4 h-4 shrink-0 ml-2" aria-hidden="true" />
+              </a>
             </div>
           </div>
 
@@ -174,3 +151,5 @@ export function HeroSection({ onRequestQuote }: HeroSectionProps) {
     </section>
   );
 }
+
+
