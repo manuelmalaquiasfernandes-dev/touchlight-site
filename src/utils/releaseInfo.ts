@@ -73,9 +73,14 @@ function parseValidatedAsset(
 
 export async function fetchLatestManifest(signal?: AbortSignal): Promise<ReleaseManifest> {
   const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), 8000);
+  let timedOut = false;
+  const timeoutId = window.setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, 8000);
 
   const onExternalAbort = () => controller.abort();
+  if (signal?.aborted) controller.abort();
   signal?.addEventListener('abort', onExternalAbort, { once: true });
 
   try {
@@ -138,6 +143,11 @@ export async function fetchLatestManifest(signal?: AbortSignal): Promise<Release
         macos: parseValidatedAsset(rawPlatforms.macos, tag, 'TouchLight.dmg'),
       },
     };
+  } catch (error) {
+    if (timedOut && !signal?.aborted) {
+      throw new Error('Tempo limite ao carregar o manifesto de versões.');
+    }
+    throw error;
   } finally {
     window.clearTimeout(timeoutId);
     signal?.removeEventListener('abort', onExternalAbort);
