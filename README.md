@@ -22,3 +22,7 @@ View your app in AI Studio: https://ai.studio/apps/032db3a4-93e2-482c-9a42-ff965
 ## Publicação 3.3.9
 
 A demonstração incorporada acompanha a versão 3.3.9. O manifesto de downloads é gerado a partir da release pública. Windows e Android têm instaladores publicados. A compilação Apple de QA permanece sem notarização.
+
+## Publicação 3.3.10
+
+Catálogo cénico por categorias e posições editáveis. A demonstração acompanha a revisão do software.
