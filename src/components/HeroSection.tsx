@@ -104,7 +104,7 @@ export function HeroSection({ onRequestQuote }: HeroSectionProps) {
             <div className="mt-7 sm:mt-9 flex flex-col items-start gap-3">
               <a
                 href="#testar"
-                className="w-full sm:w-[290px] inline-flex items-center justify-center gap-2 px-5 min-h-[48px] text-sm sm:text-[15px] font-semibold text-[#080a0f] bg-[#f59e0b] hover:bg-[#fbbf24] rounded-lg transition-colors text-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0f]"
+                className="w-full sm:w-[350px] inline-flex items-center justify-center gap-2 px-5 min-h-[42px] text-[15px] tracking-[0.035em] font-semibold text-[#080a0f] bg-[#f59e0b] hover:bg-[#fbbf24] rounded-md transition-colors text-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0f]"
               >
                 Experimentar Interface Agora
                 <ArrowDownRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -112,17 +112,19 @@ export function HeroSection({ onRequestQuote }: HeroSectionProps) {
 
               <a
                 href="#download"
-                className="w-full sm:w-[290px] inline-flex items-center justify-center px-5 min-h-[48px] text-sm sm:text-[15px] font-medium text-[#080a0f] bg-[#f59e0b] hover:bg-[#fbbf24] font-semibold rounded-lg transition-colors text-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0f]"
+                className="w-full sm:w-[350px] inline-flex items-center justify-center gap-2 px-5 min-h-[42px] text-[15px] tracking-[0.035em] text-[#080a0f] bg-[#f59e0b] hover:bg-[#fbbf24] font-semibold rounded-md transition-colors text-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0f]"
               >
                 Descarregar Software
+                <ArrowDownRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </a>
 
               <button
                 type="button"
                 onClick={handleQuoteClick}
-                className="w-full sm:w-[290px] inline-flex items-center justify-center px-5 min-h-[48px] text-sm sm:text-[15px] font-medium text-[#080a0f] bg-[#f59e0b] hover:bg-[#fbbf24] font-semibold rounded-lg transition-colors text-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0f]"
+                className="w-full sm:w-[350px] inline-flex items-center justify-center gap-2 px-5 min-h-[42px] text-[15px] tracking-[0.035em] text-[#080a0f] bg-[#f59e0b] hover:bg-[#fbbf24] font-semibold rounded-md transition-colors text-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080a0f]"
               >
                 Pedir Orçamento
+                <ArrowDownRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               </button>
             </div>
           </div>
