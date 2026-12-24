@@ -86,6 +86,18 @@ export function DownloadSection() {
               {releaseDate ? ` · ${releaseDate}` : ''}
             </p>
           )}
+          {manifest && (
+            <div className="mt-4 rounded-lg border border-white/10 bg-[#0f131b] p-4 text-sm text-neutral-300">
+              <p className="font-semibold text-white">Estado da versão {manifest.tag}</p>
+              <p className="mt-1 text-xs">
+                Disponível para download · {[winAsset && 'Windows', apkAsset && 'Android', dmgAsset && 'macOS'].filter(Boolean).join(' · ') || 'Sem instaladores disponíveis'}
+              </p>
+              {manifest.notes && <details className="mt-3">
+                <summary className="cursor-pointer text-[#f59e0b]">Notas de atualização</summary>
+                <p className="mt-2 whitespace-pre-wrap break-words text-xs">{manifest.notes.slice(0, 3000)}</p>
+              </details>}
+            </div>
+          )}
         </div>
 
         {/* Aviso quando o manifesto /latest.json não pode ser lido */}
@@ -326,8 +338,6 @@ export function DownloadSection() {
                   macOS · .dmg
                   {dmgAsset ? (
                     ` · ${formatFileSizeMiB(dmgAsset.size)}`
-                  ) : manifest?.tag === 'v3.3.4' ? (
-                    <span className="text-[#f59e0b] font-medium"> · Teste Apple Silicon</span>
                   ) : manifestFailed ? (
                     <>
                       <span className="text-neutral-600 mx-1" aria-hidden="true">·</span>
@@ -351,10 +361,6 @@ export function DownloadSection() {
                   Instalador <span className="text-white font-medium">TouchLight.dmg</span> para Mac
                   com interface DMX512 de 2 universos, visualizador 3D integrado e ligação
                   multi-toque por QR Code a iPad, iPhone ou Android.
-                </p>
-              ) : manifest?.tag === 'v3.3.4' ? (
-                <p className="mt-3 text-sm sm:text-[15px] text-neutral-300 leading-relaxed">
-                  DMG de teste para Apple Silicon disponível na release. Sem assinatura ou notarização Apple. O macOS pode impedir a abertura.
                 </p>
               ) : manifestFailed ? (
                 <p className="mt-3 text-sm sm:text-[15px] text-neutral-300 leading-relaxed">
@@ -386,12 +392,6 @@ export function DownloadSection() {
                     GitHub Releases · {manifest?.tag}
                   </span>
                 </div>
-              ) : manifest?.tag === 'v3.3.4' ? (
-                <a href={manifest.releaseUrl} target="_blank" rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[46px] text-sm font-medium text-white bg-white/[0.06] hover:bg-white/[0.11] border border-white/[0.12] rounded-lg">
-                  <ExternalLink className="w-4 h-4 text-[#f59e0b]" aria-hidden="true" />
-                  Ver DMG de teste na release
-                </a>
               ) : manifestFailed ? (
                 <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                   <a
