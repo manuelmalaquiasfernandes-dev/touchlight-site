@@ -12,7 +12,7 @@
 
 @layer base {
   html {
-    background-color: #080a0f;
+    background-color: #0a0d14;
     color: #f3f4f6;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
@@ -21,7 +21,13 @@
   }
 
   body {
-    background-color: #080a0f;
+    background-color: #0a0d14;
+    background-image:
+      radial-gradient(ellipse 52% 32% at 8% 10%, rgba(12, 118, 130, 0.12), transparent 72%),
+      radial-gradient(ellipse 48% 30% at 92% 20%, rgba(104, 61, 154, 0.11), transparent 74%),
+      radial-gradient(ellipse 62% 38% at 50% 62%, rgba(199, 110, 30, 0.055), transparent 75%),
+      linear-gradient(180deg, #0d111a 0%, #0a0d14 46%, #0c1018 100%);
+    background-attachment: fixed;
     color: #f3f4f6;
     letter-spacing: 0.005em;
     overflow-x: hidden;
@@ -49,3 +55,4 @@
 .text-balance {
   text-wrap: balance;
 }
+
