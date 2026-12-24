@@ -25,7 +25,7 @@ const HIGHLIGHTS = [
   {
     title: 'Palco 3D Real',
     description:
-      'Visualiza feixes, cores, gobos e cenas em tempo real antes mesmo de montar o equipamento.',
+      'Visualiza feixes, cores, gobos e cenas em tempo real com músicos, instrumentos, colunas, line arrays, truss e objetos de palco ajustáveis.',
     icon: Box,
   },
   {
@@ -78,7 +78,7 @@ export function HeroSection() {
               O <span className="text-white font-medium">TouchLight</span> junta{' '}
               <span className="text-white font-medium">Interface DMX e Visualizador 3D</span> com
               controlo multi-toque para PC, tablet e telemóvel — simples de aprender, rápido em
-              espetáculo e pronto para 2 universos DMX512.
+              espetáculo, com palco 3D configurável e objetos de palco, pronto para 2 universos DMX512.
             </p>
 
             <div className="mt-7 sm:mt-9 flex flex-col items-start gap-3">
