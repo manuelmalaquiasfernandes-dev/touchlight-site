@@ -33,3 +33,11 @@ test('HTML referencia bundles existentes', async () => {
   assert.ok(assets.length > 0);
   await Promise.all(assets.map((match) => access(path.join(dist, match[1]))));
 });
+
+test('demonstração TouchLight está empacotada no site', async () => {
+  const demo = await readFile(path.join(dist, 'demo/index.html'), 'utf8');
+  const assets = [...demo.matchAll(/(?:src|href)="\.\/(assets\/[^\"]+)"/g)];
+  assert.ok(assets.length > 0);
+  await Promise.all(assets.map((match) => access(path.join(dist, 'demo', match[1]))));
+});
+
