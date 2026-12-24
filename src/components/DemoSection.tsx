@@ -56,7 +56,7 @@ export function DemoSection() {
             Experimenta a interface real em modo demonstração 3D
           </h2>
           <p className="mt-3.5 sm:mt-4 text-[15px] sm:text-base text-neutral-300 leading-relaxed">
-            Explora os faders, cenas e o palco 3D diretamente nesta janela.{' '}
+            Explora os faders, cenas e o palco 3D diretamente nesta janela. Adiciona elementos ao cenário, como truss, estrados, músicos com instrumentos, microfones, colunas e monitores.{' '}
             {supportsFullscreen
               ? 'Para mais área útil, abre em ecrã inteiro ou num novo separador.'
               : 'Para mais área útil, abre num novo separador.'}

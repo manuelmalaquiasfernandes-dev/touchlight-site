@@ -776,7 +776,7 @@ export function TouchLightGlbViewer() {
         {status === 'ready' && (
           <span className="text-neutral-400">
             {wheelZoomEnabled
-              ? 'Arrasta para rodar · Roda do rato para aproximar'
+              ? 'Arrasta para rodar'
               : 'Arrasta para rodar · Clica no modelo para ativar o zoom'}
             {lowPowerMode ? ' · Modo leve' : ''}
           </span>
