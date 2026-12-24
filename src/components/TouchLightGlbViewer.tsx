@@ -330,8 +330,8 @@ export function TouchLightGlbViewer() {
       renderer.domElement.style.height = '100%';
 
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x0b0f17);
-      scene.fog = new THREE.FogExp2(0x0b0f17, 0.042);
+      scene.background = new THREE.Color(0x10141d);
+      scene.fog = new THREE.FogExp2(0x10141d, 0.042);
 
       const initWidth = Math.max(1, wrapperEl.clientWidth || containerEl.clientWidth);
       const initHeight = Math.max(1, wrapperEl.clientHeight || containerEl.clientHeight);
@@ -367,6 +367,13 @@ export function TouchLightGlbViewer() {
       rimLight.position.set(-4.2, 3.0, -4.4);
       scene.add(rimLight);
 
+      const coolFill = new THREE.DirectionalLight(0x55b9c8, 0.48);
+      coolFill.position.set(-4.5, 2.0, 4.0);
+      scene.add(coolFill);
+      const violetBounce = new THREE.PointLight(0x8562bd, 0.32, 8, 2);
+      violetBounce.position.set(3.2, 1.4, -2.4);
+      scene.add(violetBounce);
+
       const shadowTex = createContactShadowTexture();
       const shadowGeo = new THREE.PlaneGeometry(5.2, 4.8);
       const shadowMat = new THREE.MeshBasicMaterial({
@@ -388,9 +395,9 @@ export function TouchLightGlbViewer() {
       controls.enableDamping = !prefersReducedMotion;
       controls.dampingFactor = 0.075;
       controls.rotateSpeed = 0.82;
-      controls.zoomSpeed = 0.85;
+      controls.zoomSpeed = 1.15;
       controls.minDistance = 1.4;
-      controls.maxDistance = 10.0;
+      controls.maxDistance = 22.0;
       controls.minPolarAngle = 0.12;
       controls.maxPolarAngle = Math.PI * 0.58;
       controls.autoRotate = false;
@@ -776,8 +783,8 @@ export function TouchLightGlbViewer() {
         {status === 'ready' && (
           <span className="text-neutral-400">
             {wheelZoomEnabled
-              ? 'Arrasta para rodar'
-              : 'Arrasta para rodar · Clica no modelo para ativar o zoom'}
+              ? 'Arrasta para rodar · Roda do rato para aproximar ou afastar'
+              : 'Arrasta para rodar · Clica no modelo e usa a roda para aproximar ou afastar'}
             {lowPowerMode ? ' · Modo leve' : ''}
           </span>
         )}
@@ -869,3 +876,4 @@ export function TouchLightGlbViewer() {
     </div>
   );
 }
+
