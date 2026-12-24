@@ -46,12 +46,12 @@ export function HeroSection() {
   return (
     <section
       id="inicio"
-      className="relative pt-24 pb-16 sm:pt-30 sm:pb-22 lg:pt-36 lg:pb-28 border-b border-white/[0.06]"
+      className="relative pt-24 pb-16 sm:pt-30 sm:pb-22 lg:pt-36 lg:pb-28 border-b border-white/[0.08] bg-[linear-gradient(115deg,rgba(10,13,20,0.28),rgba(17,21,31,0.46)_53%,rgba(13,17,26,0.3))]"
     >
       {/* Brilho ambiente subtil em âmbar no topo */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(245,158,11,0.11),transparent_72%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(ellipse_45%_48%_at_26%_0%,rgba(245,158,11,0.12),transparent_72%),radial-gradient(ellipse_34%_44%_at_84%_12%,rgba(37,156,169,0.11),transparent_75%)]"
       />
 
       <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -129,15 +129,22 @@ export function HeroSection() {
 
         {/* 4 Cartões de Destaque em Grelha Responsiva */}
         <div className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {HIGHLIGHTS.map((item) => {
+          {HIGHLIGHTS.map((item, index) => {
             const Icon = item.icon;
+            const accents = [
+              'border-t-2 border-t-amber-400/75 bg-[linear-gradient(145deg,rgba(38,30,18,0.62),rgba(15,19,27,0.93)_58%)]',
+              'border-t-2 border-t-cyan-400/65 bg-[linear-gradient(145deg,rgba(14,36,43,0.68),rgba(15,19,27,0.93)_58%)]',
+              'border-t-2 border-t-violet-400/65 bg-[linear-gradient(145deg,rgba(34,25,48,0.68),rgba(15,19,27,0.93)_58%)]',
+              'border-t-2 border-t-emerald-400/55 bg-[linear-gradient(145deg,rgba(19,38,33,0.62),rgba(15,19,27,0.93)_58%)]',
+            ];
+            const iconColors = ['text-amber-300', 'text-cyan-300', 'text-violet-300', 'text-emerald-300'];
             return (
               <article
                 key={item.title}
-                className="bg-[#0f131b] border border-white/[0.08] rounded-xl p-5 sm:p-6 flex flex-col justify-between transition-colors hover:border-white/[0.15]"
+                className={`${accents[index]} border-x border-b border-white/[0.09] rounded-xl p-5 sm:p-6 flex flex-col justify-between transition-colors hover:border-white/[0.2]`}
               >
                 <div>
-                  <Icon className="w-5 h-5 text-[#f59e0b] mb-3.5 sm:mb-4" aria-hidden="true" />
+                  <Icon className={`w-5 h-5 ${iconColors[index]} mb-3.5 sm:mb-4`} aria-hidden="true" />
                   <h2 className="text-[15px] font-semibold text-white leading-snug tabular-nums">
                     {item.title}
                   </h2>
@@ -153,5 +160,6 @@ export function HeroSection() {
     </section>
   );
 }
+
 
 
