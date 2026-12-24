@@ -25,7 +25,7 @@ const HIGHLIGHTS = [
   {
     title: 'Palco 3D Real',
     description:
-      'Visualiza feixes, cores, gobos e cenas em tempo real com músicos, instrumentos, colunas, line arrays, truss e objetos de palco ajustáveis.',
+      'Visualiza feixes, cores e gobos com músicos, instrumentos, colunas, line arrays, truss e objetos de palco ajustáveis.',
     icon: Box,
   },
   {
@@ -51,7 +51,7 @@ export function HeroSection() {
       {/* Brilho ambiente subtil em âmbar no topo */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(ellipse_45%_48%_at_26%_0%,rgba(245,158,11,0.12),transparent_72%),radial-gradient(ellipse_34%_44%_at_84%_12%,rgba(37,156,169,0.11),transparent_75%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(ellipse_45%_48%_at_26%_0%,rgba(245,158,11,0.15),transparent_72%),radial-gradient(ellipse_34%_44%_at_84%_12%,rgba(37,156,169,0.14),transparent_75%)]"
       />
 
       <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -132,10 +132,10 @@ export function HeroSection() {
           {HIGHLIGHTS.map((item, index) => {
             const Icon = item.icon;
             const accents = [
-              'border-t-2 border-t-amber-400/75 bg-[linear-gradient(145deg,rgba(38,30,18,0.62),rgba(15,19,27,0.93)_58%)]',
-              'border-t-2 border-t-cyan-400/65 bg-[linear-gradient(145deg,rgba(14,36,43,0.68),rgba(15,19,27,0.93)_58%)]',
-              'border-t-2 border-t-violet-400/65 bg-[linear-gradient(145deg,rgba(34,25,48,0.68),rgba(15,19,27,0.93)_58%)]',
-              'border-t-2 border-t-emerald-400/55 bg-[linear-gradient(145deg,rgba(19,38,33,0.62),rgba(15,19,27,0.93)_58%)]',
+              'border-t-2 border-t-amber-400/85 bg-[linear-gradient(145deg,rgba(46,34,17,0.70),rgba(15,19,27,0.91)_58%)]',
+              'border-t-2 border-t-cyan-400/78 bg-[linear-gradient(145deg,rgba(14,42,49,0.75),rgba(15,19,27,0.91)_58%)]',
+              'border-t-2 border-t-violet-400/78 bg-[linear-gradient(145deg,rgba(39,28,55,0.75),rgba(15,19,27,0.91)_58%)]',
+              'border-t-2 border-t-emerald-400/72 bg-[linear-gradient(145deg,rgba(18,45,36,0.70),rgba(15,19,27,0.91)_58%)]',
             ];
             const iconColors = ['text-amber-300', 'text-cyan-300', 'text-violet-300', 'text-emerald-300'];
             return (
@@ -160,6 +160,5 @@ export function HeroSection() {
     </section>
   );
 }
-
 
 
