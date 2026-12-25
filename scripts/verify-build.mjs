@@ -13,9 +13,9 @@ test('modelo GLB v2 completo', async () => {
   assert.equal(model.readUInt32LE(8), model.length);
 });
 
-test('biblioteca de palco contém 30 GLB completos', async () => {
+test('biblioteca de palco contém 54 GLB completos', async () => {
   const catalogue = JSON.parse(await readFile(path.join(dist, 'stage-library/catalogo.json')));
-  assert.equal(catalogue.objects.length, 30);
+  assert.equal(catalogue.objects.length, 54);
   for (const item of catalogue.objects) {
     const model = await readFile(path.join(dist, 'stage-library', item.glbPath.replace(/^glb\//, '')));
     assert.ok(model.length >= 12, item.id);

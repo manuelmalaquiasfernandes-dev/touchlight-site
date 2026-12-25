@@ -6,6 +6,11 @@ const categories = [
   { title: 'Som profissional', count: '5 modelos', detail: 'Colunas, subwoofer, line array e monitores de chão.', icon: Speaker, color: 'text-cyan-300', border: 'border-cyan-400/40', glow: 'from-cyan-400/15' },
   { title: 'Estruturas de palco', count: '6 modelos', detail: 'Truss, estrados, torre, flight case e barreiras.', icon: Workflow, color: 'text-emerald-300', border: 'border-emerald-400/40', glow: 'from-emerald-400/15' },
   { title: 'Instrumentos e DJ', count: '5 modelos', detail: 'Mesa de DJ, saxofone, trompete, violino e violoncelo.', icon: Boxes, color: 'text-violet-300', border: 'border-violet-400/40', glow: 'from-violet-400/15' },
+  { title: 'Rigging', count: '6 modelos', detail: 'Truss circular, totem, cubo, motor, escada e guarda-corpos.', icon: Workflow, color: 'text-sky-300', border: 'border-sky-400/40', glow: 'from-sky-400/15' },
+  { title: 'Vídeo e cenografia', count: '5 modelos', detail: 'Ecrã LED, cortina, arco cenográfico, bola de espelhos e tela de projeção.', icon: Boxes, color: 'text-rose-300', border: 'border-rose-400/40', glow: 'from-rose-400/15' },
+  { title: 'Efeitos especiais', count: '4 modelos', detail: 'Máquinas de fumo, faíscas, CO₂ e chamas para planear o cenário.', icon: Music2, color: 'text-orange-300', border: 'border-orange-400/40', glow: 'from-orange-400/15' },
+  { title: 'Backline e FOH', count: '5 modelos', detail: 'Amplificadores, régie de luz, mesa de som e rack técnico.', icon: Speaker, color: 'text-lime-300', border: 'border-lime-400/40', glow: 'from-lime-400/15' },
+  { title: 'Eventos e público', count: '4 modelos', detail: 'Púlpito, mesa de gala, cadeiras e câmara de broadcast.', icon: Mic2, color: 'text-indigo-300', border: 'border-indigo-400/40', glow: 'from-indigo-400/15' },
 ] as const;
 
 export function StageLibrarySection() {
@@ -13,7 +18,7 @@ export function StageLibrarySection() {
     <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
       <p className="text-xs font-semibold tracking-[0.18em] text-cyan-300">BIBLIOTECA DE PALCO 3D</p>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-5">
-        <div><h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Constrói o teu palco</h2><p className="mt-3 max-w-2xl text-neutral-300">30 objetos para compor o cenário do espetáculo, desde músicos e instrumentos até som e estruturas.</p></div>
+        <div><h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Constrói o teu palco</h2><p className="mt-3 max-w-2xl text-neutral-300">54 objetos para compor o cenário do espetáculo, desde músicos e instrumentos até som, rigging, vídeo e estruturas.</p></div>
         <a href="#testar" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-cyan-400/35 bg-cyan-400/10 px-4 text-sm font-semibold text-cyan-100 hover:bg-cyan-400/20">Explorar na demonstração <ArrowUpRight size={17} aria-hidden="true" /></a>
       </div>
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
