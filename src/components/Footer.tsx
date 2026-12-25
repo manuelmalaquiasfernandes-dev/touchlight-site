@@ -29,6 +29,9 @@ export function Footer() {
           <a href="#download" className="hover:text-white transition-colors">
             Download
           </a>
+          <a href="/creditos-modelos.html" className="hover:text-white transition-colors">
+            Créditos dos modelos 3D
+          </a>
           <a
             href={TOUCHLIGHT_CONFIG.releasesPageUrl}
             target="_blank"
