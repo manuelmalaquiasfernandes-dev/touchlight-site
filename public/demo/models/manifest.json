@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "convention": { "metresPerUnit": 1, "up": "+Y", "front": "+Z", "pivot": "base-centre" },
+  "assets": [
+    { "id": "electric_guitar", "categoria": "instrumentos", "ficheiro": "electric-guitar.glb", "fonte_recomendada_ou_plugin": "https://vinish.dev/free-3d-models/musical-instruments", "licenca_a_validar": "CC BY 4.0; atribuir vinish.dev", "estado": "reutilizar_online" },
+    { "id": "acoustic_guitar", "categoria": "instrumentos", "ficheiro": "acoustic-guitar.glb", "fonte_recomendada_ou_plugin": "https://vinish.dev/free-3d-models/musical-instruments", "licenca_a_validar": "CC BY 4.0; atribuir vinish.dev", "estado": "reutilizar_online" },
+    { "id": "bass_guitar", "categoria": "instrumentos", "ficheiro": "bass-guitar.glb", "fonte_recomendada_ou_plugin": "https://vinish.dev/free-3d-models/musical-instruments", "licenca_a_validar": "CC BY 4.0; atribuir vinish.dev", "estado": "reutilizar_online" },
+    { "id": "drum_kit", "categoria": "instrumentos", "ficheiro": "drum-kit.glb", "fonte_recomendada_ou_plugin": "https://vinish.dev/free-3d-models/musical-instruments", "licenca_a_validar": "CC BY 4.0; atribuir vinish.dev", "estado": "reutilizar_online" },
+    { "id": "grand_piano", "categoria": "instrumentos", "ficheiro": "grand-piano.glb", "fonte_recomendada_ou_plugin": "https://vinish.dev/free-3d-models/musical-instruments", "licenca_a_validar": "CC BY 4.0; atribuir vinish.dev", "estado": "reutilizar_online" },
+    { "id": "keyboard", "categoria": "instrumentos", "ficheiro": "keyboard.glb", "fonte_recomendada_ou_plugin": "https://vinish.dev/free-3d-models/musical-instruments", "licenca_a_validar": "CC BY 4.0; atribuir vinish.dev", "estado": "reutilizar_online" },
+    { "id": "guitarist_electric", "categoria": "musicos", "ficheiro": "guitarist-electric.glb", "fonte_recomendada_ou_plugin": "Meshy 3D; tarefa 01a2ad32-a82d-7781-b717-f91f19d4f92f", "licenca_a_validar": "licenca Meshy Free e exportacao GLB", "estado": "gerar_meshy_tripo" },
+    { "id": "drummer_kit", "categoria": "musicos", "ficheiro": "drummer-kit.glb", "fonte_recomendada_ou_plugin": "Tripo 3D ou Meshy 3D; combinar baterista e kit", "licenca_a_validar": "licenca comercial e exportacao GLB", "estado": "gerar_meshy_tripo" },
+    { "id": "pa_top_sub", "categoria": "audio", "ficheiro": "pa-top-sub.glb", "fonte_recomendada_ou_plugin": "Sketchfab Downloadable ou Poly Pizza", "licenca_a_validar": "licenca de cada modelo; excluir NC e ND", "estado": "reutilizar_online" },
+    { "id": "floor_monitor", "categoria": "audio", "ficheiro": "floor-monitor.glb", "fonte_recomendada_ou_plugin": "Sketchfab Downloadable", "licenca_a_validar": "licenca de cada modelo; excluir NC e ND", "estado": "reutilizar_online" },
+    { "id": "amp_4x12", "categoria": "audio", "ficheiro": "amp-4x12.glb", "fonte_recomendada_ou_plugin": "Sketchfab Downloadable ou Poly Pizza", "licenca_a_validar": "licenca de cada modelo; excluir NC e ND", "estado": "reutilizar_online" },
+    { "id": "flight_case", "categoria": "palco", "ficheiro": "flight-case.glb", "fonte_recomendada_ou_plugin": "Sketchfab Downloadable", "licenca_a_validar": "licenca de cada modelo; excluir NC e ND", "estado": "reutilizar_online" },
+    { "id": "sparkular", "categoria": "fx", "ficheiro": "sparkular.glb", "fonte_recomendada_ou_plugin": "Meshy 3D ou Tripo 3D se nao houver modelo descarregavel", "licenca_a_validar": "licenca comercial e exportacao GLB", "estado": "gerar_meshy_tripo" },
+    { "id": "co2_cryo", "categoria": "fx", "ficheiro": "co2-cryo.glb", "fonte_recomendada_ou_plugin": "Meshy 3D ou Tripo 3D se nao houver modelo descarregavel", "licenca_a_validar": "licenca comercial e exportacao GLB", "estado": "gerar_meshy_tripo" }
+  ]
+}

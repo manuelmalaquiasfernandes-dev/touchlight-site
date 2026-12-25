@@ -31,6 +31,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           release_json="$(curl --fail --silent --show-error -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/manuelmalaquiasfernandes-dev/touchlight-releases/releases/latest)"
+          release_version="$(printf '%s' "$release_json" | jq -r '.tag_name | ltrimstr("v")')"
+          bundled_version="$(jq -r '.version' public/demo-version.json 2>/dev/null || true)"
+          if [ -n "$bundled_version" ] && [ "$(printf '%s\n%s\n' "$release_version" "$bundled_version" | sort -V | tail -n 1)" = "$bundled_version" ] && [ "$bundled_version" != "$release_version" ]; then
+            echo "Mantém demonstração incluída no site: ${bundled_version} > release ${release_version}."
+            exit 0
+          fi
           asset="$(printf '%s' "$release_json" | jq -c '.assets[]? | select(.name == "TouchLight-WebDemo.zip")' | head -n 1)"
           if [ -z "$asset" ]; then
             echo "A release atual ainda não contém TouchLight-WebDemo.zip; mantém-se a demonstração versionada no repositório."
