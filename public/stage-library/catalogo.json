@@ -1,0 +1,396 @@
+{
+  "project": "TouchLight Biblioteca 3D",
+  "totalObjects": 30,
+  "objects": [
+    {
+      "id": "musico-baixo",
+      "category": "instrumentos-com-musicos",
+      "glbPath": "glb/instrumentos-com-musicos/musico-baixo.glb",
+      "codePath": "codigo-threejs/instrumentos-com-musicos/musico-baixo.js",
+      "triangles": 23660,
+      "sizeKB": 740.8,
+      "dimensions": {
+        "width": 1.123,
+        "height": 1.814,
+        "depth": 0.456
+      }
+    },
+    {
+      "id": "musico-bateria",
+      "category": "instrumentos-com-musicos",
+      "glbPath": "glb/instrumentos-com-musicos/musico-bateria.glb",
+      "codePath": "codigo-threejs/instrumentos-com-musicos/musico-bateria.js",
+      "triangles": 31198,
+      "sizeKB": 1112.0,
+      "dimensions": {
+        "width": 1.898,
+        "height": 1.411,
+        "depth": 1.564
+      }
+    },
+    {
+      "id": "musico-dj",
+      "category": "instrumentos-com-musicos",
+      "glbPath": "glb/instrumentos-com-musicos/musico-dj.glb",
+      "codePath": "codigo-threejs/instrumentos-com-musicos/musico-dj.js",
+      "triangles": 10928,
+      "sizeKB": 319.8,
+      "dimensions": {
+        "width": 1.5,
+        "height": 1.778,
+        "depth": 1.084
+      }
+    },
+    {
+      "id": "musico-guitarra-acustica",
+      "category": "instrumentos-com-musicos",
+      "glbPath": "glb/instrumentos-com-musicos/musico-guitarra-acustica.glb",
+      "codePath": "codigo-threejs/instrumentos-com-musicos/musico-guitarra-acustica.js",
+      "triangles": 35896,
+      "sizeKB": 1192.6,
+      "dimensions": {
+        "width": 1.032,
+        "height": 1.433,
+        "depth": 0.761
+      }
+    },
+    {
+      "id": "musico-guitarra-eletrica",
+      "category": "instrumentos-com-musicos",
+      "glbPath": "glb/instrumentos-com-musicos/musico-guitarra-eletrica.glb",
+      "codePath": "codigo-threejs/instrumentos-com-musicos/musico-guitarra-eletrica.js",
+      "triangles": 26978,
+      "sizeKB": 809.3,
+      "dimensions": {
+        "width": 0.952,
+        "height": 1.766,
+        "depth": 0.425
+      }
+    },
+    {
+      "id": "musico-piano-cauda",
+      "category": "instrumentos-com-musicos",
+      "glbPath": "glb/instrumentos-com-musicos/musico-piano-cauda.glb",
+      "codePath": "codigo-threejs/instrumentos-com-musicos/musico-piano-cauda.js",
+      "triangles": 37216,
+      "sizeKB": 1054.8,
+      "dimensions": {
+        "width": 1.49,
+        "height": 1.869,
+        "depth": 2.485
+      }
+    },
+    {
+      "id": "musico-saxofone",
+      "category": "instrumentos-com-musicos",
+      "glbPath": "glb/instrumentos-com-musicos/musico-saxofone.glb",
+      "codePath": "codigo-threejs/instrumentos-com-musicos/musico-saxofone.js",
+      "triangles": 12526,
+      "sizeKB": 328.5,
+      "dimensions": {
+        "width": 0.678,
+        "height": 1.765,
+        "depth": 0.643
+      }
+    },
+    {
+      "id": "musico-teclado",
+      "category": "instrumentos-com-musicos",
+      "glbPath": "glb/instrumentos-com-musicos/musico-teclado.glb",
+      "codePath": "codigo-threejs/instrumentos-com-musicos/musico-teclado.js",
+      "triangles": 17998,
+      "sizeKB": 511.0,
+      "dimensions": {
+        "width": 0.95,
+        "height": 1.762,
+        "depth": 0.951
+      }
+    },
+    {
+      "id": "musico-trompete",
+      "category": "instrumentos-com-musicos",
+      "glbPath": "glb/instrumentos-com-musicos/musico-trompete.glb",
+      "codePath": "codigo-threejs/instrumentos-com-musicos/musico-trompete.js",
+      "triangles": 10234,
+      "sizeKB": 267.9,
+      "dimensions": {
+        "width": 0.583,
+        "height": 1.81,
+        "depth": 0.736
+      }
+    },
+    {
+      "id": "musico-violino",
+      "category": "instrumentos-com-musicos",
+      "glbPath": "glb/instrumentos-com-musicos/musico-violino.glb",
+      "codePath": "codigo-threejs/instrumentos-com-musicos/musico-violino.js",
+      "triangles": 10048,
+      "sizeKB": 267.4,
+      "dimensions": {
+        "width": 0.692,
+        "height": 1.712,
+        "depth": 0.682
+      }
+    },
+    {
+      "id": "musico-violoncelo",
+      "category": "instrumentos-com-musicos",
+      "glbPath": "glb/instrumentos-com-musicos/musico-violoncelo.glb",
+      "codePath": "codigo-threejs/instrumentos-com-musicos/musico-violoncelo.js",
+      "triangles": 10172,
+      "sizeKB": 274.4,
+      "dimensions": {
+        "width": 0.956,
+        "height": 1.469,
+        "depth": 0.844
+      }
+    },
+    {
+      "id": "guitarrista-vocalista",
+      "category": "voz-e-microfones",
+      "glbPath": "glb/voz-e-microfones/guitarrista-vocalista.glb",
+      "codePath": "codigo-threejs/voz-e-microfones/guitarrista-vocalista.js",
+      "triangles": 28790,
+      "sizeKB": 859.6,
+      "dimensions": {
+        "width": 0.956,
+        "height": 1.762,
+        "depth": 1.011
+      }
+    },
+    {
+      "id": "microfone-tripe",
+      "category": "voz-e-microfones",
+      "glbPath": "glb/voz-e-microfones/microfone-tripe.glb",
+      "codePath": "codigo-threejs/voz-e-microfones/microfone-tripe.js",
+      "triangles": 1568,
+      "sizeKB": 44.0,
+      "dimensions": {
+        "width": 0.552,
+        "height": 1.541,
+        "depth": 0.717
+      }
+    },
+    {
+      "id": "vocalista-microfone",
+      "category": "voz-e-microfones",
+      "glbPath": "glb/voz-e-microfones/vocalista-microfone.glb",
+      "codePath": "codigo-threejs/voz-e-microfones/vocalista-microfone.js",
+      "triangles": 9952,
+      "sizeKB": 265.6,
+      "dimensions": {
+        "width": 0.706,
+        "height": 1.763,
+        "depth": 0.959
+      }
+    },
+    {
+      "id": "coluna-com-suporte",
+      "category": "colunas-e-monitores",
+      "glbPath": "glb/colunas-e-monitores/coluna-com-suporte.glb",
+      "codePath": "codigo-threejs/colunas-e-monitores/coluna-com-suporte.js",
+      "triangles": 1904,
+      "sizeKB": 63.5,
+      "dimensions": {
+        "width": 1.016,
+        "height": 2.014,
+        "depth": 0.888
+      }
+    },
+    {
+      "id": "coluna",
+      "category": "colunas-e-monitores",
+      "glbPath": "glb/colunas-e-monitores/coluna.glb",
+      "codePath": "codigo-threejs/colunas-e-monitores/coluna.js",
+      "triangles": 932,
+      "sizeKB": 36.5,
+      "dimensions": {
+        "width": 0.376,
+        "height": 0.633,
+        "depth": 0.381
+      }
+    },
+    {
+      "id": "line-array",
+      "category": "colunas-e-monitores",
+      "glbPath": "glb/colunas-e-monitores/line-array.glb",
+      "codePath": "codigo-threejs/colunas-e-monitores/line-array.js",
+      "triangles": 1776,
+      "sizeKB": 85.7,
+      "dimensions": {
+        "width": 0.852,
+        "height": 1.797,
+        "depth": 0.703
+      }
+    },
+    {
+      "id": "monitor-de-chao",
+      "category": "colunas-e-monitores",
+      "glbPath": "glb/colunas-e-monitores/monitor-de-chao.glb",
+      "codePath": "codigo-threejs/colunas-e-monitores/monitor-de-chao.js",
+      "triangles": 396,
+      "sizeKB": 16.4,
+      "dimensions": {
+        "width": 0.59,
+        "height": 0.355,
+        "depth": 0.5
+      }
+    },
+    {
+      "id": "subwoofer",
+      "category": "colunas-e-monitores",
+      "glbPath": "glb/colunas-e-monitores/subwoofer.glb",
+      "codePath": "codigo-threejs/colunas-e-monitores/subwoofer.js",
+      "triangles": 888,
+      "sizeKB": 31.6,
+      "dimensions": {
+        "width": 0.592,
+        "height": 0.668,
+        "depth": 0.711
+      }
+    },
+    {
+      "id": "barreira-palco",
+      "category": "estruturas-e-palco",
+      "glbPath": "glb/estruturas-e-palco/barreira-palco.glb",
+      "codePath": "codigo-threejs/estruturas-e-palco/barreira-palco.js",
+      "triangles": 396,
+      "sizeKB": 18.5,
+      "dimensions": {
+        "width": 1.05,
+        "height": 1.243,
+        "depth": 1.27
+      }
+    },
+    {
+      "id": "estante-partitura",
+      "category": "estruturas-e-palco",
+      "glbPath": "glb/estruturas-e-palco/estante-partitura.glb",
+      "codePath": "codigo-threejs/estruturas-e-palco/estante-partitura.js",
+      "triangles": 764,
+      "sizeKB": 34.6,
+      "dimensions": {
+        "width": 0.5,
+        "height": 1.35,
+        "depth": 0.448
+      }
+    },
+    {
+      "id": "estrado",
+      "category": "estruturas-e-palco",
+      "glbPath": "glb/estruturas-e-palco/estrado.glb",
+      "codePath": "codigo-threejs/estruturas-e-palco/estrado.js",
+      "triangles": 592,
+      "sizeKB": 25.9,
+      "dimensions": {
+        "width": 2.0,
+        "height": 0.6,
+        "depth": 1.0
+      }
+    },
+    {
+      "id": "flight-case",
+      "category": "estruturas-e-palco",
+      "glbPath": "glb/estruturas-e-palco/flight-case.glb",
+      "codePath": "codigo-threejs/estruturas-e-palco/flight-case.js",
+      "triangles": 2608,
+      "sizeKB": 89.0,
+      "dimensions": {
+        "width": 0.984,
+        "height": 0.691,
+        "depth": 0.644
+      }
+    },
+    {
+      "id": "torre-iluminacao",
+      "category": "estruturas-e-palco",
+      "glbPath": "glb/estruturas-e-palco/torre-iluminacao.glb",
+      "codePath": "codigo-threejs/estruturas-e-palco/torre-iluminacao.js",
+      "triangles": 1260,
+      "sizeKB": 39.0,
+      "dimensions": {
+        "width": 1.4,
+        "height": 3.019,
+        "depth": 1.096
+      }
+    },
+    {
+      "id": "truss",
+      "category": "estruturas-e-palco",
+      "glbPath": "glb/estruturas-e-palco/truss.glb",
+      "codePath": "codigo-threejs/estruturas-e-palco/truss.js",
+      "triangles": 1792,
+      "sizeKB": 46.3,
+      "dimensions": {
+        "width": 2.11,
+        "height": 0.29,
+        "depth": 0.29
+      }
+    },
+    {
+      "id": "mesa-dj",
+      "category": "teclados-e-instrumentos",
+      "glbPath": "glb/teclados-e-instrumentos/mesa-dj.glb",
+      "codePath": "codigo-threejs/teclados-e-instrumentos/mesa-dj.js",
+      "triangles": 2040,
+      "sizeKB": 82.8,
+      "dimensions": {
+        "width": 1.5,
+        "height": 1.374,
+        "depth": 0.658
+      }
+    },
+    {
+      "id": "saxofone",
+      "category": "teclados-e-instrumentos",
+      "glbPath": "glb/teclados-e-instrumentos/saxofone.glb",
+      "codePath": "codigo-threejs/teclados-e-instrumentos/saxofone.js",
+      "triangles": 3858,
+      "sizeKB": 98.4,
+      "dimensions": {
+        "width": 0.151,
+        "height": 0.58,
+        "depth": 0.405
+      }
+    },
+    {
+      "id": "trompete",
+      "category": "teclados-e-instrumentos",
+      "glbPath": "glb/teclados-e-instrumentos/trompete.glb",
+      "codePath": "codigo-threejs/teclados-e-instrumentos/trompete.js",
+      "triangles": 2694,
+      "sizeKB": 67.9,
+      "dimensions": {
+        "width": 0.124,
+        "height": 0.174,
+        "depth": 0.495
+      }
+    },
+    {
+      "id": "violino",
+      "category": "teclados-e-instrumentos",
+      "glbPath": "glb/teclados-e-instrumentos/violino.glb",
+      "codePath": "codigo-threejs/teclados-e-instrumentos/violino.js",
+      "triangles": 1892,
+      "sizeKB": 52.7,
+      "dimensions": {
+        "width": 0.288,
+        "height": 0.738,
+        "depth": 0.094
+      }
+    },
+    {
+      "id": "violoncelo",
+      "category": "teclados-e-instrumentos",
+      "glbPath": "glb/teclados-e-instrumentos/violoncelo.glb",
+      "codePath": "codigo-threejs/teclados-e-instrumentos/violoncelo.js",
+      "triangles": 1816,
+      "sizeKB": 50.7,
+      "dimensions": {
+        "width": 0.576,
+        "height": 1.602,
+        "depth": 0.242
+      }
+    }
+  ]
+}

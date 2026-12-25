@@ -62,7 +62,7 @@ export function DemoSection() {
               : 'Para mais área útil, abre num novo separador.'}
           </p>
           <a href="#modelos-palco" className="mt-4 inline-flex text-sm font-medium text-cyan-300 hover:text-cyan-200 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-amber-400">
-            Ver os instrumentos 3D incluídos
+            Ver a biblioteca de palco 3D
           </a>
         </div>
 

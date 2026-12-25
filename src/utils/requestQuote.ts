@@ -1,10 +1,9 @@
 export const QUOTE_MESSAGE = [
   'Olá,',
   '',
-  'Gostaria de pedir um orçamento para TouchLight.',
+  'Gostaria de pedir um orçamento para o interface TouchLight.',
   '',
-  'Tipo de evento ou utilização: ',
-  'Data prevista: ',
+  'Empresa ou instituição: ',
   'Local: ',
   'Equipamento ou necessidades: ',
   '',

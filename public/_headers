@@ -22,6 +22,6 @@
   Content-Type: model/gltf-binary
   Cache-Control: public, max-age=0, must-revalidate
 
-/stage-preview/*.glb
+/stage-library/*.glb
   Content-Type: model/gltf-binary
   Cache-Control: public, max-age=0, must-revalidate
