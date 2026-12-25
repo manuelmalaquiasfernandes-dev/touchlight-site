@@ -5,6 +5,12 @@ import test from 'node:test';
 
 const dist = path.resolve('dist');
 
+test('política CSP permite apenas a compilação WebAssembly do visualizador', async () => {
+  const headers = await readFile(path.join(dist, '_headers'), 'utf8');
+  assert.match(headers, /script-src 'self' 'wasm-unsafe-eval'/);
+  assert.doesNotMatch(headers, /script-src[^;]*'unsafe-eval'/);
+});
+
 test('modelo GLB v2 completo', async () => {
   const model = await readFile(path.join(dist, 'models/TouchLight.glb'));
   assert.ok(model.length >= 12);
