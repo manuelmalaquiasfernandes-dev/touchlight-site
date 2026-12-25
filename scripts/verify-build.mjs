@@ -13,6 +13,16 @@ test('modelo GLB v2 completo', async () => {
   assert.equal(model.readUInt32LE(8), model.length);
 });
 
+test('pré-visualizações dos instrumentos são GLB completos', async () => {
+  for (const name of ['electric-guitar', 'acoustic-guitar', 'bass-guitar', 'drum-kit', 'grand-piano', 'keyboard']) {
+    const model = await readFile(path.join(dist, `stage-preview/${name}.glb`));
+    assert.ok(model.length >= 12, name);
+    assert.equal(model.readUInt32LE(0), 0x46546c67, name);
+    assert.equal(model.readUInt32LE(4), 2, name);
+    assert.equal(model.readUInt32LE(8), model.length, name);
+  }
+});
+
 test('manifesto de downloads contém apenas referências válidas', async () => {
   const manifest = JSON.parse(await readFile(path.join(dist, 'latest.json'), 'utf8'));
   assert.match(manifest.tag, /^v?[0-9A-Za-z._-]{1,32}$/);
