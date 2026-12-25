@@ -27,8 +27,10 @@ jobs:
 
       - name: Atualizar demonstração com o build da aplicação publicado
         shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          release_json="$(curl --fail --silent --show-error https://api.github.com/repos/manuelmalaquiasfernandes-dev/touchlight-releases/releases/latest)"
+          release_json="$(curl --fail --silent --show-error -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/manuelmalaquiasfernandes-dev/touchlight-releases/releases/latest)"
           asset="$(printf '%s' "$release_json" | jq -c '.assets[]? | select(.name == "TouchLight-WebDemo.zip")' | head -n 1)"
           if [ -z "$asset" ]; then
             echo "A release atual ainda não contém TouchLight-WebDemo.zip; mantém-se a demonstração versionada no repositório."
