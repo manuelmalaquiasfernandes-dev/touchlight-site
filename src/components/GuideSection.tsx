@@ -2,7 +2,7 @@ export function GuideSection() {
   const steps = [
     { title: '1. Preparar o show', body: 'Cria um novo show ou abre um ficheiro guardado. No Patch, confirma o perfil, o universo e a morada de cada equipamento.' },
     { title: '2. Verificar a prontidão', body: 'Abre Verificação na consola. Se duas moradas partilharem canais, confirma se os equipamentos devem responder juntos. Se não, altera uma morada no Patch. A verificação não envia DMX.' },
-    { title: '3. Associar um tablet', body: 'Liga o PC principal à interface DMX e abre Partilha LAN e ativa a partilha. No tablet, abre Associar dispositivo, procura e escolhe o PC. Para usar cabo USB como rede, os dispositivos precisam de suporte a partilha de Internet por USB e de conseguir comunicar na mesma rede.' },
+    { title: '3. Associar um tablet', body: 'Liga os dispositivos TouchLight à mesma rede Wi-Fi ou por cabo USB. Abre Associar dispositivo em qualquer um dos ecrãs, escolhe o outro na lista e confirma o PIN para estabelecer comunicação bidirecional.' },
     { title: '4. Guardar e testar', body: 'Guarda o show antes de desligar. Confirma no local a ligação física e a resposta dos equipamentos com segurança. O diagnóstico de moradas não verifica cabos nem luminárias.' },
   ];
   return (
