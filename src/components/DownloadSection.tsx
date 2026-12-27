@@ -20,6 +20,9 @@ import {
 } from '../utils/releaseInfo';
 
 function publicReleaseNotes(notes: string | undefined, tag: string | undefined): string {
+  if (tag === 'v3.3.41') {
+    return 'Visualizador 3D mais resiliente ao iniciar e ao mover objetos. Biblioteca com flautista, xilofonista e palco médio coberto; controlos de posição com incrementos rápidos e rótulos simplificados.';
+  }
   if (tag === 'v3.3.40') {
     return 'Biblioteca 3D: corrigida a abertura em ecrã completo, com rolagem acessível e último objeto sempre alcançável. Visualizador 3D: modal isolado dos contentores internos para evitar o painel cortado depois de adicionar ao palco.';
   }
