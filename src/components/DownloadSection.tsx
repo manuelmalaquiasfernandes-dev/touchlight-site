@@ -20,6 +20,9 @@ import {
 } from '../utils/releaseInfo';
 
 function publicReleaseNotes(notes: string | undefined, tag: string | undefined): string {
+  if (tag === 'v3.3.42') {
+    return 'Visualizador 3D: recuperação de arrasto reforçada para evitar o aviso temporário de indisponibilidade causado por atualizações cénicas transitórias.';
+  }
   if (tag === 'v3.3.41') {
     return 'Visualizador 3D mais resiliente ao iniciar e ao mover objetos. Biblioteca com flautista, xilofonista e palco médio coberto; controlos de posição com incrementos rápidos e rótulos simplificados.';
   }
