@@ -19,6 +19,17 @@ import {
   formatReleaseDatePt,
 } from '../utils/releaseInfo';
 
+function publicReleaseNotes(notes: string | undefined, tag: string | undefined): string {
+  if (tag === 'v3.3.39') {
+    return 'Biblioteca 3D: nova mesa multiusos, pré-visualização consistente do percussionista e lista completa de objetos. Visualizador 3D: recuperação mais robusta e janela da biblioteca com rolagem acessível.';
+  }
+  const clean = (notes ?? '').split(/\r?\n/).filter((line) => {
+    const value = line.trim();
+    return value && !/sha-?256|\.blockmap|latest\.yml|TouchLight\.exe|TouchLight\.apk|WebDemo\.zip/i.test(value) && !/^[0-9a-f]{64}\b/i.test(value);
+  }).join('\n').trim();
+  return clean || 'Melhorias de estabilidade, compatibilidade e experiência de utilização.';
+}
+
 export function DownloadSection() {
   const [manifestState, setManifestState] = useState<ManifestLoadState>({ status: 'loading' });
   const [showAndroidGuide, setShowAndroidGuide] = useState(false);
@@ -92,9 +103,9 @@ export function DownloadSection() {
               <p className="mt-1 text-xs">
                 Disponível para download · {[winAsset && 'Windows', apkAsset && 'Android', dmgAsset && 'macOS'].filter(Boolean).join(' · ') || 'Sem instaladores disponíveis'}
               </p>
-              {manifest.notes && <details className="mt-3">
+              {manifest && <details className="mt-3">
                 <summary className="cursor-pointer text-[#f59e0b]">Notas de atualização</summary>
-                <p className="mt-2 whitespace-pre-wrap break-words text-xs">{manifest.notes.slice(0, 3000)}</p>
+                <p className="mt-2 whitespace-pre-wrap break-words text-xs">{publicReleaseNotes(manifest.notes, manifest.tag)}</p>
               </details>}
             </div>
           )}
