@@ -20,8 +20,8 @@ import {
 } from '../utils/releaseInfo';
 
 function publicReleaseNotes(notes: string | undefined, tag: string | undefined): string {
-  if (tag === 'v3.3.39') {
-    return 'Biblioteca 3D: nova mesa multiusos, pré-visualização consistente do percussionista e lista completa de objetos. Visualizador 3D: recuperação mais robusta e janela da biblioteca com rolagem acessível.';
+  if (tag === 'v3.3.40') {
+    return 'Biblioteca 3D: corrigida a abertura em ecrã completo, com rolagem acessível e último objeto sempre alcançável. Visualizador 3D: modal isolado dos contentores internos para evitar o painel cortado depois de adicionar ao palco.';
   }
   const clean = (notes ?? '').split(/\r?\n/).filter((line) => {
     const value = line.trim();
