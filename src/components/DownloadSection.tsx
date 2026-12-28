@@ -20,6 +20,9 @@ import {
 } from '../utils/releaseInfo';
 
 function publicReleaseNotes(notes: string | undefined, tag: string | undefined): string {
+  if (tag === 'v3.3.47') {
+    return 'Visualizador 3D: handles do suporte de microfone só aparecem quando selecionado; altura ajustável na vertical; movimento por setas com passo configurável; seleção e câmara mais estáveis. Melhorias no tambor, flauta transversal, acordeão e coro.';
+  }
   if (tag === 'v3.3.46') {
     return 'Ícone TouchLight corrigido no atalho e no executável Windows. Biblioteca offline ampliada para 227 modos de 110 modelos de iluminação.';
   }
