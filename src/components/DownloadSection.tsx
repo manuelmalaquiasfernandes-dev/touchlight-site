@@ -20,7 +20,7 @@ import {
 } from '../utils/releaseInfo';
 
 function publicReleaseNotes(notes: string | undefined, tag: string | undefined): string {
-  if (tag === 'v3.3.43') {
+  if (tag === 'v3.3.44') {
     return 'Estabilidade do visualizador 3D reforçada durante o arrasto, com recuperação automática e publicação protegida sem expor credenciais.';
   }
   if (tag === 'v3.3.42') {
