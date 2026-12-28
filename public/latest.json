@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T15:43:08.163Z",
-  "version": "3.3.49",
-  "tag": "v3.3.49",
-  "publishedAt": "2026-12-28T15:41:26Z",
-  "releaseUrl": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/tag/v3.3.49",
-  "notes": "TouchLight 3.3.49\n\nCorrige a atualização em instalações antigas do Windows que não incluem resources/app-update.yml. O atualizador usa a configuração empacotada quando disponível e cria uma configuração fixa na pasta de dados do utilizador como compatibilidade; não tenta escrever em Program Files.\n\nValidação local: lint, 82 testes, build web/servidor, build do instalador Windows e verificação do app-update.yml empacotado.\n\nChecksums SHA-256:\n87e3658ef7f865f00130f8810a92b05f1a996f9993e1c5c04aff21679d02bc20  TouchLight-3.3.49.exe\r\nd647ad43ebf229744e17897280d633c6ec052a865a04ed5262f9e595d09ceb67  TouchLight-3.3.49.exe.blockmap\r\n87e3658ef7f865f00130f8810a92b05f1a996f9993e1c5c04aff21679d02bc20  TouchLight.exe\r\n13d8dba1b0fad9e0022665911351268d82661c0ef06270dd7d7399c71666932c  latest.yml\r\nf0743c9f9e906cf8d7acaee0521923783952d2622f3af48ebeffbeab8b827dd7  TouchLight-WebDemo.zip",
+  "generatedAt": "2026-12-28T21:51:43.281Z",
+  "version": "3.3.50",
+  "tag": "v3.3.50",
+  "publishedAt": "2026-12-28T21:51:22Z",
+  "releaseUrl": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/tag/v3.3.50",
+  "notes": "TouchLight 3.3.50\n\n- Janelas secundárias abrem o show ativo e sincronizam seleção e separador.\n- Palcos versionados guardam fixtures/patch, ambiente, master e vistas; a biblioteca permite combinar palco e show.\n- Seleção múltipla, copiar/colar e eliminar objetos, fixtures e dimmers; as cópias de fixtures recebem endereços DMX livres.\n- Altura mínima no palco 3D definida em zero; ajustes de palco e luz mais amplos.\n- Biblioteca de projetos mostra contagens e permite eliminar palcos e shows com confirmação.\n\nWindows EXE compilado localmente; o Authenticode não está configurado neste ambiente. Android e macOS não foram compilados nesta release.",
   "platforms": {
     "windows": {
       "name": "TouchLight.exe",
-      "size": 96982339,
-      "sha256": "87e3658ef7f865f00130f8810a92b05f1a996f9993e1c5c04aff21679d02bc20",
-      "browser_download_url": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/download/v3.3.49/TouchLight.exe"
+      "size": 97067563,
+      "sha256": "9959180e5c57087c2c9f95974573a5df74800eb9baacae3249cc49fa73b180be",
+      "browser_download_url": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/download/v3.3.50/TouchLight.exe"
     },
     "android": null,
     "macos": null

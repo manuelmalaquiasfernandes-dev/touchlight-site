@@ -20,6 +20,9 @@ import {
 } from '../utils/releaseInfo';
 
 function publicReleaseNotes(notes: string | undefined, tag: string | undefined): string {
+  if (tag === 'v3.3.50') {
+    return 'Janelas TouchLight reabrem o show ativo e sincronizam seleção e menu. Palcos guardam fixtures, ambiente, master e vistas; palco e show podem ser combinados na biblioteca. Altura mínima 0, movimentos múltiplos, eliminação de projetos protegida e maior cobertura de luz no 3D.';
+  }
   if (tag === 'v3.3.49') {
     return 'Corrigida a atualização integrada em instalações antigas do Windows sem configuração do atualizador; o fallback fica nos dados do utilizador.';
   }
