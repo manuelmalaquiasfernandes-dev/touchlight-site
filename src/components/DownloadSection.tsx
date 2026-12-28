@@ -20,6 +20,9 @@ import {
 } from '../utils/releaseInfo';
 
 function publicReleaseNotes(notes: string | undefined, tag: string | undefined): string {
+  if (tag === 'v3.3.43') {
+    return 'Estabilidade do visualizador 3D reforçada durante o arrasto, com recuperação automática e publicação protegida sem expor credenciais.';
+  }
   if (tag === 'v3.3.42') {
     return 'Visualizador 3D: recuperação de arrasto reforçada para evitar o aviso temporário de indisponibilidade causado por atualizações cénicas transitórias.';
   }
