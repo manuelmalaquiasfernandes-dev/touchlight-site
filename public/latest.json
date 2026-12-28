@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T00:40:00.000Z",
-  "version": "3.3.44",
-  "tag": "v3.3.44",
-  "publishedAt": "2026-12-28T00:37:00Z",
-  "releaseUrl": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/tag/v3.3.44",
-  "notes": "TouchLight v3.3.44\n\nAtualização do site e software com correções de segurança, estabilidade e experiência 3D.",
+  "generatedAt": "2026-12-28T01:14:35.416Z",
+  "version": "3.3.45",
+  "tag": "v3.3.45",
+  "publishedAt": "2026-12-28T01:12:58Z",
+  "releaseUrl": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/tag/v3.3.45",
+  "notes": "TouchLight 3.3.45\n\nCorreções no palco 3D e no suporte de microfone. Quatro modos adicionais de fixtures disponíveis offline.\n\nSHA-256:\nf5495820e18c57b29d209b7080e2b7e4e372adb25e049cd63c70c741d4d1e91c  latest.yml\ne6e49f58537aaf093cb7cd655b9d2a8cfc6c5b6b0fe9f8391492e02735b84afd  TouchLight-3.3.45.exe\nbc92bc5f0202b25af6de11487ffb68639085adec668d8babb23a68bf50df683c  TouchLight-3.3.45.exe.blockmap\ne6e49f58537aaf093cb7cd655b9d2a8cfc6c5b6b0fe9f8391492e02735b84afd  TouchLight.exe",
   "platforms": {
     "windows": {
       "name": "TouchLight.exe",
-      "size": 96784215,
-      "sha256": "1abea4c923c2a2c4624411f5dd3d2d6f5a36d0c33bb13dc1f96a57f54d616f4b",
-      "browser_download_url": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/download/v3.3.44/TouchLight.exe"
+      "size": 96789989,
+      "sha256": "e6e49f58537aaf093cb7cd655b9d2a8cfc6c5b6b0fe9f8391492e02735b84afd",
+      "browser_download_url": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/download/v3.3.45/TouchLight.exe"
     },
     "android": null,
     "macos": null

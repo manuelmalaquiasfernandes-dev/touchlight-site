@@ -20,6 +20,9 @@ import {
 } from '../utils/releaseInfo';
 
 function publicReleaseNotes(notes: string | undefined, tag: string | undefined): string {
+  if (tag === 'v3.3.45') {
+    return 'Biblioteca de palco mais estável, suporte de microfone ajustável por dois pontos e novos modos de fixtures disponíveis offline.';
+  }
   if (tag === 'v3.3.44') {
     return 'Estabilidade do visualizador 3D reforçada durante o arrasto, com recuperação automática e publicação protegida sem expor credenciais.';
   }
