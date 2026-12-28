@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T15:06:46.092Z",
-  "version": "3.3.48",
-  "tag": "v3.3.48",
-  "publishedAt": "2026-12-28T15:06:07Z",
-  "releaseUrl": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/tag/v3.3.48",
-  "notes": "TouchLight 3.3.48\n\n- Melhora a torre de iluminação 3D com base e apoios completos.\n- Preserva a seleção do objeto ao abrir a configuração do palco.\n- Guarda palcos com schema versionado e migração; protege shows contra autosave vazio.\n- Corrige e valida o round-trip de palco, fixtures e referências estáveis.\n\nChecksums SHA-256:\r\n545e4b836d4bfbcc72684cd8e5e5a1cf5047fbeb9aaf77d27aea1fd1f748c058  TouchLight-3.3.48.exe\n186ac6af768ccac92dcebb56b4cd780b90a823846e9ee472ab492643ea12ca1e  TouchLight-3.3.48.exe.blockmap\n545e4b836d4bfbcc72684cd8e5e5a1cf5047fbeb9aaf77d27aea1fd1f748c058  TouchLight.exe\nec899c48c98db9004b5fb73fecc01056a50ac2eefdd4bf72feeb00f517f57b1f  latest.yml\n48503a773d4dd43e05bcd101be548feb0c5df0196c5abb14d129c6b736d0ef1b  TouchLight-WebDemo.zip",
+  "generatedAt": "2026-12-28T15:43:08.163Z",
+  "version": "3.3.49",
+  "tag": "v3.3.49",
+  "publishedAt": "2026-12-28T15:41:26Z",
+  "releaseUrl": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/tag/v3.3.49",
+  "notes": "TouchLight 3.3.49\n\nCorrige a atualização em instalações antigas do Windows que não incluem resources/app-update.yml. O atualizador usa a configuração empacotada quando disponível e cria uma configuração fixa na pasta de dados do utilizador como compatibilidade; não tenta escrever em Program Files.\n\nValidação local: lint, 82 testes, build web/servidor, build do instalador Windows e verificação do app-update.yml empacotado.\n\nChecksums SHA-256:\n87e3658ef7f865f00130f8810a92b05f1a996f9993e1c5c04aff21679d02bc20  TouchLight-3.3.49.exe\r\nd647ad43ebf229744e17897280d633c6ec052a865a04ed5262f9e595d09ceb67  TouchLight-3.3.49.exe.blockmap\r\n87e3658ef7f865f00130f8810a92b05f1a996f9993e1c5c04aff21679d02bc20  TouchLight.exe\r\n13d8dba1b0fad9e0022665911351268d82661c0ef06270dd7d7399c71666932c  latest.yml\r\nf0743c9f9e906cf8d7acaee0521923783952d2622f3af48ebeffbeab8b827dd7  TouchLight-WebDemo.zip",
   "platforms": {
     "windows": {
       "name": "TouchLight.exe",
-      "size": 96980832,
-      "sha256": "545e4b836d4bfbcc72684cd8e5e5a1cf5047fbeb9aaf77d27aea1fd1f748c058",
-      "browser_download_url": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/download/v3.3.48/TouchLight.exe"
+      "size": 96982339,
+      "sha256": "87e3658ef7f865f00130f8810a92b05f1a996f9993e1c5c04aff21679d02bc20",
+      "browser_download_url": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/download/v3.3.49/TouchLight.exe"
     },
     "android": null,
     "macos": null

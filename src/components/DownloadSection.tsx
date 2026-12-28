@@ -20,6 +20,9 @@ import {
 } from '../utils/releaseInfo';
 
 function publicReleaseNotes(notes: string | undefined, tag: string | undefined): string {
+  if (tag === 'v3.3.49') {
+    return 'Corrigida a atualização integrada em instalações antigas do Windows sem configuração do atualizador; o fallback fica nos dados do utilizador.';
+  }
   if (tag === 'v3.3.48') {
     return 'Palcos com formato versionado e migração de dados; proteção contra auto-save vazio; seleção 3D mantida ao abrir a configuração; base completa para a torre de iluminação.';
   }
