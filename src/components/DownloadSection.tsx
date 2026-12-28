@@ -152,7 +152,7 @@ export function DownloadSection() {
                 </p>
                 <p className="mt-1 text-xs sm:text-[13px] text-neutral-400 leading-relaxed">
                   Não foi possível ler o manifesto oficial de versões neste momento. Consulta a
-                  página de releases no GitHub para descarregar e confirmar os ficheiros publicados.
+                  página de versões para descarregar e confirmar os ficheiros publicados.
                 </p>
               </div>
             </div>
@@ -162,7 +162,7 @@ export function DownloadSection() {
               rel="noopener noreferrer"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 min-h-[42px] text-xs font-semibold text-[#080a0f] bg-[#f59e0b] hover:bg-[#fbbf24] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
             >
-              Abrir GitHub Releases
+              Abrir página de versões
               <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             </a>
           </div>
@@ -210,7 +210,7 @@ export function DownloadSection() {
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[46px] text-sm font-medium text-white bg-white/[0.06] hover:bg-white/[0.11] border border-white/[0.12] rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
                   >
                     <ExternalLink className="w-4 h-4 text-[#f59e0b] shrink-0" aria-hidden="true" />
-                    Ver Releases no GitHub
+                    Ver versões disponíveis
                   </a>
                 ) : (
                   <button
@@ -225,10 +225,10 @@ export function DownloadSection() {
 
                 <span className="text-xs text-neutral-400 text-center sm:text-left tabular-nums">
                   {winAsset && manifest
-                    ? `GitHub Releases · ${manifest.tag}`
+                    ? `Versão ${manifest.tag}`
                     : manifestFailed
                       ? 'Disponibilidade por confirmar'
-                      : 'GitHub Releases'}
+                      : 'Versões disponíveis'}
                 </span>
               </div>
 
@@ -306,7 +306,7 @@ export function DownloadSection() {
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[46px] text-sm font-medium text-white bg-white/[0.06] hover:bg-white/[0.11] border border-white/[0.12] rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
                   >
                     <ExternalLink className="w-4 h-4 text-[#f59e0b] shrink-0" aria-hidden="true" />
-                    Ver Releases no GitHub
+                    Ver versões disponíveis
                   </a>
                 ) : (
                   <button
@@ -321,10 +321,10 @@ export function DownloadSection() {
 
                 <span className="text-xs text-neutral-400 text-center sm:text-left tabular-nums">
                   {apkAsset && manifest
-                    ? `GitHub Releases · ${manifest.tag}`
+                    ? `Versão ${manifest.tag}`
                     : manifestFailed
                       ? 'Disponibilidade por confirmar'
-                      : 'GitHub Releases'}
+                      : 'Versões disponíveis'}
                 </span>
               </div>
 
@@ -402,7 +402,7 @@ export function DownloadSection() {
                 </p>
               ) : manifestFailed ? (
                 <p className="mt-3 text-sm sm:text-[15px] text-neutral-300 leading-relaxed">
-                  Disponibilidade por confirmar. Consulta diretamente as releases públicas no GitHub
+                  Disponibilidade por confirmar. Consulta diretamente a página de versões
                   ou abre a versão web no navegador.
                 </p>
               ) : (
@@ -427,7 +427,7 @@ export function DownloadSection() {
                   </a>
 
                   <span className="text-xs text-neutral-400 text-center sm:text-left tabular-nums">
-                    GitHub Releases · {manifest?.tag}
+                    Versão {manifest?.tag}
                   </span>
                 </div>
               ) : manifestFailed ? (
@@ -439,7 +439,7 @@ export function DownloadSection() {
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[46px] text-sm font-medium text-white bg-white/[0.06] hover:bg-white/[0.11] border border-white/[0.12] rounded-lg transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f59e0b]"
                   >
                     <ExternalLink className="w-4 h-4 text-[#f59e0b] shrink-0" aria-hidden="true" />
-                    Ver Releases no GitHub
+                    Ver versões disponíveis
                   </a>
                 </div>
               ) : (
