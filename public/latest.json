@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T11:48:56.256Z",
-  "version": "3.3.46",
-  "tag": "v3.3.46",
-  "publishedAt": "2026-12-28T11:46:44Z",
-  "releaseUrl": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/tag/v3.3.46",
-  "notes": "TouchLight 3.3.46\n\nÍcone TouchLight corrigido no executável e no atalho do ambiente de trabalho. Biblioteca offline ampliada com 227 modos de 110 modelos de fixtures, com controlos adaptados aos canais disponíveis.\n\nSHA-256:\naa1bb54e3dad8c391f1f9ba04dd67e11601e5fd5170876c31721f1bb97d2bf9d  latest.yml\n919414ef284895a55b9959e1080b4d0ecbc00679d3b76f0f8baa7d75651dbb1b  TouchLight-3.3.46.exe\n6d38e1a3dc6330bd6222a21f95455badc500d06c154de32ab1c8f66214d2a202  TouchLight-3.3.46.exe.blockmap\n919414ef284895a55b9959e1080b4d0ecbc00679d3b76f0f8baa7d75651dbb1b  TouchLight.exe",
+  "generatedAt": "2026-12-28T15:06:46.092Z",
+  "version": "3.3.48",
+  "tag": "v3.3.48",
+  "publishedAt": "2026-12-28T15:06:07Z",
+  "releaseUrl": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/tag/v3.3.48",
+  "notes": "TouchLight 3.3.48\n\n- Melhora a torre de iluminação 3D com base e apoios completos.\n- Preserva a seleção do objeto ao abrir a configuração do palco.\n- Guarda palcos com schema versionado e migração; protege shows contra autosave vazio.\n- Corrige e valida o round-trip de palco, fixtures e referências estáveis.\n\nChecksums SHA-256:\r\n545e4b836d4bfbcc72684cd8e5e5a1cf5047fbeb9aaf77d27aea1fd1f748c058  TouchLight-3.3.48.exe\n186ac6af768ccac92dcebb56b4cd780b90a823846e9ee472ab492643ea12ca1e  TouchLight-3.3.48.exe.blockmap\n545e4b836d4bfbcc72684cd8e5e5a1cf5047fbeb9aaf77d27aea1fd1f748c058  TouchLight.exe\nec899c48c98db9004b5fb73fecc01056a50ac2eefdd4bf72feeb00f517f57b1f  latest.yml\n48503a773d4dd43e05bcd101be548feb0c5df0196c5abb14d129c6b736d0ef1b  TouchLight-WebDemo.zip",
   "platforms": {
     "windows": {
       "name": "TouchLight.exe",
-      "size": 97065425,
-      "sha256": "919414ef284895a55b9959e1080b4d0ecbc00679d3b76f0f8baa7d75651dbb1b",
-      "browser_download_url": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/download/v3.3.46/TouchLight.exe"
+      "size": 96980832,
+      "sha256": "545e4b836d4bfbcc72684cd8e5e5a1cf5047fbeb9aaf77d27aea1fd1f748c058",
+      "browser_download_url": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/download/v3.3.48/TouchLight.exe"
     },
     "android": null,
     "macos": null
