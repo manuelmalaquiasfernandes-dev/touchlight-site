@@ -41,6 +41,7 @@ function publicReleaseNotes(notes: string | undefined, tag: string | undefined):
 
 export function DownloadSection() {
   const [manifestState, setManifestState] = useState<ManifestLoadState>({ status: 'loading' });
+  const [demoVersion, setDemoVersion] = useState<string | null>(null);
   const [showAndroidGuide, setShowAndroidGuide] = useState(false);
 
   useEffect(() => {
@@ -58,6 +59,15 @@ export function DownloadSection() {
         if (active) {
           setManifestState({ status: 'error' });
         }
+      });
+
+    void fetch(`/demo-version.json?ts=${Date.now()}`, { signal: controller.signal, cache: 'no-store' })
+      .then((response) => (response.ok ? response.json() as Promise<{ version?: string }> : Promise.reject(new Error('demo version unavailable'))))
+      .then((payload) => {
+        if (active && typeof payload.version === 'string') setDemoVersion(payload.version);
+      })
+      .catch((err) => {
+        if (!(err instanceof DOMException && err.name === 'AbortError')) setDemoVersion(null);
       });
 
     return () => {
@@ -104,6 +114,11 @@ export function DownloadSection() {
                 {manifest.tag}
               </a>
               {releaseDate ? ` · ${releaseDate}` : ''}
+            </p>
+          )}
+          {demoVersion && (
+            <p className="mt-2 text-xs text-neutral-400 tabular-nums">
+              Versão atual do site/demonstração: <span className="text-neutral-200">v{demoVersion}</span>
             </p>
           )}
           {manifest && (
