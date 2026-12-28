@@ -35,7 +35,7 @@ export function Footer() {
             rel="noopener noreferrer"
             className="hover:text-white transition-colors"
           >
-            GitHub Releases
+            Versões
           </a>
           <a href="#contacto" onClick={prepareQuoteRequest} className="hover:text-white transition-colors">
             Pedir orçamento

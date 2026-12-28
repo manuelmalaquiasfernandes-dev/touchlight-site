@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T21:51:43.281Z",
-  "version": "3.3.50",
-  "tag": "v3.3.50",
-  "publishedAt": "2026-12-28T21:51:22Z",
-  "releaseUrl": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/tag/v3.3.50",
-  "notes": "TouchLight 3.3.50\n\n- Janelas secundárias abrem o show ativo e sincronizam seleção e separador.\n- Palcos versionados guardam fixtures/patch, ambiente, master e vistas; a biblioteca permite combinar palco e show.\n- Seleção múltipla, copiar/colar e eliminar objetos, fixtures e dimmers; as cópias de fixtures recebem endereços DMX livres.\n- Altura mínima no palco 3D definida em zero; ajustes de palco e luz mais amplos.\n- Biblioteca de projetos mostra contagens e permite eliminar palcos e shows com confirmação.\n\nWindows EXE compilado localmente; o Authenticode não está configurado neste ambiente. Android e macOS não foram compilados nesta release.",
+  "generatedAt": "2026-12-28T23:02:54.826Z",
+  "version": "3.3.51",
+  "tag": "v3.3.51",
+  "publishedAt": "2026-12-28T22:58:54Z",
+  "releaseUrl": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/tag/v3.3.51",
+  "notes": "TouchLight 3.3.51\n\n- Janelas independentes para trabalhar em diferentes menus, com show e seleção partilhados.\n- Seleção múltipla para copiar, mover e eliminar objetos.\n- Ajustes 3D mais precisos e melhorias no coro e na iluminação.\n- Controlos do programador adaptados às capacidades das fixtures.",
   "platforms": {
     "windows": {
       "name": "TouchLight.exe",
-      "size": 97067563,
-      "sha256": "9959180e5c57087c2c9f95974573a5df74800eb9baacae3249cc49fa73b180be",
-      "browser_download_url": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/download/v3.3.50/TouchLight.exe"
+      "size": 96982714,
+      "sha256": "34426d344282816313978403c50688fa2c04ea1b8427202acb433ef787ef9ea3",
+      "browser_download_url": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/download/v3.3.51/TouchLight.exe"
     },
     "android": null,
     "macos": null

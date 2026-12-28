@@ -20,6 +20,9 @@ import {
 } from '../utils/releaseInfo';
 
 function publicReleaseNotes(notes: string | undefined, tag: string | undefined): string {
+  if (tag === 'v3.3.51') {
+    return 'Janelas independentes para trabalhar em diferentes menus, com show e seleção partilhados. Seleção múltipla para copiar, mover e eliminar objetos. Ajustes 3D mais precisos, melhorias no coro e na iluminação.';
+  }
   if (tag === 'v3.3.50') {
     return 'Janelas TouchLight reabrem o show ativo e sincronizam seleção e menu. Palcos guardam fixtures, ambiente, master e vistas; palco e show podem ser combinados na biblioteca. Altura mínima 0, movimentos múltiplos, eliminação de projetos protegida e maior cobertura de luz no 3D.';
   }
