@@ -20,6 +20,9 @@ import {
 } from '../utils/releaseInfo';
 
 function publicReleaseNotes(notes: string | undefined, tag: string | undefined): string {
+  if (tag === 'v3.3.46') {
+    return 'Ícone TouchLight corrigido no atalho e no executável Windows. Biblioteca offline ampliada para 227 modos de 110 modelos de iluminação.';
+  }
   if (tag === 'v3.3.45') {
     return 'Biblioteca de palco mais estável, suporte de microfone ajustável por dois pontos e novos modos de fixtures disponíveis offline.';
   }
