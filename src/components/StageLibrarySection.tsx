@@ -18,7 +18,7 @@ export function StageLibrarySection() {
     <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
       <p className="text-xs font-semibold tracking-[0.18em] text-cyan-300">BIBLIOTECA DE PALCO 3D</p>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-5">
-        <div><h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Constrói o teu palco</h2><p className="mt-3 max-w-2xl text-neutral-300">57 objetos para compor o cenário do espetáculo, desde músicos e instrumentos até som, rigging, vídeo e estruturas.</p></div>
+        <div><h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Constrói o teu palco</h2><p className="mt-3 max-w-2xl text-neutral-300">57 modelos 3D GLB e objetos paramétricos de palco (coro em estrado ou chão, músicos, microfones ajustáveis e truss) para compor o cenário do espetáculo.</p></div>
         <a href="#testar" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-cyan-400/35 bg-cyan-400/10 px-4 text-sm font-semibold text-cyan-100 hover:bg-cyan-400/20">Explorar na demonstração <ArrowUpRight size={17} aria-hidden="true" /></a>
       </div>
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

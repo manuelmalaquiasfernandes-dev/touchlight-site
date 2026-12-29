@@ -20,6 +20,9 @@ import {
 } from '../utils/releaseInfo';
 
 function publicReleaseNotes(notes: string | undefined, tag: string | undefined): string {
+  if (tag === 'v3.3.52') {
+    return 'Visualizador 3D e biblioteca de palco reforçados, com melhorias de seleção, modelos e estabilidade. Programador mais bem adaptado às capacidades dos equipamentos e proteções de segurança revistas.';
+  }
   if (tag === 'v3.3.51') {
     return 'Janelas independentes para trabalhar em diferentes menus, com show e seleção partilhados. Seleção múltipla para copiar, mover e eliminar objetos. Ajustes 3D mais precisos, melhorias no coro e na iluminação.';
   }

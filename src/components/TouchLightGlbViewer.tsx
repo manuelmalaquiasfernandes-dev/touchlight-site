@@ -667,6 +667,11 @@ export function TouchLightGlbViewer() {
         shadowGeo.dispose();
         shadowMat.dispose();
         shadowTex.dispose();
+        hemiLight.dispose();
+        keyLight.dispose();
+        rimLight.dispose();
+        coolFill.dispose();
+        violetBounce.dispose();
         envTarget.dispose();
         renderer.dispose();
       };
