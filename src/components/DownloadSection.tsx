@@ -20,6 +20,9 @@ import {
 } from '../utils/releaseInfo';
 
 function publicReleaseNotes(notes: string | undefined, tag: string | undefined): string {
+  if (tag === 'v3.3.53') {
+    return 'Biblioteca de palco, persistência de cenários e sincronização entre janelas reforçadas, com melhorias de desempenho e estabilidade.';
+  }
   if (tag === 'v3.3.52') {
     return 'Visualizador 3D e biblioteca de palco reforçados, com melhorias de seleção, modelos e estabilidade. Programador mais bem adaptado às capacidades dos equipamentos e proteções de segurança revistas.';
   }
