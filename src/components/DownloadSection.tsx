@@ -20,6 +20,12 @@ import {
 } from '../utils/releaseInfo';
 
 function publicReleaseNotes(notes: string | undefined, tag: string | undefined): string {
+  if (tag === 'v3.3.55') {
+    return 'Rotação do microfone em 360°, miniaturas 3D mais rápidas e legíveis, modelos de palco revistos e correção da seleção de cores DMX.';
+  }
+  if (tag === 'v3.3.54') {
+    return 'Janela adicional abre a consola do show ativo; Flash e sincronização entre janelas mais estáveis.';
+  }
   if (tag === 'v3.3.53') {
     return 'Biblioteca de palco, persistência de cenários e sincronização entre janelas reforçadas, com melhorias de desempenho e estabilidade.';
   }

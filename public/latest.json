@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T23:02:54.826Z",
-  "version": "3.3.51",
-  "tag": "v3.3.51",
-  "publishedAt": "2026-12-28T22:58:54Z",
-  "releaseUrl": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/tag/v3.3.51",
-  "notes": "TouchLight 3.3.51\n\n- Janelas independentes para trabalhar em diferentes menus, com show e seleção partilhados.\n- Seleção múltipla para copiar, mover e eliminar objetos.\n- Ajustes 3D mais precisos e melhorias no coro e na iluminação.\n- Controlos do programador adaptados às capacidades das fixtures.",
+  "generatedAt": "2026-12-29T16:19:00.000Z",
+  "version": "3.3.55",
+  "tag": "v3.3.55",
+  "publishedAt": "2026-12-29T16:15:37Z",
+  "releaseUrl": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/tag/v3.3.55",
+  "notes": "TouchLight v3.3.55\n\n- Melhorias na biblioteca e nos modelos 3D, incluindo suporte de microfone, torre e objetos de palco.\n- Ajustes na visualização e nos controlos do palco.\n- Instalador Windows atualizado.",
   "platforms": {
     "windows": {
       "name": "TouchLight.exe",
-      "size": 96982714,
-      "sha256": "34426d344282816313978403c50688fa2c04ea1b8427202acb433ef787ef9ea3",
-      "browser_download_url": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/download/v3.3.51/TouchLight.exe"
+      "size": 97008159,
+      "sha256": "4a5eddac2a16e5e45f08d3e66de67913019fa35cc322fd0f4655e527ca26e6f4",
+      "browser_download_url": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/download/v3.3.55/TouchLight.exe"
     },
     "android": null,
     "macos": null
