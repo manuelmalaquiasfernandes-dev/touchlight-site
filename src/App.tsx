@@ -3,6 +3,7 @@ import { HeroSection } from './components/HeroSection';
 import { DemoSection } from './components/DemoSection';
 import { StageLibrarySection } from './components/StageLibrarySection';
 import { DownloadSection } from './components/DownloadSection';
+import { DmxOutputsSection } from './components/DmxOutputsSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 
@@ -14,6 +15,7 @@ export default function App() {
         <HeroSection />
         <DemoSection />
         <StageLibrarySection />
+        <DmxOutputsSection />
         <DownloadSection />
         <ContactSection />
       </main>

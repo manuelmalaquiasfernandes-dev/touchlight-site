@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T18:20:00.000Z",
-  "version": "3.3.57",
-  "tag": "v3.3.57",
-  "publishedAt": "2026-12-29T18:20:00Z",
-  "releaseUrl": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/tag/v3.3.57",
-  "notes": "TouchLight v3.3.57\n\n- Bailarina 3D procedural com cores; oradora redesenhada com fato azul, cabelo e microfone.\n- Torre com quatro estabilizadores horizontais ao nível do chão, a 90° do mastro.\n- Mesa FOH com faders, botões e controlos frontais.\n- Câmara limitada ao nível do palco, sem distância máxima de zoom.\n- Sombras de modelos 3D reforçadas.\n- Controlos do programador filtrados pelo perfil e canais de cada fixture, incluindo perfis IA/OFL.\n- 105 testes automatizados, lint e build de produção concluídos.\n\nSHA-256 do instalador: fd6f194f168cd4e009f91a551c1ce67ebd2c932f96d17db7816316b760168f97\nO instalador não tem assinatura Authenticode.",
+  "generatedAt": "2026-12-30T22:35:41.7470693Z",
+  "version": "3.3.58",
+  "tag": "v3.3.58",
+  "publishedAt": "2026-12-30T22:35:07Z",
+  "releaseUrl": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/tag/v3.3.58",
+  "notes": "TouchLight v3.3.58\n\n- Reposto o modelo anterior da bailarina e da oradora de conferência; corrigida a pose alternativa da bailarina.\n- Zoom 3D sem limite prático de aproximação e controlos de Setup reorganizados.\n- Delibang Spot 150W 12CH: removidos gobos e funções de reset presumidos; os canais sem mapa de fabricante confirmado ficam em DMX direto.\n- Software: lint, 105 testes e build concluídos. Site: lint, 6 testes e build concluídos.\n\nO instalador não tem assinatura Authenticode.",
   "platforms": {
     "windows": {
       "name": "TouchLight.exe",
-      "size": 96985041,
-      "sha256": "fd6f194f168cd4e009f91a551c1ce67ebd2c932f96d17db7816316b760168f97",
-      "browser_download_url": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/download/v3.3.57/TouchLight.exe"
+      "size": 97070084,
+      "sha256": "de2babab994fc03ac3558af8cb304a25cab4428b277da6e834f31dbc5235f927",
+      "browser_download_url": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/download/v3.3.58/TouchLight.exe"
     },
     "android": null,
     "macos": null
