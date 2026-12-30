@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T22:35:41.7470693Z",
-  "version": "3.3.58",
-  "tag": "v3.3.58",
-  "publishedAt": "2026-12-30T22:35:07Z",
-  "releaseUrl": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/tag/v3.3.58",
-  "notes": "TouchLight v3.3.58\n\n- Reposto o modelo anterior da bailarina e da oradora de conferência; corrigida a pose alternativa da bailarina.\n- Zoom 3D sem limite prático de aproximação e controlos de Setup reorganizados.\n- Delibang Spot 150W 12CH: removidos gobos e funções de reset presumidos; os canais sem mapa de fabricante confirmado ficam em DMX direto.\n- Software: lint, 105 testes e build concluídos. Site: lint, 6 testes e build concluídos.\n\nO instalador não tem assinatura Authenticode.",
+  "generatedAt": "2026-12-30T23:20:38.454Z",
+  "version": "3.3.59",
+  "tag": "v3.3.59",
+  "publishedAt": "2026-12-30T23:19:13Z",
+  "releaseUrl": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/tag/v3.3.59",
+  "notes": "TouchLight 3.3.59\n\n- Escape limpa a seleção ativa; Delete remove os itens selecionados sem alterar configurações de fixtures não selecionados.\n- Pesquisa online automática de fixtures, sem botão manual nem campo de modo; os nomes deixam de expor a quantidade de canais.\n- Corrigida a aplicação de cores nos fixtures selecionados e o download quando a release avança depois de abrir o diálogo.\n- Nova truss vertical com handles que ajustam apenas a altura; motor de rigging e guarda-corpos removidos do seletor.\n- Verificações locais: lint, 106 testes e build do software; testes de palco, persistência e segurança incluídos.\n\nSHA-256:\n938ca9bf60dec97d24a73ce260ab8aa8885ad375a7397cf3d224a6fb90432c2a  latest.yml\n7833693b048a9881d78546c2d4394074f22d55222aa7c7656cc7bcac08071259  TouchLight-3.3.59.exe\n338dc61cfb53b37c5437a8ff180f3e24852e7097106e30ddbedd672f7cef0d00  TouchLight-3.3.59.exe.blockmap\n7833693b048a9881d78546c2d4394074f22d55222aa7c7656cc7bcac08071259  TouchLight.exe\n7cdb898241504376e923db1b9e9e43197dd5c84beecd96e7d81c91b3644e0a6d  TouchLight-WebDemo.zip",
   "platforms": {
     "windows": {
       "name": "TouchLight.exe",
-      "size": 97070084,
-      "sha256": "de2babab994fc03ac3558af8cb304a25cab4428b277da6e834f31dbc5235f927",
-      "browser_download_url": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/download/v3.3.58/TouchLight.exe"
+      "size": 97072533,
+      "sha256": "7833693b048a9881d78546c2d4394074f22d55222aa7c7656cc7bcac08071259",
+      "browser_download_url": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/download/v3.3.59/TouchLight.exe"
     },
     "android": null,
     "macos": null
