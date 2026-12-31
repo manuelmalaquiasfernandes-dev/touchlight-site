@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T23:51:17.501Z",
-  "version": "3.3.61",
-  "tag": "v3.3.61",
-  "publishedAt": "2026-12-30T23:50:49Z",
-  "releaseUrl": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/tag/v3.3.61",
-  "notes": "TouchLight 3.3.61\n\n- Escape limpa a seleção ativa; Delete remove os itens selecionados sem alterar configurações de fixtures não selecionados.\n- Pesquisa online automática de fixtures, sem botão manual nem campo de modo; os nomes deixam de expor a quantidade de canais.\n- Corrigida a aplicação de cores nos fixtures selecionados e o download quando a release avança depois de abrir o diálogo.\n- Nova truss vertical com handles que ajustam apenas a altura; motor de rigging e guarda-corpos removidos do seletor.\n- Exemplo de palco corrigido: importação v1 converte profundidade/altura corretamente e as torres usam escala coerente.\n- Dependência ws atualizada para 8.23.4; auditoria npm de produção sem vulnerabilidades.\n- Verificações locais: lint, 108 testes, build do software e testes de persistência e segurança.\n\nSHA-256:\n45a761bc5150ba934dc9d458001df17531e2fd4c2d1c82f821e53faf1c1a9037  latest.yml\n0e8cbe489a4668f2c88e31f24c58a7e8737b52de2032bb605ca977e2782f11ba  TouchLight-3.3.61.exe\nd0270c244a5c9feaa1f3928dd4acb6710d9d538aa864cfd50dc50ca89a0dc857  TouchLight-3.3.61.exe.blockmap\n0e8cbe489a4668f2c88e31f24c58a7e8737b52de2032bb605ca977e2782f11ba  TouchLight.exe\n02ea51dc96213ec48fcace72e28c4c6ea6192d578e236264f355a4edfc0a630b  TouchLight-WebDemo.zip",
+  "generatedAt": "2026-12-31T00:12:42.271Z",
+  "version": "3.3.62",
+  "tag": "v3.3.62",
+  "publishedAt": "2026-12-31T00:12:29Z",
+  "releaseUrl": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/tag/v3.3.62",
+  "notes": "TouchLight 3.3.62\n\n- Bailarina e oradora mantêm as cores das texturas sob iluminação direta; materiais ajustados por instância sem alterar a cache dos modelos.\n- Teclista passa a usar a figura procedural detalhada e colorida, mantendo o teclado existente.\n- Zoom 3D sem distância máxima e com recorte de câmara adaptável para aproximação muito curta e vistas distantes.\n- Verificações locais: lint, 110 testes, build do software e testes de segurança/persistência.\n\nSHA-256:\n6d32d1c511aac4e9e742e9c9feeb5165ee0118fc3b536bc3184c137fc20bee5c  latest.yml\nd8912cebf4c5249bfaea6a9dc59a223170ebd9de1ee4159306456b47bdbf5a15  TouchLight-3.3.62.exe\ne0489ddf4f32be6e25808db74ee25e3f9b73f345976243ff2d5ca5c6d2d019b0  TouchLight-3.3.62.exe.blockmap\nd8912cebf4c5249bfaea6a9dc59a223170ebd9de1ee4159306456b47bdbf5a15  TouchLight.exe\n102cc98afe1e1a608a48382d53de57a16e6f18fc90e850983b6662f65f06c3b4  TouchLight-WebDemo.zip",
   "platforms": {
     "windows": {
       "name": "TouchLight.exe",
-      "size": 97090531,
-      "sha256": "0e8cbe489a4668f2c88e31f24c58a7e8737b52de2032bb605ca977e2782f11ba",
-      "browser_download_url": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/download/v3.3.61/TouchLight.exe"
+      "size": 97085575,
+      "sha256": "d8912cebf4c5249bfaea6a9dc59a223170ebd9de1ee4159306456b47bdbf5a15",
+      "browser_download_url": "https://github.com/manuelmalaquiasfernandes-dev/touchlight-releases/releases/download/v3.3.62/TouchLight.exe"
     },
     "android": null,
     "macos": null
